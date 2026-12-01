@@ -30,6 +30,8 @@ import { Button } from '@/components/ui/button'
 import { authFetch, dispatchAuthExpired } from '@/lib/auth-fetch'
 import { useToast } from '@/hooks/use-toast'
 import { PriceArena } from './price-arena'
+// v273: the battle plays like Hamster Kombat - the tap-to-earn card below
+import { HamsterBattle } from './hamster-battle'
 import { PriceDetailModal } from './price-detail-modal'
 import { CreatePricePostModal } from './create-price-post-modal'
 import { AuthorProfileModal } from './author-profile-modal'
@@ -357,6 +359,13 @@ export function QuestFeed({ user, onMessage, onRefreshUser }: QuestFeedProps) {
           </div>
         )}
       </div>
+
+      {/* ================= HAMSTER BATTLE (v273 tap-to-earn) ================= */}
+      {/* The battle plays like Hamster Kombat now (user: "make the battle
+          like hamster air drop"): tap the hustler to earn Battle Coins,
+          energy + boosters + passive profit, and the season airdrop chest
+          fills with the REAL weekly XP from prices and votes. */}
+      <HamsterBattle me={me} season={round.season} />
 
       {/* ================= NEXT VAULT UNLOCKING ================= */}
       {next && (
