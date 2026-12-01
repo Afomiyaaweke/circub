@@ -1,5 +1,67 @@
 # circubAwd worklog
 
+## v273 (2026-12-01) - the battle plays like Hamster Kombat
+User: "make the battle like hamster air drop". The profile's Battle section
+keeps the Weekly Hustle Battle card and gains the HAMSTER BATTLE card - the
+battle is a tap-to-earn game now, Hamster-Kombat style.
+
+1. THE TAP ARENA. quest-feed.tsx mounts hamster-battle.tsx right below the
+   Weekly Hustle Battle card: a big tappable hamster hustler (inline SVG
+   mascot with ears, whiskers, buck teeth and a gold Battle Coin, squish
+   scale on tap + idle bob via new globals.css keyframes) earns Battle
+   Coins per tap - every tap pops a floating "+N" coin at the tap point
+   (hamster-float spans, 0.9s rise-and-fade animation), burns 1 energy and
+   squishes the mascot. pointerdown drives the taps so fast tapping never
+   drops clicks.
+
+2. THE ECONOMY (lib/hamster.ts - the single source of the game math, same
+   "public formulas" convention as the arena's XP math). Energy: max 500 +
+   250 per Energy Limit level, recharges at the Recharge level per second,
+   starts full; at 0 energy taps are REJECTED with an "Out of energy -
+   recharging" overlay. Boosters: Multitap (+1 coin/tap), Energy Limit
+   (+250 max energy), Recharge Speed (+1/s) - each buy costs 500 x current
+   level and shows LVL + effect + price on its card (dimmed when unafford-
+   able). Passive profit per hour = 240xMultitap + 180xEnergy + 120xRecharge
+   accrues every second with fractional carry (slow rates still pay whole
+   coins) and keeps earning while away up to a 3h offline cap. Leagues:
+   the Hamster-style 8-rank ladder (Bronze, Silver, Gold, Platinum, Diamond,
+   Epic, Legendary, Master) keys off the LIFETIME level the arena already
+   computes - 2 levels per league with an into/need progress line. Balance
+   header: big gold Battle Coins number + league chip + +N/hr profit chip.
+
+3. THE SEASON AIRDROP. The chest fills with the player's REAL weekly XP
+   (400 XP = full - prices posted and Helpful votes collected), the claim
+   pays +5,000 Battle Coins ONCE per season (claimedSeason guard in the
+   state, claimed chip + "next chest next season" after claiming), and the
+   card explains the honest split: the tap game pays Battle Coins, the
+   weekly battle pays XP. Guests see "Register to fill the chest" with the
+   claim disabled - and since the guest profile renders the simplified
+   guest view (no Battle tab), the card stays a member surface.
+
+Everything is client-local: localStorage key circub.hamster-battle (same
+pattern as the equipped stickers) via lib/hamster.ts read/write/sanitize +
+accrue - ZERO schema changes, ZERO new endpoints. tsc stays at the 20-error
+baseline; build exit 0; sw.js circub-v273.
+
+Proof: task273_hamster_battle_probe 43/43 (version v273 served + sw.js;
+desktop fresh state 0 coins / +540/hr / BRONZE / +1 per tap / 500 energy /
+zero overflow at 1280; seeded 2,000 renders; 5 taps = +5 coins -5 energy
+with floating coins visible; Multitap -500 -> LVL 2, per tap +2; Energy
+Limit -500 -> ceiling 750; Recharge -500 -> +2/s label; a SYNCHRONOUS drain
+taps to exactly 0 energy with every tap earning per-tap 2 and the FINAL tap
+REJECTED (tired overlay, zero coins for it); after recharge taps earn +2
+again; 8 real price posts = 400 weekly XP fill the chest and CLAIM pays
+exactly +5,000 once (claimed chip + claimedSeason stored); reload persists
+coins + boosters 2/2/2; profit accrues +2 in 8s idle at 1,080/hr; league
+BRONZE -> SILVER after 400 lifetime XP; zero overflow at 390 AND 320; the
+guest profile has no Battle tab). Regressions: full suite 401 green
+(task239 29, task257 8, task258 11+9, task259 15, task260 9, task261 14,
+task262 21, task263 20+24, task264 52, task265 24, task266 13, task267 28,
+task268 16, task269 29, task270 22, task271 8+6, task272 23, task273 43).
+Prod: task273_prod_spotcheck 10/10 (v273 served, member card renders,
+3 taps = +3 coins on prod, boosters + airdrop render, claim disabled at
+0 XP, zero overflow at 390).
+
 ## v272 (2026-11-26) - the receipt feed leads the app; the Link tab keeps the nav dock
 User: "make the recipt feed infront of the local and make keep the nav icon on
 the link too don't take it to full screen". Two navigation contracts changed.
