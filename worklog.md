@@ -1,5 +1,49 @@
 # circubAwd worklog
 
+## v274 (2026-12-02) - the battle is GONE
+User: "remove the battle". The profile's Battle strip cell rendered the whole
+PriceQuest game (quest-feed.tsx): the Weekly Hustle Battle card, the v273
+HAMSTER BATTLE tap-to-earn card, the vote-to-match PriceArena duel, the quest
+roadmap, the sticker vault and the share stats, all fed by GET /api/arena.
+v274 deletes the entire battle and the profile strip keeps five tabs.
+
+1. THE STRIP. profile-tab.tsx drops the 'battle' ContentType, the Battle cell
+   and the quest-feed render branch - the strip is now All | Saved | Network |
+   Bounties | Escrow (five tabs). last-position.ts loses 'battle' from
+   ProfileSection, so old saved positions fall back to All.
+2. THE FILES. Deleted outright: quest-feed.tsx, hamster-battle.tsx,
+   price-arena.tsx, the dead-since-v252 wrapper feed-tab.tsx, lib/hamster.ts,
+   lib/oracle.ts and src/app/api/arena/route.ts - GET /api/arena is 404 now.
+3. WHAT STAYS. lib/arena.ts keeps the poster-level math the app still reads
+   everywhere (posterXp / levelOf / levelTitle / stickerStates - card chips,
+   the profile fighter card, the sticker strips); the battle-only seasonLabel
+   export is removed and the header comments describe the module as what it
+   is now. task274 asserts the Fighter chip in Edit profile still reads
+   LVL n - the level system survives the battle.
+4. COPY + CSS. The dead 'nav.feed' : Battle i18n key is dropped from all six
+   dictionaries (the dock's Feed tab uses nav.messages); the seed community
+   post no longer advertises "The Battle tab ranks the top deal-hunters";
+   the fighter section no longer says "represents you in the arena"; the
+   sticker guide no longer points at the Quest vault; the hamster keyframes
+   (hamster-float-up / hamster-bob) are deleted from globals.css.
+
+Proof: task274_battle_removed_probe 24/24 (version v274, /api/arena 404 for
+guest + member, profile strip = 5 tabs with no profile-tab-battle,
+profile-battle / quest-root / quest-battle / hamster-battle / quest-roadmap
+testids all absent, the words battle/hamster appear NOWHERE in rendered text
+on feed + local + profile for member AND guest, localStorage
+circub.hamster-battle stays empty, posting still 201 and the Fighter chip
+still reads LVL 2, guest profile clean, zero overflow at 390 + 320 on local
+and profile). Full regression 405 green (task239 29, task257 8, task258 11+9,
+task259 15, task260 9, task261 14, task262 21, task263 20+24, task264 52 -
+the probe census re-pointed to the compare's own 24-post window after the
+probe-leftover cleanup shifted the recent currency mix, task265 24, task266
+13, task267 28, task268 16, task269 29, task270 22, task271 8+6, task272 23,
+task274 24; task273_hamster_battle_probe RETIRED with the feature).
+tsc 20 baseline; build exit 0; sw.js circub-v274. Prod spotcheck 15/15
+(version served, /api/arena 404, five tabs, no battle/hamster copy anywhere,
+fighter chip LVL intact, zero overflow at 390, guest clean).
+
 ## v273 (2026-12-01) - the battle plays like Hamster Kombat
 User: "make the battle like hamster air drop". The profile's Battle section
 keeps the Weekly Hustle Battle card and gains the HAMSTER BATTLE card - the
