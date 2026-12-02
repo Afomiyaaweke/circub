@@ -39,14 +39,13 @@ import { RolePicker } from './role-picker'
 import { parseVideoUrl, splitVideoUrls, MAX_GUIDE_VIDEOS } from '@/lib/video'
 import { guideRolesOrLegacy, roleNoun, togglecircubawdRole, type circubawdRole } from '@/lib/roles'
 import { NetworkTab } from './network-tab'
-import { QuestFeed } from './quest-feed'
 // v122: one unified composer - the profile's "Add product" flow now opens
 // the SAME Post-a-Price form the Local tab uses; a product price post
 // publishes the price guide AND the product listing in one save.
 import { CreatePricePostModal } from './create-price-post-modal'
 import type { User } from '@/lib/types'
 import { avatarSrc, FIGHTERS, fighterFromPicture, fighterPicture, fighterUnlocked, levelFromRating, votesToUnlock } from '@/lib/fighters'
-import { levelTitle, STICKERS, stickerStates, EQUIP_LIMIT } from '@/lib/arena'
+import { levelTitle, STICKERS, stickerStates } from '@/lib/arena'
 import { AuthorStickerStrip } from './author-sticker-strip'
 
 interface ProfileTabProps {
@@ -104,7 +103,7 @@ interface MyQuestClaimed {
   claimedAt: string; createdAt: string
 }
 
-type ContentType = 'posts' | 'listings' | 'products' | 'saved' | 'network' | 'battle' | 'quests' | 'escrow'
+type ContentType = 'posts' | 'listings' | 'products' | 'saved' | 'network' | 'quests' | 'escrow'
 type Deletable =
   | { kind: 'post'; id: string; label: string }
   | { kind: 'listing'; id: string; label: string }
@@ -132,11 +131,6 @@ const CONTENT_TABS: { key: ContentType; label: string; icon: typeof ImageIcon }[
   // three ways and made the profile feel emptier than it is.
   { key: 'posts', label: 'All', icon: LayoutGrid },
   { key: 'saved', label: 'Saved', icon: Bookmark },
-  // v252: the strip cell the Top score board held is the BATTLE tab now
-  // (user: "remove the top scorer thing over all form the profile and put
-  // battle insted on it") - selecting it renders the Weekly Hustle Battle
-  // (quest-feed) in the content area below; the dock's Battle tab is gone.
-  { key: 'battle', label: 'Battle', icon: Swords },
   { key: 'network', label: 'Network', icon: Users },
   // v219: bounty management - posted quests + their applicants, and quests I
   // claimed (with the poster contact). Lives in the tab strip like the rest.
@@ -1527,7 +1521,7 @@ export function ProfileTab({ me, editSignal = 0, initialSection = null, sectionB
                   LVL {myLevel} · {levelTitle(myLevel)}
                 </span>
               </div>
-              <p className="text-[11px] text-muted-foreground">Pick the fighter that represents you in the arena and on your share card. Higher fighters unlock with Helpful votes on your deals - every vote is +100 XP.</p>
+              <p className="text-[11px] text-muted-foreground">Pick the fighter that represents you on your profile and share card. Higher fighters unlock with Helpful votes on your deals - every vote is +100 XP.</p>
               <div className="grid grid-cols-3 gap-2" data-testid="fighter-grid">
                 {fighterCards.map((f) => {
                   const equipped = currentFighter?.id === f.id
@@ -1578,7 +1572,7 @@ export function ProfileTab({ me, editSignal = 0, initialSection = null, sectionB
                 </span>
               </div>
               <p className="text-[11px] text-muted-foreground">
-                Stickers are the algorithmic multipliers of PriceQuest. You EARN them by hustling - posting deals and collecting Helpful votes on your service - and up to {EQUIP_LIMIT} can be equipped in the Quest vault to boost the game math. They show under your profile and on every deal you post as mystery tiles: viewers tap a tile to reveal which sticker it is and what it does.
+                Stickers are the collectible badges you EARN by hustling - posting deals and collecting Helpful votes on your service. They show under your profile and on every deal you post as mystery tiles: viewers tap a tile to reveal which sticker it is.
               </p>
               <div className="space-y-2">
                 {stickerGuide.map((s) => (
@@ -2223,9 +2217,9 @@ export function ProfileTab({ me, editSignal = 0, initialSection = null, sectionB
       </div>
 
       {/* ----------------------------------------------- content tab strip */}
-      {/* 4 tabs - All | Saved | Battle | Network. v252: the third cell was
-          the Top score tab (v140); it is the BATTLE tab now and the Weekly
-          Hustle Battle renders in the content area below when selected.
+      {/* 5 tabs - All | Saved | Network | Bounties | Escrow. v252 put the
+          battle game in the third cell; v274 removes the battle entirely
+          (user: "remove the battle") and the strip keeps five tabs.
           Labels hidden on phones (icon-only, like Instagram). */}
       <div className="max-w-2xl mx-auto mt-4 border-t border-border">
         <div className="flex">
@@ -2255,16 +2249,7 @@ export function ProfileTab({ me, editSignal = 0, initialSection = null, sectionB
 
       {/* ------------------------------------------------------ manage grid */}
       <div className={cn('max-w-2xl mx-auto mt-1', contentType === 'posts' ? 'px-1 sm:px-6' : 'px-4 sm:px-6')}>
-        {contentType === 'battle' ? (
-          /* v252: the Weekly Hustle Battle lives INSIDE the profile now -
-             exactly the strip cell where the Top score board was (user:
-             "put battle insted on it"). The home dock's Battle tab is gone,
-             so this is the one place the arena/quest roadmap/sticker vault
-             render. Same QuestFeed the old Battle tab rendered. */
-          <div className="py-4" data-testid="profile-battle">
-            <QuestFeed user={me} onMessage={onMessage} onRefreshUser={onUserChanged} />
-          </div>
-        ) : contentType === 'quests' ? (
+        {contentType === 'quests' ? (
           /* v219: bounty management - applicants inbox + my claims. */
           renderQuests()
         ) : contentType === 'escrow' ? (

@@ -38,7 +38,7 @@ interface HeaderProps {
 // desktop pills and the bottom dock both open with Feed, then Local, Link
 // and Profile, and a fresh visit lands on the Feed tab.
 // labelKey - the i18n dictionary key for the tab label (translated at render).
-const TABS: { key: TabKey; labelKey: 'nav.feed' | 'nav.local' | 'nav.link' | 'nav.profile' | 'nav.messages'; icon: typeof MapPin }[] = [
+const TABS: { key: TabKey; labelKey: 'nav.local' | 'nav.link' | 'nav.profile' | 'nav.messages'; icon: typeof MapPin }[] = [
   { key: 'community', labelKey: 'nav.messages', icon: MessageSquare },
   { key: 'local', labelKey: 'nav.local', icon: MapPin },
   { key: 'guides', labelKey: 'nav.link', icon: Compass },

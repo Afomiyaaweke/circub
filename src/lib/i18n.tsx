@@ -31,7 +31,6 @@ const STORAGE_KEY = 'circubAwd.lang'
 // Dictionary keys
 // ---------------------------------------------------------------------------
 const en = {
-  'nav.feed': 'Battle',
   'nav.local': 'Local',
   'nav.link': 'Link',
   'nav.profile': 'Profile',
@@ -134,7 +133,6 @@ type DictKey = keyof typeof en
 
 // Amharic - Ge'ez script, the app's Ethiopian roots.
 const am: Partial<Record<DictKey, string>> = {
-  'nav.feed': 'ዋጋዎች',
   'nav.local': 'አካባቢ',
   'nav.link': 'አገናኝ',
   'nav.profile': 'መገለጫ',
@@ -192,7 +190,6 @@ const am: Partial<Record<DictKey, string>> = {
 
 // Kiswahili - the East African travel corridor.
 const sw: Partial<Record<DictKey, string>> = {
-  'nav.feed': 'Mkondo',
   'nav.local': 'Mtaa',
   'nav.link': 'Kiungo',
   'nav.profile': 'Wasifu',
@@ -248,7 +245,6 @@ const sw: Partial<Record<DictKey, string>> = {
 
 // العربية
 const ar: Partial<Record<DictKey, string>> = {
-  'nav.feed': 'الموجز',
   'nav.local': 'محلي',
   'nav.link': 'رابط',
   'nav.profile': 'الملف',
@@ -304,7 +300,6 @@ const ar: Partial<Record<DictKey, string>> = {
 
 // Français
 const fr: Partial<Record<DictKey, string>> = {
-  'nav.feed': 'Fil',
   'nav.local': 'Local',
   'nav.link': 'Lien',
   'nav.profile': 'Profil',
@@ -359,7 +354,6 @@ const fr: Partial<Record<DictKey, string>> = {
 
 // 中文
 const zh: Partial<Record<DictKey, string>> = {
-  'nav.feed': '动态',
   'nav.local': '本地',
   'nav.link': '人脉',
   'nav.profile': '我的',

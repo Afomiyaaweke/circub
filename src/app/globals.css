@@ -272,34 +272,3 @@
     filter: brightness(0.95);
   }
 }
-
-/* v273: HAMSTER BATTLE - the tap-to-earn battle animations */
-@keyframes hamster-float-up {
-  0% {
-    transform: translate(-50%, 0) scale(0.9);
-    opacity: 1;
-  }
-  70% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate(-50%, -96px) scale(1.4);
-    opacity: 0;
-  }
-}
-.hamster-float {
-  animation: hamster-float-up 0.9s ease-out forwards;
-}
-
-@keyframes hamster-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-.hamster-bob {
-  animation: hamster-bob 3.2s ease-in-out infinite;
-}

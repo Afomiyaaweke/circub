@@ -132,7 +132,7 @@ Ask anything in the comments — the guides here have opened shops in 12 cities.
 2. Follow locals in your city — their price posts show up in your Local feed automatically
 3. Ask a guide — tap "Ask a local guide" on any scan result to get a human answer from someone who lives there
 
-The Battle tab ranks the top deal-hunters each week. Post a price yourself to climb the leaderboard and earn stickers.`,
+Post real prices and collect Helpful votes - the locals who share the most level up and earn mystery stickers.`,
     imageUrl: null,
     authorId: 'seed',
     author: {

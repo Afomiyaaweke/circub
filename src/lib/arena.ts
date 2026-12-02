@@ -1,7 +1,8 @@
-// v200: PRICE ARENA - the feed is a game between price posters and the
-// best-voted item wins. This module is the single source of the game math
-// so the API (/api/arena), the feed cards (poster LVL chips) and the arena
-// section can never disagree about what a poster's level or XP is.
+// v200: POSTER LEVELS - the shared game math for the poster LVL chips.
+// v274: the battle game (quest feed, arena duel, /api/arena, hamster) is
+// REMOVED (user: "remove the battle") - this module stays because the feed
+// cards, the profile fighter card and the sticker strips all read the same
+// poster level/XP from here, and they must never disagree about it.
 //
 // The formulas, deliberately simple and public:
 //   poster XP   = helpfulVotes * 100 + localPostCount * 50
@@ -12,9 +13,6 @@
 //                 chosen so the milestone numbers feel like a real ladder:
 //                 LVL 2 at 50 XP, LVL 3 at 200, ... LVL 8 begins at 2,450
 //                 XP, LVL 10 at 4,050. xpForLevel(l) = 50 * (l-1)^2.
-//
-// The arena window is ONE WEEK: every Monday 00:00 UTC the weekly battle
-// resets, so the leaderboard and the duel always read "this week".
 
 export interface ArenaAuthorLike {
   helpfulVotes?: number | null
@@ -62,7 +60,7 @@ export function levelTitle(level: number): string {
 }
 
 /**
- * The weekly battle window: the NEXT Monday 00:00 UTC after `now`.
+ * The weekly window: the NEXT Monday 00:00 UTC after `now`.
  * The arena section counts down to this instant; the API reports it so the
  * client never computes a different deadline than the server.
  */
@@ -74,7 +72,7 @@ export function nextWeeklyReset(now: Date = new Date()): Date {
   return new Date(target)
 }
 
-/** Start of the rolling 7-day battle window (what "this week" means). */
+/** Start of the rolling 7-day window (what "this week" means). */
 export function weekWindowStart(now: Date = new Date()): Date {
   return new Date(now.getTime() - 7 * 24 * 3600 * 1000)
 }
@@ -89,20 +87,6 @@ export function countdownLabel(target: Date, now: Date = new Date()): string {
   const minutes = Math.floor((ms % 3600_000) / 60_000)
   if (hours > 0) return `${hours}h ${minutes}m left`
   return `${minutes}m left`
-}
-
-// v203: QUEST SEASON - the weekly battle reads like a season ladder:
-// "SEASON 4 · DAY 5" = ISO week 4 of the year, day 5 of the current round
-// (Monday = day 1 ... Sunday = day 7, matching the Monday 00:00 UTC reset).
-export function seasonLabel(now: Date = new Date()): { season: number; day: number } {
-  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()))
-  // ISO day: Monday = 1 ... Sunday = 7
-  const day = d.getUTCDay() === 0 ? 7 : d.getUTCDay()
-  // ISO week number (week containing the first Thursday = week 1)
-  const target = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + (4 - day)))
-  const yearStart = new Date(Date.UTC(target.getUTCFullYear(), 0, 1))
-  const season = Math.ceil(((target.getTime() - yearStart.getTime()) / 86_400_000 + 1) / 7)
-  return { season: Math.max(1, season), day }
 }
 
 // v203: STICKER VAULT - the titles a poster earns, computed from the SAME
