@@ -1,5 +1,40 @@
 # circubAwd worklog
 
+## v276 (2026-12-04) - the guest header row fits 320px: short "Sign up" label on phones
+User pushed the missing repo PAT, so v275 (code + worklog) landed on GitHub
+and Vercel auto-deployed it. The v275 prod spotcheck then failed exactly ONE
+of 17 checks: at a 320px viewport the guest header row (language 28px,
+theme 32px, install glyph 32px, Sign in 72px, Sign up free 109px + gaps)
+ended 3px PAST the right edge (documentElement.scrollWidth 323 > 320). The
+row had ZERO slack, and prod's font metrics sat a few px wider than the
+sandbox's, so a fit that passed locally broke in production. Same class of
+bug v268 fixed for the composer header: a nowrap row whose total width
+leaves no margin for font-rendering variance.
+
+1. THE FIX. The sign-up button's label becomes responsive: below sm it
+   shows the new short header.signUp i18n key ("Sign up"), from sm up it
+   keeps the full header.signUpFree ("Sign up free"). All six dictionaries
+   gained the short key (en Sign up, am ተመዝገብ, sw Jiunge, ar سجّل,
+   fr S'inscrire, zh 注册) so the row shrinks in every locale. At 320px the
+   button drops ~50px and the row now ends ~312px - 8px of REAL slack, so
+   any environment's font metrics fit. Both spans ride one Button exactly
+   like the v275 install button's two variants (sm:hidden / hidden sm:inline).
+2. VERSIONS. APP_VERSION v276, sw.js circub-v276, old probes' version
+   assertions re-pointed.
+
+Proof: task276_guest_row_fit_probe 31/31 (version v276 + sw.js circub-v276,
+six short labels ship in the JS bundle, desktop keeps the FULL "Sign up
+free" while the install label variant + adjacency-before-Sign-in + install
+dialog open/X-close all hold, 390 shows the SHORT "Sign up" with the glyph
+variant + dialog open/Back-close + zero overflow, 320 shows the SHORT label
+with >= 8px right-edge slack + zero overflow + header inside the viewport,
+member header-install gone + lang switcher intact, Sign in still opens the
+login modal). Full regression 405 green (task239 29, task257 8, task258
+11+9, task259 15, task260 9, task261 14, task262 21, task263 20+24, task264
+52, task265 24, task266 13, task267 28, task268 16, task269 29, task270 22,
+task271 8+6, task272 23, task274 24, task275 23). tsc 20 baseline; build
+exit 0; sw.js circub-v276.
+
 ## v275 (2026-12-04) - the Get-the-mobile-app button sits next to Sign in
 User: "have get mobil app button next to sign in". Since v254 removed the
 landing gate, the only "Sign in" a visitor sees is the dashboard header's
@@ -39,6 +74,14 @@ exit 0; sw.js circub-v275.
 PUSH PENDING: the sandbox PAT was rejected by GitHub (invalid/revoked) -
 the two local commits (v275 code + this worklog entry) wait for a fresh
 repo-scope PAT; after the push, run task275_prod_spotcheck.py against prod.
+
+PUSH DONE + PROD VERDICT (2026-12-04): the user supplied a fresh PAT, both
+commits landed (9039688..67d9e97) and Vercel deployed circub-v275 in about a
+minute. task275_prod_spotcheck 16/17: every install-button contract holds on
+prod (desktop label + adjacency + dialog, mobile glyph + dialog, 390 zero
+overflow, member guest-only, Sign in modal) but P4b FAILED - guest 320px
+scrollWidth 323 > 320 (header right edge 320, the Sign up free button's
+right edge 323). v276 fixes exactly this; see above.
 
 ## v274 (2026-12-02) - the battle is GONE
 User: "remove the battle". The profile's Battle strip cell rendered the whole
