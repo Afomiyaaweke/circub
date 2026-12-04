@@ -35,6 +35,14 @@ login modal). Full regression 405 green (task239 29, task257 8, task258
 task271 8+6, task272 23, task274 24, task275 23). tsc 20 baseline; build
 exit 0; sw.js circub-v276.
 
+PROD VERIFIED (2026-12-04): pushed (67d9e97..2b07a7d), Vercel deployed
+circub-v276 in ~80s. task276_prod_spotcheck 19/19 on
+https://circubawd.vercel.app - served version + sw.js v276, desktop full
+"Sign up free" + install label + adjacency + dialog open/close, mobile SHORT
+"Sign up" + glyph + dialog open/Back-close, zero overflow at 390 AND at 320
+with the short label and right-edge slack, member header-install gone,
+Sign in opens the login modal. The v275 P4b 320px regression is closed.
+
 ## v275 (2026-12-04) - the Get-the-mobile-app button sits next to Sign in
 User: "have get mobil app button next to sign in". Since v254 removed the
 landing gate, the only "Sign in" a visitor sees is the dashboard header's
