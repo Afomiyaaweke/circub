@@ -1,5 +1,45 @@
 # circubAwd worklog
 
+## v275 (2026-12-04) - the Get-the-mobile-app button sits next to Sign in
+User: "have get mobil app button next to sign in". Since v254 removed the
+landing gate, the only "Sign in" a visitor sees is the dashboard header's
+guest row (language, theme, Sign in, Sign up free) - and the PWA install
+button that lived on the deleted landing page was orphaned with it. v275
+revives pwa-install-button.tsx and mounts it in the guest row immediately
+BEFORE the Sign in button - the PWA IS the app store for circubAwd.
+
+1. THE BUTTON. header.tsx's guest row gains [data-testid="header-install"]
+   between the theme toggle and Sign in: the phone glyph on tight screens
+   (32px, same footprint as the theme toggle, aria-label "Get the mobile
+   app") and icon + "Get the app" label from sm up. Guests only - members
+   already run the installed app.
+2. THE FLOW. pwa-install-button.tsx gains an iconOnly prop (glyph-only tap
+   target, label moved to aria-label/title). Android/Chrome captures
+   beforeinstallprompt for the real one-tap install; iOS and other browsers
+   get the step-by-step Add to Home Screen dialog with the user's platform
+   highlighted; the whole button hides once the app already runs standalone.
+3. NO REGRESSION SURFACE. The guest auth path is untouched - Sign in still
+   opens the login modal (task256/258/271 click it by exact name), the
+   member topbar keeps bell + language + theme, and the dialog is the
+   standard mobile bottom sheet (Back pill) / centered card (X on sm+).
+
+Proof: task275_get_app_button_probe 23/23 (version v275 + sw.js
+circub-v275, desktop label variant visible + glyph hidden + adjacency
+immediately before Sign in + dialog opens with Android/iPhone blocks + X
+closes, mobile glyph visible + label hidden + adjacency + glyph opens the
+dialog + Back pill closes + no viewport overflow with the dialog open,
+guest zero overflow at 390 AND 320 with the header right edge inside the
+viewport, member header-install gone + topbar chrome intact, Sign in still
+opens the login modal). Full regression 405 green (task239 29, task257 8,
+task258 11+9, task259 15, task260 9, task261 14, task262 21, task263 20+24,
+task264 52, task265 24, task266 13, task267 28, task268 16, task269 29,
+task270 22, task271 8+6, task272 23, task274 24). tsc 20 baseline; build
+exit 0; sw.js circub-v275.
+
+PUSH PENDING: the sandbox PAT was rejected by GitHub (invalid/revoked) -
+the two local commits (v275 code + this worklog entry) wait for a fresh
+repo-scope PAT; after the push, run task275_prod_spotcheck.py against prod.
+
 ## v274 (2026-12-02) - the battle is GONE
 User: "remove the battle". The profile's Battle strip cell rendered the whole
 PriceQuest game (quest-feed.tsx): the Weekly Hustle Battle card, the v273
