@@ -19,20 +19,27 @@ type InstallPromptEvent = Event & {
 }
 
 /**
- * "Get the mobile app" button for the landing page.
+ * "Get the mobile app" button. v275: mounted in the dashboard header's guest
+ * row right next to "Sign in" (user: "have get mobil app button next to sign
+ * in") - the PWA is the app store for circubAwd, so the install entry point
+ * lives where visitors already look for a way in.
  *
  * - Android/Chrome desktop: captures `beforeinstallprompt` and triggers the
  *   real one-tap install dialog (app lands on the home screen / desktop).
  * - iOS or browsers without the prompt: opens step-by-step install
  *   instructions (Add to Home Screen), highlighting the user's platform.
+ * - `iconOnly` renders just the phone glyph for tight rows (the header on
+ *   phones); the label moves to aria-label so the tap target stays accessible.
  * - Hidden entirely when the app is already running installed (standalone).
  */
 export function PwaInstallButton({
   className,
   compact = false,
+  iconOnly = false,
 }: {
   className?: string
   compact?: boolean
+  iconOnly?: boolean
 }) {
   const [promptEvent, setPromptEvent] = useState<InstallPromptEvent | null>(null)
   const [installed, setInstalled] = useState(false)
@@ -100,15 +107,19 @@ export function PwaInstallButton({
         onClick={handleClick}
         size={compact ? 'sm' : 'lg'}
         variant="outline"
+        aria-label={iconOnly ? 'Get the mobile app' : undefined}
+        title={iconOnly ? 'Get the mobile app' : undefined}
         className={cn(
-          compact
-            ? 'h-9 px-3 gap-1.5 text-sm border-primary/30 bg-background/80 text-primary hover:bg-primary hover:text-primary-foreground backdrop-blur-sm shadow-sm'
-            : 'h-12 px-6 gap-2 border-foreground/15 bg-foreground/5 text-foreground hover:border-foreground hover:bg-foreground hover:text-background',
+          iconOnly
+            ? 'h-9 w-9 justify-center px-0'
+            : compact
+              ? 'h-9 px-3 gap-1.5 text-sm border-primary/30 bg-background/80 text-primary hover:bg-primary hover:text-primary-foreground backdrop-blur-sm shadow-sm'
+              : 'h-12 px-6 gap-2 border-foreground/15 bg-foreground/5 text-foreground hover:border-foreground hover:bg-foreground hover:text-background',
           className
         )}
       >
         <Smartphone className={compact ? 'w-3.5 h-3.5' : 'w-4 h-4'} />
-        {compact ? 'Get the app' : 'Get the mobile app'}
+        {!iconOnly && (compact ? 'Get the app' : 'Get the mobile app')}
       </Button>
 
       <Dialog open={open} onOpenChange={setOpen}>

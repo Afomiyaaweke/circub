@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react'
 import { MapPin, Users, MessageSquare, Building2, LogOut, ChevronDown, UserCircle, Compass, Mail, Shield, FileText, UserX, Globe, HelpCircle } from 'lucide-react'
 import { NotificationBell } from '@/components/social/notification-bell'
 import { Button } from '@/components/ui/button'
+import { PwaInstallButton } from '@/components/pwa-install-button'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { cn } from '@/lib/utils'
@@ -216,6 +217,25 @@ export function Header({
           <div className="flex items-center gap-0.5 sm:gap-1.5">
             <LanguageMenu />
             <ThemeToggle />
+            {/* v275: the "Get the mobile app" button sits right next to Sign
+                in (user: "have get mobil app button next to sign in") - the
+                PWA IS the app store for circubAwd, so the install entry
+                lives where visitors already look for a way in. Phone glyph
+                on tight screens (32px, same footprint as the theme toggle),
+                icon + "Get the app" label from sm up; both variants open the
+                same one-tap Android / step-by-step iOS install flow. Guests
+                only - members already run the installed app. */}
+            <span data-testid="header-install" className="inline-flex">
+              <PwaInstallButton
+                compact
+                iconOnly
+                className="h-8 w-8 border-primary/30 bg-transparent text-primary shadow-none hover:bg-primary hover:text-primary-foreground sm:hidden"
+              />
+              <PwaInstallButton
+                compact
+                className="hidden h-9 border-primary/30 bg-transparent px-3 text-xs text-primary shadow-none hover:bg-primary hover:text-primary-foreground sm:inline-flex"
+              />
+            </span>
             <Button
               variant="ghost"
               size="sm"
