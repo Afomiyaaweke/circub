@@ -249,7 +249,13 @@ export function Header({
               size="sm"
               className="bg-primary hover:bg-primary/90"
             >
-              {t('header.signUpFree')}
+              {/* v276: the full "Sign up free" label is what pushed the guest
+                  row 3px past the 320px viewport in prod (font metrics differ
+                  a few px between environments) - below sm the button shows
+                  the short header.signUp label, sm+ keeps the full one, so the
+                  row fits 320 with real slack under any font rendering. */}
+              <span className="sm:hidden">{t('header.signUp')}</span>
+              <span className="hidden sm:inline">{t('header.signUpFree')}</span>
             </Button>
           </div>
         ) : (
