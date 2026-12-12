@@ -3,7 +3,7 @@
 // A shareable, works-logged-out page per registered tour guide that travelers
 // can paste anywhere (WhatsApp, Instagram bio, flyers). Shows the guide's
 // profile, star rating, languages/specialties, hourly rate, their tour
-// videos (YouTube / Instagram embeds) and a clear "book on circubAwd" CTA.
+// videos (YouTube / Instagram embeds) and a clear "book on Meri" CTA.
 // Queries the DB directly server-side and exposes ONLY public fields -
 // never email, never the verification document.
 // ============================================================================
@@ -56,15 +56,15 @@ export async function generateMetadata({ params }: { params: Promise<{ username:
   const { username } = await params
   try {
     const data = await getGuide(username)
-    if (!data) return { title: 'Not found · circubAwd' }
+    if (!data) return { title: 'Not found · Meri' }
     const { user, ratingCount } = data
     const roles = guideRolesOrLegacy(user.guideRoles)
-    const title = `${user.name} · ${roleListLabel(roles)}${user.location ? ` in ${user.location}` : ''} · circubAwd`
+    const title = `${user.name} · ${roleListLabel(roles)}${user.location ? ` in ${user.location}` : ''} · Meri`
     const description = user.guideBio || user.headline || user.bio ||
-      `Meet ${user.name}, a ${roleNoun(roles[0])} on circubAwd.${ratingCount > 0 ? ` Rated ${user.rating?.toFixed(1)} by ${ratingCount} traveler${ratingCount !== 1 ? 's' : ''}.` : ''}`
+      `Meet ${user.name}, a ${roleNoun(roles[0])} on Meri.${ratingCount > 0 ? ` Rated ${user.rating?.toFixed(1)} by ${ratingCount} traveler${ratingCount !== 1 ? 's' : ''}.` : ''}`
     return { title, description }
   } catch {
-    return { title: 'Local on circubAwd' }
+    return { title: 'Local on Meri' }
   }
 }
 
@@ -88,7 +88,7 @@ export default async function GuideLinkPage({ params }: { params: Promise<{ user
           <p className="mt-2 text-sm text-muted-foreground">
             No registered local uses <span className="font-semibold">@{normalizeUsername(username)}</span> - the link may be mistyped or they stepped away from the program.
           </p>
-          <Button asChild className="mt-5 rounded-full"><Link href="/">Open circubAwd</Link></Button>
+          <Button asChild className="mt-5 rounded-full"><Link href="/">Open Meri</Link></Button>
         </div>
       </main>
     )
@@ -120,7 +120,7 @@ export default async function GuideLinkPage({ params }: { params: Promise<{ user
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5 flex-wrap">
               <Compass className="w-4 h-4 text-primary shrink-0" />
-              <span data-testid="guide-page-eyebrow" className="text-[11px] font-semibold uppercase tracking-wider text-primary">{roleListLabel(roles)} on circubAwd</span>
+              <span data-testid="guide-page-eyebrow" className="text-[11px] font-semibold uppercase tracking-wider text-primary">{roleListLabel(roles)} on Meri</span>
               {user.guideAvailable && (
                 <Badge variant="secondary" className="bg-emerald-100 text-emerald-700 text-[10px]">Available now</Badge>
               )}
@@ -202,15 +202,15 @@ export default async function GuideLinkPage({ params }: { params: Promise<{ user
           <Button asChild className="rounded-full gap-2" data-testid="guide-page-book">
             <Link href="/">
               {roles.includes('guide')
-                ? <><CalendarCheck className="w-4 h-4" />Book this guide on circubAwd</>
-                : <><CalendarCheck className="w-4 h-4" />Meet {user.name.split(' ')[0]} on circubAwd</>
+                ? <><CalendarCheck className="w-4 h-4" />Book this guide on Meri</>
+                : <><CalendarCheck className="w-4 h-4" />Meet {user.name.split(' ')[0]} on Meri</>
               }
             </Link>
           </Button>
           <CopyLinkButton
             url={shareUrl}
-            title={`${user.name} · ${roleListLabel(roles)} on circubAwd`}
-            text={`Check out ${user.name}, a ${roleNoun(roles[0])} on circubAwd`}
+            title={`${user.name} · ${roleListLabel(roles)} on Meri`}
+            text={`Check out ${user.name}, a ${roleNoun(roles[0])} on Meri`}
           />
         </div>
 
@@ -235,8 +235,8 @@ export default async function GuideLinkPage({ params }: { params: Promise<{ user
 
         {/* footer CTA */}
         <div className="mt-10 text-center">
-          <p className="text-xs text-muted-foreground mb-3">Real prices, real locals, real guides - all on circubAwd.</p>
-          <Button asChild variant="outline" className="rounded-full"><Link href="/">Open circubAwd</Link></Button>
+          <p className="text-xs text-muted-foreground mb-3">Real prices, real locals, real guides - all on Meri.</p>
+          <Button asChild variant="outline" className="rounded-full"><Link href="/">Open Meri</Link></Button>
         </div>
       </div>
     </main>

@@ -1,5 +1,59 @@
 # circubAwd worklog
 
+## v277 (2026-12-12) - the app is Meri: new logo + full rebrand, technical layer untouched
+User: "use this logo and change the name to meri from circubawd" + a
+green-gradient M mark (growth bars + orbit dot) on solid black. v277 is the
+rebrand: every USER-VISIBLE "circubAwd" becomes "Meri" and every brand asset
+is rebuilt from the uploaded mark, while the technical layer keeps its
+identity so nothing loses persisted state.
+
+1. THE LOGO. The uploaded mark sits on a BLACK background - unusable in the
+   light-theme header - so each pixel gets alpha = max(r,g,b) with the color
+   un-premultiplied (c' = c*255/alpha): a clean green-on-transparent cut
+   with zero dark fringes. Assets rebuilt: logo-mark.png / logo.png (200),
+   favicon.png/16/32/64/256 + multi-size favicon.ico, apple-touch-icon.png
+   (solid #02140c tile - iOS composites transparent tiles on black), PWA
+   icons/icon-192/512 + maskable-192/512 (mark inside the 80%/62% safe
+   zones), and a new 1200x630 og-image (dark card, mark + "Meri" wordmark +
+   "Real prices from real locals").
+2. THE NAME. 51 files: UI strings in all six dictionaries ("Join Meri",
+   "Sign in to your Meri account", install dialog "Install the Meri app",
+   toasts "Meri installed"), SSR <title> "Meri · Market research in
+   minutes...", meta/keywords/JSON-LD, the v260 boot splash (<b>Meri</b>,
+   mark letter C -> M, aria-label "Meri is loading"), manifest
+   name/short_name, llms.txt + robots.txt headers, legal content ("operated
+   by Tenetbid ("Meri," ...)"), auth emails, AI prompt copy, share posters
+   (footer Meri.app), reserved usernames gain 'meri'.
+3. THE TECHNICAL LAYER STAYS (persisted state + real URLs must not break):
+   localStorage keys circubAwd.lang/.me.v1/.localfeed.v1/.position.v1/
+   circubawd_saved_items, the circub:auth-expired event, circub-boot CSS
+   ids, history.state keys circubawdOverlay/circubawdDead, TS identifiers
+   circubawd_ROLES/circubawdRole/togglecircubawdRole, and every
+   circubawd.vercel.app deployment URL (canonical origin unchanged).
+   capacitor.config.ts appName -> 'Meri' (appId com.circub.app unchanged) -
+   the shipped public/circub.apk still carries the old launcher name and
+   needs an Android Studio rebuild to show "Meri" (no Android SDK in the
+   sandbox; the APK is not linked from any web page).
+
+Proof: task277_rebrand_probe 27/27 (version v277 + sw.js circub-v277, boot
+splash Meri + M mark, title/JSON-LD/manifest/llms.txt/robots, logo-mark
+serves green-on-transparent with zero black pixels + header img alt Meri at
+36px, favicon + og-image serve, "circubAwd" nowhere in the served HTML with
+every lowercase circubawd inside a vercel.app URL, desktop "Get the app" +
+"Sign up free" kept + install dialog "Install the Meri app", Sign in modal,
+320 short label + >= 8px slack + zero overflow, member shell). Full
+regression 436 green (task239 29, task257 8, task258 11+9, task259 15,
+task260 9, task261 14, task262 21, task263 20+24, task264 52, task265 24,
+task266 13, task267 28, task268 16, task269 29, task270 22, task271 8+6,
+task272 23, task274 24, task275 23, task277 27). tsc 20 baseline; build
+exit 0; sw.js circub-v277.
+
+SANDBOX NOTE: this session started with a recycled sandbox - the repo was
+re-cloned from origin (f5b9b74 = v276) into /home/z/my-project/circub with
+a /home/z/circub symlink for the probes' hardcoded paths; the sqlite DB
+survived at /home/z/my-project/db/custom.db and prisma db push synced the
+schema in 18ms.
+
 ## v276 (2026-12-04) - the guest header row fits 320px: short "Sign up" label on phones
 User pushed the missing repo PAT, so v275 (code + worklog) landed on GitHub
 and Vercel auto-deployed it. The v275 prod spotcheck then failed exactly ONE

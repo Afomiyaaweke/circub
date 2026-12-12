@@ -76,8 +76,8 @@ export function ContactClient() {
             form.appendChild(input)
           }
           add('_subject', subject
-            ? `[circubAwd Contact] ${subject}`
-            : '[circubAwd Contact] New message')
+            ? `[Meri Contact] ${subject}`
+            : '[Meri Contact] New message')
           add('_template', 'table')
           add('_captcha', 'false')
           add('_replyto', email.trim().toLowerCase())
@@ -116,7 +116,7 @@ export function ContactClient() {
             className="inline-flex items-center gap-1.5 text-sm text-white/70 hover:text-white transition-colors mb-4"
           >
             <ArrowLeft className="w-4 h-4" />
-            Back to circubAwd
+            Back to Meri
           </a>
           <h1 className="text-3xl sm:text-4xl font-bold">Contact Us</h1>
           <p className="mt-2 text-white/70 text-sm sm:text-base max-w-2xl">

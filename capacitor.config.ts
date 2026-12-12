@@ -13,7 +13,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
  */
 const config: CapacitorConfig = {
   appId: 'com.circub.app',
-  appName: 'circub',
+  appName: 'Meri',
   // Static fallback assets copied into the APK (the app itself loads server.url)
   webDir: 'public',
   server: {

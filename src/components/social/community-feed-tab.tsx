@@ -71,7 +71,7 @@ function timeAgo(dateStr: string): string {
 
 // Seed posts shown when the feed is empty or as starter content.
 // v226: written as ordinary local members with real-sounding names and
-// cities (no "circubAwd Guides" brand account, no TIP badge) so the feed
+// cities (no "Meri Guides" brand account, no TIP badge) so the feed
 // looks like real people talking from day one. They render mixed in with
 // real user posts once people start posting. Seeds are display-only: they
 // cannot be edited, deleted, shared or saved.
@@ -126,7 +126,7 @@ Ask anything in the comments — the guides here have opened shops in 12 cities.
   },
   {
     id: 'seed-deals-hunt',
-    content: `3 ways to use circubAwd like a pro:
+    content: `3 ways to use Meri like a pro:
 
 1. Scan before you buy — PriceLens tells you if the asking price is fair in your area
 2. Follow locals in your city — their price posts show up in your Local feed automatically
@@ -529,7 +529,7 @@ export function CommunityFeedTab({ me, highlightPostId, onHighlightDone }: Commu
       const nav = navigator as Navigator & { share?: (d: ShareData) => Promise<void> }
       if (typeof nav.share === 'function') {
         try {
-          await nav.share({ title: 'circubAwd community post', text: post.content.slice(0, 120), url })
+          await nav.share({ title: 'Meri community post', text: post.content.slice(0, 120), url })
           return
         } catch (err) {
           // User cancelled the native sheet - not an error, just stop here.

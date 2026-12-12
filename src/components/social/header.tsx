@@ -163,7 +163,7 @@ export function Header({
         <div className="flex items-center gap-2 shrink-0 min-w-0">
           <img
             src="/logo-mark.png"
-            alt="circubAwd"
+            alt="Meri"
             className="w-7 h-7 sm:w-9 sm:h-9 shrink-0 rounded-md object-contain"
           />
           <span data-testid="app-version" className="hidden sm:inline text-[10px] font-semibold text-muted-foreground/50">
@@ -219,7 +219,7 @@ export function Header({
             <ThemeToggle />
             {/* v275: the "Get the mobile app" button sits right next to Sign
                 in (user: "have get mobil app button next to sign in") - the
-                PWA IS the app store for circubAwd, so the install entry
+                PWA IS the app store for Meri, so the install entry
                 lives where visitors already look for a way in. Phone glyph
                 on tight screens (32px, same footprint as the theme toggle),
                 icon + "Get the app" label from sm up; both variants open the
