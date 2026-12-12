@@ -45,6 +45,16 @@ unchanged at 8ac99ab). task271_browser_handoff_probe, the one regression
 probe that targets prod directly, was the only red for exactly this reason.
 The v278 push is expected to trigger a fresh production deployment and
 restore prod; the prod spotcheck + a browser_handoff re-run follow.
+DELIVERY OUTCOME: push DONE 8ac99ab..e0c9523 (main -> origin/main, verified
+via ls-remote). 16 minutes later prod STILL serves DEPLOYMENT_NOT_FOUND on
+every route - no deployment fired from the push, so the Vercel project's
+GitHub integration is disconnected (or the project was deleted / the
+account suspended on the Vercel side; the deployment vanished BEFORE any
+action this session, with origin/main untouched at 8ac99ab). NOTHING in the
+repo can fix this: the owner must open the Vercel dashboard and
+reconnect/redeploy the project (or clear any suspension). Once prod is
+back, main @ e0c9523 serves circub-v278 automatically; then re-run
+task278_prod_spotcheck.py + task271_browser_handoff_probe.py to re-verify.
 
 ## v277 (2026-12-12) - the app is Meri: new logo + full rebrand, technical layer untouched
 User: "use this logo and change the name to meri from circubawd" + a
