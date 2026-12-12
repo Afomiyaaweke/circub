@@ -9,7 +9,7 @@ import { checkRateLimit } from '@/lib/session'
 // app at /?reset=<token> where the set-new-password modal lives for 30
 // minutes. Without a mailer the response reports delivery:'unavailable' and
 // the UI points the user at support instead of pretending an email was sent.
-const FROM = process.env.RESEND_FROM || 'Meri <onboarding@resend.dev>'
+const FROM = process.env.RESEND_FROM || 'Menen <onboarding@resend.dev>'
 const APP_ORIGIN = process.env.NEXTAUTH_URL || 'https://circubawd.vercel.app'
 
 export async function POST(req: NextRequest) {
@@ -39,14 +39,14 @@ export async function POST(req: NextRequest) {
           body: JSON.stringify({
             from: FROM,
             to: [email],
-            subject: 'Reset your Meri password',
+            subject: 'Reset your Menen password',
             html: [
               `<p>Hi ${user.name || 'there'},</p>`,
-              `<p>Use this link to choose a new Meri password (valid for 30 minutes):</p>`,
+              `<p>Use this link to choose a new Menen password (valid for 30 minutes):</p>`,
               `<p><a href="${link}">Reset my password</a></p>`,
               `<p>If the button does not work, copy this link into your browser:<br/>${link}</p>`,
               `<p>If you did not request this, ignore this email - your password stays unchanged.</p>`,
-              `<p>- the Meri team</p>`,
+              `<p>- the Menen team</p>`,
             ].join(''),
           }),
         })

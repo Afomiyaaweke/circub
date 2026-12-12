@@ -1,5 +1,51 @@
 # circubAwd worklog
 
+## v278 (2026-12-13) - the name is Menen + every logo in the app is the user's mark
+User: "make the name menen and make every logo in sid the app to like the
+logo i gave u". v278 renames Meri -> Menen in every user-visible string
+(52 files, 235 whole-word hits - re.sub \bMeri\b/\bmeri\b so 'numeric' and
+'American', which carry 'meri' INSIDE the word, survive untouched; reserved
+usernames gain 'menen', 'meri' stays reserved) and finishes the logo job
+v277 started: the LAST fake brand glyphs are replaced by the real green-M
+mark everywhere it still appeared -
+- v260 boot splash: the green letter tile (#circub-boot .circub-mark) becomes
+  <img src="/logo-mark.png" width=58 height=58> - the real mark on the dark
+  #02140c splash, no more letter "M" glyph; aria-label "Menen is loading".
+- email templates (email-notify.ts notify + proforma receipt): the green
+  "C" disc (the OLD circub glyph!) in both headers becomes the mark image
+  served from ${APP_ORIGIN}/logo-mark.png (40x40, rounded 9px).
+- landing-page.tsx BrandMark + phone-mockup header tile: the gradient "C"
+  tiles become CSS backgrounds (bg-[url('/logo-mark.png')] bg-contain) so
+  the landing stays img-free; the component is orphaned since the v254
+  landing-gate removal but kept consistent.
+- assets regenerate with the Menen og-image wordmark (og-image.png 51309B);
+  logo-mark.png / logo.png rebuild byte-identical (21734B - deterministic
+  pipeline); favicon set / apple-touch-icon / PWA icons rebuilt from the
+  mark.
+Technical layer untouched: localStorage keys (circubAwd.*), circub-boot ids,
+history.state keys, deployment URLs (circubawd.vercel.app), identifiers.
+sw.js circub-v278; app-version v278.
+Proof: task278_rebrand_probe 30/30 (v278 + circub-v278 served; boot splash
+<b>Menen</b> + "Menen is loading" + the mark IMG in SSR HTML; title/JSON-LD/
+manifest/llms.txt Menen; robots keeps the canonical sitemap; logo-mark is
+green-on-transparent + /logo.png byte-same + apple-touch + og Menen card;
+"circubAwd" AND "Meri" nowhere in served HTML; desktop "Get the app" +
+"Sign up free" + dialog "Install the Menen app" + header alt Menen 36px;
+320 short "Sign up" >= 8px slack zero overflow; member shell + guest-only
+install). Full regression 510 green across 24 probes (task239 29, task257 8,
+task258 11+9, task259 15, task260 9, task261 14, task262 21, task263 20+24,
+task264 52, task265 24, task266 13, task267 28, task268 16, task269 29,
+task270 22, task271 google-fix 8, task272 23, task274 24, task275 23,
+task276 31, task277 27, task278 30). tsc 20 baseline (zero new); build
+exit 0.
+Prod note at delivery time: https://circubawd.vercel.app served Vercel
+DEPLOYMENT_NOT_FOUND on EVERY route - the v277 production deployment
+vanished from Vercel (not caused by anything in this repo; origin/main
+unchanged at 8ac99ab). task271_browser_handoff_probe, the one regression
+probe that targets prod directly, was the only red for exactly this reason.
+The v278 push is expected to trigger a fresh production deployment and
+restore prod; the prod spotcheck + a browser_handoff re-run follow.
+
 ## v277 (2026-12-12) - the app is Meri: new logo + full rebrand, technical layer untouched
 User: "use this logo and change the name to meri from circubawd" + a
 green-gradient M mark (growth bars + orbit dot) on solid black. v277 is the

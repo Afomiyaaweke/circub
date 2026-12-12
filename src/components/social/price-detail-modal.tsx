@@ -1059,7 +1059,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                   the Cheapest badge, and tapping a business opens its post.
                   Every link shows on BOTH posts. v143: businesses selling
                   the SAME product also compare automatically ("Other
-                  businesses on Meri") - no manual link needed, and manual
+                  businesses on Menen") - no manual link needed, and manual
                   links never double-count a business. */}
               <div className="rounded-xl border border-border p-4" data-testid="detail-links-section">
                 <div className="flex items-center justify-between gap-2 mb-1">
@@ -1783,7 +1783,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                     {autoRows.length > 0 && (
                       <div className="pt-1.5">
                         <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground pb-1">
-                          Other businesses on Meri
+                          Other businesses on Menen
                         </p>
                         {autoRows.map((a) => {
                           const sameCur = post && a.currency === post.currency

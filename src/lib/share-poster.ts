@@ -8,9 +8,9 @@ import { formatUnitSuffix } from '@/lib/utils'
  *
  * Draws a social-media-ready 1080x1350 PNG poster for a feed post or a
  * local price post: soft white-to-mint background, one thin green hairline
- * frame, Meri logo + wordmark, the shared content big in the middle,
+ * frame, Menen logo + wordmark, the shared content big in the middle,
  * and a QR code + link at the bottom so anyone who sees it on
- * WhatsApp / X / Telegram / printed flyers can land on Meri.
+ * WhatsApp / X / Telegram / printed flyers can land on Menen.
  *
  * v181 ('make this template less dark, more light and simple'): the old
  * dark-neon skin (near-black green gradient, neon glows, scan lines,
@@ -74,12 +74,12 @@ export function posterShareText(target: SharePosterTarget, url: string): string 
     return `Check this price on circub: ${target.productName}${place ? ` in ${place}` : ''} - ${range}${handle ? ` by${handle}` : ''}`
   }
   const trimmed = target.content.length > 140 ? target.content.slice(0, 140) + '…' : target.content
-  if (handle) return `${trimmed} —${handle} on Meri`
-  return `${trimmed} — ${target.authorName} on Meri`
+  if (handle) return `${trimmed} —${handle} on Menen`
+  return `${trimmed} — ${target.authorName} on Menen`
 }
 
 export function posterFileName(target: SharePosterTarget): string {
-  return `Meri-${target.kind}-poster.png`
+  return `Menen-${target.kind}-poster.png`
 }
 
 const W = 1080
@@ -193,7 +193,7 @@ async function drawBrand(ctx: CanvasRenderingContext2D, x: number, y: number) {
   ctx.textAlign = 'left'
   ctx.fillStyle = '#022c22'
   ctx.font = FONT(58)
-  ctx.fillText('Meri', x + logoSize + 22, y - 6)
+  ctx.fillText('Menen', x + logoSize + 22, y - 6)
   ctx.font = FONT(26, '600')
   ctx.fillStyle = '#059669'
   ctx.fillText('REAL LOCAL PRICES', x + logoSize + 24, y + 34)
@@ -506,14 +506,14 @@ export async function buildSharePoster(target: SharePosterTarget, linkUrl: strin
 
   // Footer: QR + call to action + link. v117: price-post shares point at the
   // post's own deep link (/?post=<id>), so the QR opens that exact price
-  // detail on Meri - spell that out on the CTA.
+  // detail on Menen - spell that out on the CTA.
   await drawQr(ctx, linkUrl, W - contentX - qrSize, footerTop, qrSize)
   const qrTextW = contentW - (qrSize + 30)
   const footerHandle = target.authorUsername?.trim()
   let cta = footerHandle ? `Scan to see @${footerHandle}'s shop` : 'Scan for real local prices'
   try {
     const lu = new URL(linkUrl, window.location.origin)
-    if (lu.searchParams.has('post')) cta = 'Scan to open this price on Meri'
+    if (lu.searchParams.has('post')) cta = 'Scan to open this price on Menen'
   } catch {
     /* keep the default CTA */
   }
@@ -523,14 +523,14 @@ export async function buildSharePoster(target: SharePosterTarget, linkUrl: strin
   ctx.fillText(cta, contentX, footerTop + rowCta)
   try {
     const u = new URL(linkUrl, window.location.origin)
-    const linkText = `${u.host}${u.pathname !== '/' ? u.pathname : ''}` || 'Meri.app'
+    const linkText = `${u.host}${u.pathname !== '/' ? u.pathname : ''}` || 'Menen.app'
     ctx.font = FONT(fitText(ctx, linkText, qrTextW, 32, 20, '600'), '600')
     ctx.fillStyle = '#059669'
     ctx.fillText(linkText, contentX, footerTop + rowLink)
   } catch {
     ctx.font = FONT(32, '600')
     ctx.fillStyle = '#059669'
-    ctx.fillText('Meri.app', contentX, footerTop + rowLink)
+    ctx.fillText('Menen.app', contentX, footerTop + rowLink)
   }
   ctx.font = FONT(26, '600')
   ctx.fillStyle = '#6b7280'

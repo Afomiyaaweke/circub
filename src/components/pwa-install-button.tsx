@@ -21,7 +21,7 @@ type InstallPromptEvent = Event & {
 /**
  * "Get the mobile app" button. v275: mounted in the dashboard header's guest
  * row right next to "Sign in" (user: "have get mobil app button next to sign
- * in") - the PWA is the app store for Meri, so the install entry point
+ * in") - the PWA is the app store for Menen, so the install entry point
  * lives where visitors already look for a way in.
  *
  * - Android/Chrome desktop: captures `beforeinstallprompt` and triggers the
@@ -66,7 +66,7 @@ export function PwaInstallButton({
       setInstalled(true)
       setPromptEvent(null)
       toast({
-        title: 'Meri installed',
+        title: 'Menen installed',
         description: 'Look for the green C icon on your home screen.',
       })
     }
@@ -86,7 +86,7 @@ export function PwaInstallButton({
         const choice = await promptEvent.userChoice
         if (choice.outcome === 'accepted') {
           toast({
-            title: 'Installing Meri…',
+            title: 'Installing Menen…',
             description: 'It will appear on your home screen in seconds.',
           })
         }
@@ -127,7 +127,7 @@ export function PwaInstallButton({
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Smartphone className="w-5 h-5 text-primary" />
-              Install the Meri app
+              Install the Menen app
             </DialogTitle>
             <DialogDescription>
               Free, takes seconds · full-screen app with its own icon on your home screen.

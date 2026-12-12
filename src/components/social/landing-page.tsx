@@ -22,7 +22,7 @@
 //     progress bar toward the next 1,000-price milestone.
 //   - NEW chip strip under the hero ("Ask anything before you go") and a
 //     NEW compact "Stop guessing. Start knowing." comparison table
-//     (Guessing alone vs With Meri) - conversion framing, zero
+//     (Guessing alone vs With Menen) - conversion framing, zero
 //     invented numbers.
 //   - the wide community card becomes the deep-green feature band (the
 //     reference's simulator block position) and the CTA band becomes the
@@ -135,15 +135,15 @@ interface LandingPageProps {
 // actually reads on the page.
 const FAQ_ITEMS = [
   {
-    q: "What is Meri?",
-    a: "Meri is a free market research tool powered by locals: real, current prices for everyday things, cash-bounty questions answered by people who live there, an AI price scanner, and an itemized proforma planner. The community votes and rates posts, so accurate data rises to the top.",
+    q: "What is Menen?",
+    a: "Menen is a free market research tool powered by locals: real, current prices for everyday things, cash-bounty questions answered by people who live there, an AI price scanner, and an itemized proforma planner. The community votes and rates posts, so accurate data rises to the top.",
   },
   {
-    q: "How much does Meri cost?",
-    a: "Meri is completely free - for travelers and for locals. Creating an account, posting prices, asking locals, and installing the mobile app all cost nothing. The proforma planner includes 3 free questions every day; go Pro ($4.99/month) for unlimited proforma questions, cancel any time.",
+    q: "How much does Menen cost?",
+    a: "Menen is completely free - for travelers and for locals. Creating an account, posting prices, asking locals, and installing the mobile app all cost nothing. The proforma planner includes 3 free questions every day; go Pro ($4.99/month) for unlimited proforma questions, cancel any time.",
   },
   {
-    q: "How do I install the Meri app on my phone?",
+    q: "How do I install the Menen app on my phone?",
     a: "Open circubawd.vercel.app in your phone's browser. On Android tap 'Get the mobile app' and confirm, or use Chrome's menu > Install app. On iPhone tap the share button in Safari and choose 'Add to Home Screen'. The app opens full-screen with its own icon, like a native app.",
   },
   {
@@ -151,8 +151,8 @@ const FAQ_ITEMS = [
     a: "Every price is posted by a real community member with a name and place. Other users vote and leave star ratings on posts, and repeat posts of the same item are shown together - so current, accurate prices surface while stale ones sink.",
   },
   {
-    q: "Which countries and cities does Meri cover?",
-    a: "Meri is community-driven: it covers every place where locals have posted prices, and it grows city by city as people contribute. If your destination is not covered yet, you can ask a local talent directly.",
+    q: "Which countries and cities does Menen cover?",
+    a: "Menen is community-driven: it covers every place where locals have posted prices, and it grows city by city as people contribute. If your destination is not covered yet, you can ask a local talent directly.",
   },
 ]
 
@@ -233,8 +233,8 @@ const STEPS = [
 // v239: the ASK-CHIPS strip, the 4-card roles grid, the Top score section
 // and the Stories section were REMOVED for clarity (user: "the landing page
 // its cluttered - make it easy to understand"). One scroll, nine moments:
-// nav / hero+phone+social proof / real stats / what is Meri / 3 steps /
-// what Meri does (6 cards) / research comparison / FAQ / CTA + footer.
+// nav / hero+phone+social proof / real stats / what is Menen / 3 steps /
+// what Menen does (6 cards) / research comparison / FAQ / CTA + footer.
 // Every conversion idea the removed sections carried already lives in the
 // hero copy, the 6 feature cards and the FAQ.
 /**
@@ -293,11 +293,11 @@ function InitialAvatar({ name, color, className = 'w-9 h-9 text-xs' }: { name: s
   )
 }
 
-// The brand mark on light ground: a white disc with the green gradient C.
+// The brand mark on light ground: a white disc with the user's real logo
+// (v278 - CSS background, the landing stays img-free).
 function BrandMark({ size = 'h-9 w-9 text-base' }: { size?: string }) {
   return (
-    <span className={`grid ${size} shrink-0 place-items-center rounded-full bg-white shadow-sm ring-1 ring-[#dcebe1]`} aria-hidden="true">
-      <span className="bg-gradient-to-br from-[#10b981] via-[#059669] to-[#047857] bg-clip-text font-bold text-transparent">C</span>
+    <span className={`grid ${size} shrink-0 place-items-center rounded-full bg-white bg-[url('/logo-mark.png')] bg-contain bg-center bg-no-repeat shadow-sm ring-1 ring-[#dcebe1]`} aria-hidden="true">
     </span>
   )
 }
@@ -322,8 +322,8 @@ function PhoneMockup() {
           {/* app header */}
           <div className="flex items-center justify-between px-4 pb-2 pt-4">
             <div className="flex items-center gap-1.5">
-              <div className="grid h-5 w-5 place-items-center rounded-md bg-[#059669] text-[10px] font-bold text-white">C</div>
-              <span className="text-xs font-bold text-[#0b2b1d]">Meri</span>
+              <div className="h-5 w-5 rounded-md bg-white bg-[url('/logo-mark.png')] bg-contain bg-center bg-no-repeat ring-1 ring-[#dcebe1]" />
+              <span className="text-xs font-bold text-[#0b2b1d]">Menen</span>
             </div>
             <InitialAvatar name="M" color="amber" className="h-5 w-5 text-[9px]" />
           </div>
@@ -396,8 +396,8 @@ function PhoneMockup() {
 /**
  * v223 landing - the light, fun, sign-up-first reskin. One scroll,
  * thirteen moments: nav / hero+phone+social proof / ask-chip strip /
- * real stats / what is Meri / 3 steps / roles + deep-green community
- * band / what Meri does / guessing-vs-Meri / Top score /
+ * real stats / what is Menen / 3 steps / roles + deep-green community
+ * band / what Menen does / guessing-vs-Menen / Top score /
  * stories / FAQ / CTA banner + footer.
  *
  * Entry points (unchanged semantics, E2E-locked):
@@ -445,9 +445,9 @@ export function LandingPage({ onSignUp, onLogin, stats = null }: LandingPageProp
       <header className="sticky top-0 z-30 border-b border-[#dcebe1] bg-[#f6faf7]/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           {/* left: brand + wordmark (reference layout) */}
-          <a href="#" className="flex items-center gap-2.5" aria-label="Meri home">
+          <a href="#" className="flex items-center gap-2.5" aria-label="Menen home">
             <BrandMark />
-            <span className="text-xl font-bold tracking-tight text-[#0b2b1d]">Meri</span>
+            <span className="text-xl font-bold tracking-tight text-[#0b2b1d]">Menen</span>
           </a>
 
           {/* center: section links (desktop) */}
@@ -644,14 +644,14 @@ export function LandingPage({ onSignUp, onLogin, stats = null }: LandingPageProp
         </section>
       )}
 
-      {/* ============================== WHAT IS Meri (seo-about) ============================== */}
+      {/* ============================== WHAT IS Menen (seo-about) ============================== */}
       <section aria-labelledby="seo-about-h" data-testid="seo-about" className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 lg:py-16">
         <div className="mx-auto max-w-2xl">
           <h2 id="seo-about-h" className="text-2xl font-bold tracking-tight text-[#0b2b1d] sm:text-3xl">
-            What is Meri?
+            What is Menen?
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#42604f] sm:text-base">
-            Meri is a free market research tool powered by the people who
+            Menen is a free market research tool powered by the people who
             actually live there. Want to know what anything costs, sells or
             earns in a city? Locals post real prices - street food spots, taxi
             rides, hotels, salons, repairs - in the local currency, and the
@@ -661,7 +661,7 @@ export function LandingPage({ onSignUp, onLogin, stats = null }: LandingPageProp
             a trip? The proforma planner turns real prices into an itemized
             cost estimate, place by place. Selling? Register as a Sales seller
             and reach buyers who are already researching what you sell.
-            Meri works in any browser and installs as a full-screen mobile
+            Menen works in any browser and installs as a full-screen mobile
             app on Android and iPhone - no app store needed.
           </p>
         </div>
@@ -673,7 +673,7 @@ export function LandingPage({ onSignUp, onLogin, stats = null }: LandingPageProp
           <div className="text-center">
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#059669]">Research, plan, sell - in 3 steps</p>
             <h2 id="how-h" className="mx-auto mt-2 max-w-xl text-2xl font-bold tracking-tight text-[#0b2b1d] sm:text-3xl">
-              How Meri works in 3 simple steps
+              How Menen works in 3 simple steps
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#42604f] sm:text-base">
               No spreadsheets, no membership, no cost. Find a business, plan a
@@ -705,7 +705,7 @@ export function LandingPage({ onSignUp, onLogin, stats = null }: LandingPageProp
         </div>
       </section>
 
-      {/* ============================== WHAT Meri DOES (seo-features, exactly 6 h3 cards) ============================== */}
+      {/* ============================== WHAT Menen DOES (seo-features, exactly 6 h3 cards) ============================== */}
       <section
         id="features"
         aria-labelledby="seo-features-h"
@@ -716,7 +716,7 @@ export function LandingPage({ onSignUp, onLogin, stats = null }: LandingPageProp
           <div className="text-center">
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#059669]">Peace of mind</p>
             <h2 id="seo-features-h" className="mx-auto mt-2 max-w-xl text-2xl font-bold tracking-tight text-[#0b2b1d] sm:text-3xl">
-              What Meri does
+              What Menen does
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#42604f] sm:text-base">
               Everything you need to spend with complete peace of mind, in any
@@ -738,7 +738,7 @@ export function LandingPage({ onSignUp, onLogin, stats = null }: LandingPageProp
         </div>
       </section>
 
-      {/* ============================== GUESSING VS MERI ============================== */}
+      {/* ============================== GUESSING VS MENEN ============================== */}
       <section aria-labelledby="compare-h" className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:py-16">
         <SectionHeading
           eyebrow="Market research, minus the agency"
@@ -750,7 +750,7 @@ export function LandingPage({ onSignUp, onLogin, stats = null }: LandingPageProp
           <div className="grid grid-cols-[1.2fr_1fr_1fr] items-stretch border-b border-[#dcebe1] bg-[#eef6f0] text-[11px] font-bold uppercase tracking-[0.12em]">
             <div className="px-4 py-3 text-[#42604f]">Your research question</div>
             <div className="px-4 py-3 text-[#6d8578]">Old-school research</div>
-            <div className="px-4 py-3 text-[#059669]">With Meri</div>
+            <div className="px-4 py-3 text-[#059669]">With Menen</div>
           </div>
           {GUESSING_ROWS.map((row, i) => (
             <div
@@ -864,7 +864,7 @@ export function LandingPage({ onSignUp, onLogin, stats = null }: LandingPageProp
             <div>
               <div className="flex items-center gap-2.5">
                 <BrandMark size="h-8 w-8 text-sm" />
-                <span className="text-lg font-bold tracking-tight text-[#0b2b1d]">Meri</span>
+                <span className="text-lg font-bold tracking-tight text-[#0b2b1d]">Menen</span>
               </div>
               <p className="mt-3 max-w-xs text-xs leading-relaxed text-[#42604f]">
                 Real prices, shared by people who live there. Free forever,
@@ -888,7 +888,7 @@ export function LandingPage({ onSignUp, onLogin, stats = null }: LandingPageProp
             </div>
           </div>
           <div className="mt-8 flex items-center justify-center gap-2 border-t border-[#dcebe1] pt-5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#6d8578]">
-            <span>&copy; {new Date().getFullYear()} Meri</span>
+            <span>&copy; {new Date().getFullYear()} Menen</span>
             <span aria-hidden="true">&middot;</span>
             <span data-testid="landing-version">{APP_VERSION}</span>
           </div>

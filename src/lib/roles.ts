@@ -1,5 +1,5 @@
 // ============================================================================
-// Meri Live Zone roles.
+// Menen Live Zone roles.
 // The SAME role question ("I am joining as *") is asked while a member
 // registers (register-modal) and again inside Edit profile's talent section
 // (v236 - the old guide-register modal is gone), where the sign-up answer
@@ -7,7 +7,7 @@
 //   guide     - shows travelers around (tours, bookings, hourly rate);
 //               the member-facing name is "talent" now, the API slug stays
 //   vlogger   - films the real side of their city (videos front and center)
-//   local     - shares prices, places and tips (the original Meri local)
+//   local     - shares prices, places and tips (the original Menen local)
 //   volunteer - helps out and meets travelers, no charge expected
 //   sales     - sells real products to travelers (souvenirs, goods, crafts)
 //   agent     - registered travel agent: plans whole trips and gets booked
@@ -55,7 +55,7 @@ export function roleListLabel(roles: circubawdRole[]): string {
   return roles.map((r) => ROLE_META[r].label).join(' · ')
 }
 
-// Noun for sentences like "Meet X, a seller on Meri" - falls back to the
+// Noun for sentences like "Meet X, a seller on Menen" - falls back to the
 // lowercased label ("talent", "vlogger", ...) when no special noun is set.
 export function roleNoun(role: circubawdRole): string {
   return ROLE_META[role].noun ?? ROLE_META[role].label.toLowerCase()

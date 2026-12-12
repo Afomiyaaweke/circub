@@ -19,24 +19,24 @@ const geistSans = Geist({
 // circub.vercel.app hostname 301-redirects to it - canonicals, OG URLs and
 // JSON-LD @ids must never point at a redirecting domain), and the title /
 // description / keywords / structured data now carry the market research
-// positioning so Google ranks Meri for what it is: the fastest way to
+// positioning so Google ranks Menen for what it is: the fastest way to
 // research real prices and real answers in any city.
 export const metadata: Metadata = {
   metadataBase: new URL("https://circubawd.vercel.app"),
   // v269 GLOBAL SEO: the title / description / keywords now say the coverage
   // out loud - any city, any country, any currency - so Google and the AI
-  // answer engines rank Meri for worldwide price research, not one
+  // answer engines rank Menen for worldwide price research, not one
   // market. (The community itself is worldwide: prices post wherever locals
   // post, the composer resolves every UN member state, and the app UI ships
   // in six languages.)
-  title: "Meri · Market research in minutes - real prices and answers from locals in any country",
-  description: "Real local prices from any city and any country, cash-bounty questions answered in minutes, an AI price scanner, itemized proforma estimates and registered sellers - the worldwide crowd-sourced price guide, free on Meri.",
-  keywords: ["market research", "market research tool", "best market research tool", "price intelligence", "consumer insights", "field research", "real local prices", "prices worldwide", "global price comparison", "cost of living comparison", "travel prices", "travel budget planner", "what things cost", "what things cost around the world", "verified locals", "community prices", "local prices any country", "find local businesses", "proforma", "registered sales", "Meri"],
-  authors: [{ name: "Meri Team" }],
+  title: "Menen · Market research in minutes - real prices and answers from locals in any country",
+  description: "Real local prices from any city and any country, cash-bounty questions answered in minutes, an AI price scanner, itemized proforma estimates and registered sellers - the worldwide crowd-sourced price guide, free on Menen.",
+  keywords: ["market research", "market research tool", "best market research tool", "price intelligence", "consumer insights", "field research", "real local prices", "prices worldwide", "global price comparison", "cost of living comparison", "travel prices", "travel budget planner", "what things cost", "what things cost around the world", "verified locals", "community prices", "local prices any country", "find local businesses", "proforma", "registered sales", "Menen"],
+  authors: [{ name: "Menen Team" }],
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
-    title: "Meri",
+    title: "Menen",
     statusBarStyle: "black-translucent",
   },
   formatDetection: { telephone: false },
@@ -78,10 +78,10 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
-    title: "Meri · Market research in minutes - real prices and answers from locals in any country",
-    description: "Real local prices from any city and any country, cash-bounty questions answered in minutes, an AI price scanner, itemized proforma estimates and registered sellers - the worldwide crowd-sourced price guide, free on Meri.",
+    title: "Menen · Market research in minutes - real prices and answers from locals in any country",
+    description: "Real local prices from any city and any country, cash-bounty questions answered in minutes, an AI price scanner, itemized proforma estimates and registered sellers - the worldwide crowd-sourced price guide, free on Menen.",
     url: "/",
-    siteName: "Meri",
+    siteName: "Menen",
     type: "website",
     locale: "en_US",
     images: [
@@ -89,21 +89,21 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Meri - know what things actually cost anywhere in the world, from the locals",
+        alt: "Menen - know what things actually cost anywhere in the world, from the locals",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Meri · Market research in minutes - real prices and answers from locals in any country",
-    description: "Real local prices from any city and any country, cash-bounty questions answered in minutes, an AI price scanner, itemized proforma estimates and registered sellers - the worldwide crowd-sourced price guide, free on Meri.",
+    title: "Menen · Market research in minutes - real prices and answers from locals in any country",
+    description: "Real local prices from any city and any country, cash-bounty questions answered in minutes, an AI price scanner, itemized proforma estimates and registered sellers - the worldwide crowd-sourced price guide, free on Menen.",
     images: ["/og-image.png"],
   },
 };
 
 // v114 AI/SEO: sitewide structured data. Three schema.org entities so both
 // classic search engines and AI answer engines (ChatGPT search, Perplexity,
-// Google AI Overviews, Copilot) can quote Meri accurately: the site
+// Google AI Overviews, Copilot) can quote Menen accurately: the site
 // itself, the installable application, and the organization behind it.
 // Facts only - no invented ratings, no invented numbers.
 const SITE_JSON_LD = {
@@ -112,7 +112,7 @@ const SITE_JSON_LD = {
     {
       "@type": "WebSite",
       "@id": "https://circubawd.vercel.app/#website",
-      "name": "Meri",
+      "name": "Menen",
       "url": "https://circubawd.vercel.app/",
       "inLanguage": "en",
       "description":
@@ -121,7 +121,7 @@ const SITE_JSON_LD = {
     {
       "@type": "WebApplication",
       "@id": "https://circubawd.vercel.app/#app",
-      "name": "Meri",
+      "name": "Menen",
       "url": "https://circubawd.vercel.app/",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any (installable web app - Android, iOS, desktop)",
@@ -158,7 +158,7 @@ const SITE_JSON_LD = {
     {
       "@type": "Organization",
       "@id": "https://circubawd.vercel.app/#org",
-      "name": "Meri",
+      "name": "Menen",
       "url": "https://circubawd.vercel.app/",
       "logo": "https://circubawd.vercel.app/logo.png",
       "email": "support@tenetbid.com",
@@ -196,7 +196,7 @@ export const viewport: Viewport = {
 const BOOT_STYLE = `html.circub-booting body>*:not(#circub-boot){display:none!important}
 #circub-boot{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#02140c;color:#eaf2ee;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
 html.circub-ready #circub-boot{display:none}
-#circub-boot .circub-mark{width:58px;height:58px;border-radius:9999px;background:#14c37c;color:#02140c;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;line-height:1}
+#circub-boot .circub-mark{width:58px;height:58px}
 #circub-boot b{font-size:20px;letter-spacing:.2px}
 #circub-boot small{font-size:13px;opacity:.72}
 @keyframes circub-boot-spin{to{transform:rotate(360deg)}}
@@ -232,10 +232,11 @@ export default function RootLayout({
             body so it beats every other paint; <noscript> below unhides the
             app for no-JS visitors and crawlers. */}
         <style id="circub-boot-style" dangerouslySetInnerHTML={{ __html: BOOT_STYLE }} />
-        <div id="circub-boot" role="status" aria-label="Meri is loading">
+        <div id="circub-boot" role="status" aria-label="Menen is loading">
           <div className="circub-ring" />
-          <div className="circub-mark" aria-hidden="true">M</div>
-          <b>Meri</b>
+          {/* v278: the boot mark is the user's real logo (logo-mark.png), not a letter tile */}
+          <img src="/logo-mark.png" alt="" width={58} height={58} className="circub-mark" aria-hidden="true" />
+          <b>Menen</b>
           <small>Loading local prices…</small>
         </div>
         <noscript>

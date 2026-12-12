@@ -3,8 +3,8 @@ import { LegalPage } from '@/components/social/legal-page'
 import { PRIVACY_DOC } from '@/lib/legal-content'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy - Meri',
-  description: 'How Meri (Tenetbid) collects, uses, shares, and protects your information.',
+  title: 'Privacy Policy - Menen',
+  description: 'How Menen (Tenetbid) collects, uses, shares, and protects your information.',
 }
 
 export default function PrivacyPage() {

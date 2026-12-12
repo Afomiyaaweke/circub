@@ -13,7 +13,7 @@ interface RegisterBody {
   // Shared
   email: string
   password: string
-  // Shareable profile handle (Meri.app/u/<username>) - required, unique
+  // Shareable profile handle (Menen.app/u/<username>) - required, unique
   username?: string
   // Personal
   name?: string
