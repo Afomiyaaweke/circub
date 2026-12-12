@@ -54,6 +54,18 @@ a /home/z/circub symlink for the probes' hardcoded paths; the sqlite DB
 survived at /home/z/my-project/db/custom.db and prisma db push synced the
 schema in 18ms.
 
+PROD VERIFIED (2026-12-12): pushed (f5b9b74..ee90b1d), Vercel deployed
+circub-v277 in ~90s. task277_prod_spotcheck 21/21 on
+https://circubawd.vercel.app - served version + sw.js v277, boot splash
+Meri + M mark, <title>/manifest/llms.txt Meri, logo-mark green-on-
+transparent with zero black pixels, og-image serves, "circubAwd" nowhere
+in the served HTML with every lowercase circubawd inside a vercel.app URL,
+desktop "Get the app" + "Sign up free" + adjacency + "Install the Meri app"
+dialog + header logo alt Meri, 320 short label + slack + zero overflow,
+member guest-only install. NOTE: Vercel's bot checkpoint now challenges the
+python-requests TLS fingerprint, so the spotcheck's plain fetches ride
+curl; Playwright passes untouched.
+
 ## v276 (2026-12-04) - the guest header row fits 320px: short "Sign up" label on phones
 User pushed the missing repo PAT, so v275 (code + worklog) landed on GitHub
 and Vercel auto-deployed it. The v275 prod spotcheck then failed exactly ONE
