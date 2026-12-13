@@ -15,14 +15,18 @@ const geistSans = Geist({
 // v114 SEO: every absolute URL (OG, twitter, canonical, JSON-LD) must resolve
 // against the PRODUCTION origin - without metadataBase Next.js falls back to
 // localhost and social cards / search results break silently.
-// v238: origin fixed to the CANONICAL host circubawd.vercel.app (the old
+// v238: origin fixed to the then-canonical circubawd.vercel.app host (the old
 // circub.vercel.app hostname 301-redirects to it - canonicals, OG URLs and
 // JSON-LD @ids must never point at a redirecting domain), and the title /
+// v281: metadataBase + every JSON-LD @id/url/logo moved to
+// https://mudayi.vercel.app - the Vercel project was renamed circubAwd
+// -> mudayi, so the canonical host changed (circubawd.vercel.app only
+// 307-redirects to it). Sitemap/robots/llms moved in the same release.
 // description / keywords / structured data now carry the market research
 // positioning so Google ranks Mudayi for what it is: the fastest way to
 // research real prices and real answers in any city.
 export const metadata: Metadata = {
-  metadataBase: new URL("https://circubawd.vercel.app"),
+  metadataBase: new URL("https://mudayi.vercel.app"),
   // v269 GLOBAL SEO: the title / description / keywords now say the coverage
   // out loud - any city, any country, any currency - so Google and the AI
   // answer engines rank Mudayi for worldwide price research, not one
@@ -32,8 +36,9 @@ export const metadata: Metadata = {
   // v280: the tab title is exactly "Mudayi Market Research" on EVERY page
   // (user request) - the v269 coverage copy lives on in description/keywords.
   title: "Mudayi Market Research",
-  description: "Real local prices from any city and any country, cash-bounty questions answered in minutes, an AI price scanner, itemized proforma estimates and registered sellers - the worldwide crowd-sourced price guide, free on Mudayi.",
-  keywords: ["market research", "market research tool", "best market research tool", "price intelligence", "consumer insights", "field research", "real local prices", "prices worldwide", "global price comparison", "cost of living comparison", "travel prices", "travel budget planner", "what things cost", "what things cost around the world", "verified locals", "community prices", "local prices any country", "find local businesses", "proforma", "registered sales", "Mudayi"],
+  description: "American business solution for market research: real local prices in any city and any country, cash-bounty questions answered by locals in minutes, an AI price scanner, itemized proforma estimates and registered sellers - free on Mudayi.",
+  keywords: ["market research", "market research tool", "best market research tool", "price intelligence", "consumer insights", "field research", "real local prices", "prices worldwide", "global price comparison", "cost of living comparison", "travel prices", "travel budget planner", "what things cost", "what things cost around the world", "verified locals", "community prices", "local prices any country", "find local businesses", "proforma", "registered sales", "american business solution",
+   "american business solution for market research", "Mudayi"],
   authors: [{ name: "Mudayi Team" }],
   manifest: "/manifest.webmanifest",
   appleWebApp: {
@@ -81,7 +86,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Mudayi Market Research",
-    description: "Real local prices from any city and any country, cash-bounty questions answered in minutes, an AI price scanner, itemized proforma estimates and registered sellers - the worldwide crowd-sourced price guide, free on Mudayi.",
+    description: "American business solution for market research: real local prices in any city and any country, cash-bounty questions answered by locals in minutes, an AI price scanner, itemized proforma estimates and registered sellers - free on Mudayi.",
     url: "/",
     siteName: "Mudayi",
     type: "website",
@@ -98,7 +103,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Mudayi Market Research",
-    description: "Real local prices from any city and any country, cash-bounty questions answered in minutes, an AI price scanner, itemized proforma estimates and registered sellers - the worldwide crowd-sourced price guide, free on Mudayi.",
+    description: "American business solution for market research: real local prices in any city and any country, cash-bounty questions answered by locals in minutes, an AI price scanner, itemized proforma estimates and registered sellers - free on Mudayi.",
     images: ["/og-image.png"],
   },
 };
@@ -113,23 +118,23 @@ const SITE_JSON_LD = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://circubawd.vercel.app/#website",
+      "@id": "https://mudayi.vercel.app/#website",
       "name": "Mudayi",
-      "url": "https://circubawd.vercel.app/",
+      "url": "https://mudayi.vercel.app/",
       "inLanguage": "en",
       "description":
-        "Market research in minutes, worldwide: locals in any city and any country post real prices for products, services, restaurants and transport, answer cash-bounty questions, and the community votes so accurate data rises to the top.",
+        "The American business solution for market research, worldwide: locals in any city and any country post real prices for products, services, restaurants and transport, answer cash-bounty questions, and the community votes so accurate data rises to the top.",
     },
     {
       "@type": "WebApplication",
-      "@id": "https://circubawd.vercel.app/#app",
+      "@id": "https://mudayi.vercel.app/#app",
       "name": "Mudayi",
-      "url": "https://circubawd.vercel.app/",
+      "url": "https://mudayi.vercel.app/",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any (installable web app - Android, iOS, desktop)",
       "browserRequirements": "Requires JavaScript",
       "description":
-        "The fastest market research tool for any city and any country: real local prices, cash-bounty questions answered by locals in minutes, an AI price scanner, an itemized proforma cost estimator, on-demand research talent, and registered sellers. Free, no app store needed.",
+        "The American business solution for market research for any city and any country: real local prices, cash-bounty questions answered by locals in minutes, an AI price scanner, an itemized proforma cost estimator, on-demand research talent, and registered sellers. Free, no app store needed.",
       // v269 GLOBAL: tell the machines the coverage explicitly - worldwide
       // service area, prices in any currency, and the six UI languages the
       // app actually ships in (i18n.tsx LANGUAGES).
@@ -154,15 +159,15 @@ const SITE_JSON_LD = {
       ],
       "publisher": {
         "@type": "Organization",
-        "@id": "https://circubawd.vercel.app/#org",
+        "@id": "https://mudayi.vercel.app/#org",
       },
     },
     {
       "@type": "Organization",
-      "@id": "https://circubawd.vercel.app/#org",
+      "@id": "https://mudayi.vercel.app/#org",
       "name": "Mudayi",
-      "url": "https://circubawd.vercel.app/",
-      "logo": "https://circubawd.vercel.app/logo.png",
+      "url": "https://mudayi.vercel.app/",
+      "logo": "https://mudayi.vercel.app/logo.png",
       "email": "support@tenetbid.com",
       "areaServed": "Worldwide",
     },

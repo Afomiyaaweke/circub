@@ -1,5 +1,85 @@
 # circubAwd worklog
 
+## v281 (2026-12-13) - SEO surface moved to mudayi.vercel.app + "American business solution for market research" positioning
+User: "make the sitemap and the google searhc too to mudayi and make ti
+american buisness solution for market research and".
+
+CONTEXT: v280 left prod 24/27 with one root cause (DATABASE_URL value
+unusable / Neon suspended -> every DB touch 500ing, real sign-ins blocked
+only by the DB). BEFORE this release the owner fixed it: /api/diag/env now
+reports db.ok=true on prod and the homepage serves 200 - the v280 blocker
+cleared owner-side, so this release ships on a healthy database.
+
+SEO ORIGIN FLIP (sitemap + "google search" surface -> mudayi): the Vercel
+project was renamed circubAwd -> mudayi, so circubawd.vercel.app now only
+307-redirects - and a sitemap/canonical/JSON-LD graph of redirecting URLs is
+the classic way to tell Google to index "the other site". v281 moves every
+LIVE old-origin URL to https://mudayi.vercel.app:
+- src/app/sitemap.ts: BASE flipped (all 5 static routes + every /g/<user>
+  talent page now emit mudayi URLs); history comment updated.
+- src/app/layout.tsx: metadataBase + all 9 JSON-LD/OG absolute URLs (@id
+  #website/#app/#org, url x2, logo) -> mudayi; v281 note added next to the
+  v238 note.
+- public/robots.txt: header + Sitemap: line + v238 comment -> mudayi; the
+  file now contains ZERO circubawd mentions (caught by the new S4/P9b
+  asserts after my own first rewrite mentioned the old host in a comment).
+- public/llms.txt: all 7 URLs (Website/Contact/Pages) -> mudayi.
+- Follow-on origin carriers: contact FORMSUBMIT_ORIGIN_FALLBACK, forgot +
+  email-notify APP_ORIGIN email-link fallbacks, ai-backends Referer,
+  bulk/parse bot UA site URL, the 4 SSR share-link fallbacks (post-card /
+  local-price-card / live-zone-tab x2), auth-options + nextauth route
+  comment examples, landing FAQ install answer ("Open mudayi.vercel.app
+  in your phone's browser").
+- UNCHANGED on purpose: roles.ts circubawd_ROLES identifiers, back-close
+  history markers, saved-items localStorage key, username.ts reserved list,
+  og-image bytes (v279 wordmark card) - technical layer / non-search
+  surfaces, per the v279 scope line.
+
+POSITIONING (user: "make it american business solution for market
+research"): the Google-visible copy now leads with it - metadata +
+openGraph + twitter description (3 spots) -> "American business solution
+for market research: real local prices in any city and any country,
+cash-bounty questions answered by locals in minutes, an AI price scanner,
+itemized proforma estimates and registered sellers - free on Mudayi.";
+keywords gain "american business solution(+) for market research"; both
+JSON-LD entity descriptions lead with the phrase; llms.txt opening line ->
+"Mudayi is the American business solution for market research - a free
+market research tool powered by real locals: ..."; manifest description
+gains the positioning; the landing hero kicker chip -> "The American
+business solution for market research" (was "Real people. Real data.
+Market research in minutes." - the H1/copy i18n block untouched). Page
+<title> stays exactly "Mudayi Market Research" everywhere (v280).
+
+VERSION: APP_VERSION v281 + sw.js circub-v281 (bumped together).
+
+PROBES: v281_repoint_probes.py re-pointed v280->v281 markers across the
+suite and patched every SEO assert the flip touched (task238 robots/
+sitemap/canonical/FAQ/ld+json/chip, task238_prod_verify BASE+8 asserts,
+task269 hreflang x2 + canonical, task256 fixture, task249/229/259/271
+BASEs, N8 robots line in task277/278/279/280). Minted task281_seo_probe
+(S1-S16 on top of the v280 block: sitemap/robots/llms URLs + zero-circubawd
+invariants, canonical, og:url, description x3, JSON-LD @ids+logo, keywords,
+hero chip, manifest) and task281_prod_spotcheck (P9a-P9h same surface on
+https://mudayi.vercel.app). Two honest catches during the run: N7 llms
+asserts still expected the old opening sentence (re-pointed x5) and S4
+flagged my own robots.txt comment rewrite (fixed; zero circubawd mentions
+in the file).
+
+Proof: full local regression 641 green / 27 probes / 0 fail (task239 29,
+task257 8, task258 11+9, task259 15, task260 9, task261 14, task262 21,
+task263 20+24, task264 52, task265 24, task266 13, task267 28, task268 16,
+task269 29, task270 22, task271 8, task272 23, task274 24, task275 23,
+task276 31, task277 27, task278 30, task279 31, task280 42, task281 58);
+tsc 20 baseline (zero new); clean rebuild (rm -rf .next) exit 0. Prod gate
+on the mudayi.vercel.app deployment: task281_prod_spotcheck (P1-P9) +
+task280_google_probe (G1-G6, the OAuth dance end-to-end now that the DB is
+back) - results land in the PROD VERIFIED push. OWNER NOTE for Google
+Search Console: add a URL-prefix property for https://mudayi.vercel.app
+(or a Domain property when the custom DNS lands), verify with a NEW meta
+token (the layout verification tag still carries the v115 token), then
+submit https://mudayi.vercel.app/sitemap.xml - Search Console submissions
+are owner-side, the code now serves everything the new property needs.
+
 ## v280 (2026-12-13) - titles "Mudayi Market Research" everywhere + diag endpoint (post-rename auth/db investigation)
 User: "google auth is not working and change the title to mudayi market
 research in all place".

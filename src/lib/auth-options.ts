@@ -35,7 +35,7 @@ if (
 // origin), so whatever this module exports under `url` is never used by the
 // core - redirect_uri, callbackUrl validation and every redirect are built
 // from the REQUEST host (verified: prod handshake emits redirect_uri=
-// https://circubawd.vercel.app/... even when this function returned the
+// https://mudayi.vercel.app/... even when this function returned the
 // per-deployment VERCEL_URL). The helper below is kept only as
 // documentation + for anything external that reads nextAuthOptions.url
 // directly; the old VERCEL_URL branch that returned rotating per-deployment

@@ -144,7 +144,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How do I install the Mudayi app on my phone?",
-    a: "Open circubawd.vercel.app in your phone's browser. On Android tap 'Get the mobile app' and confirm, or use Chrome's menu > Install app. On iPhone tap the share button in Safari and choose 'Add to Home Screen'. The app opens full-screen with its own icon, like a native app.",
+    a: "Open mudayi.vercel.app in your phone's browser. On Android tap 'Get the mobile app' and confirm, or use Chrome's menu > Install app. On iPhone tap the share button in Safari and choose 'Add to Home Screen'. The app opens full-screen with its own icon, like a native app.",
   },
   {
     q: "How are prices verified?",
@@ -515,7 +515,7 @@ export function LandingPage({ onSignUp, onLogin, stats = null }: LandingPageProp
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-[#059669]/25 bg-white px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#059669] shadow-sm">
               <TrendingUp className="h-3 w-3" />
-              Real people. Real data. Market research in minutes.
+              The American business solution for market research
             </div>
 
             <h1

@@ -124,7 +124,7 @@ async function pollinationsChat(
 ): Promise<unknown> {
   const res = await fetch(POLLINATIONS_URL, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Referer: 'https://circubawd.vercel.app' },
+    headers: { 'Content-Type': 'application/json', Referer: 'https://mudayi.vercel.app' },
     body: JSON.stringify({ model, ...body }),
     signal: AbortSignal.timeout(timeoutMs),
   })

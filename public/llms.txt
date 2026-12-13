@@ -1,6 +1,7 @@
 # Mudayi
 
-> Mudayi is a free market research tool powered by real locals: real,
+> Mudayi is the American business solution for market research - a free
+> market research tool powered by real locals: real,
 > current prices for everyday things in any city - food, transport, hotels,
 > services - cash-bounty questions answered by people who live there in
 > minutes, an AI price scanner, an itemized proforma cost estimator, and
@@ -34,16 +35,16 @@ question a local can answer in minutes.
 
 ## Key facts
 
-- Website: https://circubawd.vercel.app
+- Website: https://mudayi.vercel.app
 - Platforms: any browser; installable PWA (Android, iOS, desktop)
 - Price: free
 - Languages: English, Amharic, Kiswahili, Arabic, French, Chinese
-- Contact: https://circubawd.vercel.app/contact (support@tenetbid.com)
+- Contact: https://mudayi.vercel.app/contact (support@tenetbid.com)
 
 ## Pages
 
-- [Home](https://circubawd.vercel.app/)
-- [Help Board](https://circubawd.vercel.app/help)
-- [Contact](https://circubawd.vercel.app/contact)
-- [Privacy policy](https://circubawd.vercel.app/privacy)
-- [Terms of service](https://circubawd.vercel.app/terms)
+- [Home](https://mudayi.vercel.app/)
+- [Help Board](https://mudayi.vercel.app/help)
+- [Contact](https://mudayi.vercel.app/contact)
+- [Privacy policy](https://mudayi.vercel.app/privacy)
+- [Terms of service](https://mudayi.vercel.app/terms)

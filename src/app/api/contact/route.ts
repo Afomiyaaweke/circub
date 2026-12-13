@@ -30,7 +30,7 @@ import { checkRateLimit, sanitizeInput } from '@/lib/session'
 export const maxDuration = 30
 
 const CONTACT_INBOX_FALLBACK = 'afomiyaaweke20@gmail.com'
-const FORMSUBMIT_ORIGIN_FALLBACK = 'https://circubawd.vercel.app'
+const FORMSUBMIT_ORIGIN_FALLBACK = 'https://mudayi.vercel.app'
 
 export async function POST(req: NextRequest) {
   try {

@@ -91,7 +91,7 @@ async function fetchTextFromUrl(raw: string): Promise<{ text: string; kind: stri
       signal: ctrl.signal,
       redirect: 'follow',
       headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; CircubPriceBot/1.0; +https://circubawd.vercel.app)',
+        'User-Agent': 'Mozilla/5.0 (compatible; CircubPriceBot/1.0; +https://mudayi.vercel.app)',
         'Accept': 'text/html, text/plain, text/csv, */*',
       },
     })
