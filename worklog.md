@@ -8,7 +8,7 @@ partial-word can corrupt) across all six i18n dictionaries, SSR
 title/meta/JSON-LD, boot splash (<b>Mudayi</b> + aria-label "Mudayi is
 loading"), manifest name/short_name, llms.txt + robots.txt, install dialog
 "Install the Mudayi app", legal content, auth emails, AI prompt copy, share
-posters, capcacitor appName. Reserved usernames gain 'mudayi'; BOTH past
+posters, capacitor appName. Reserved usernames gain 'mudayi'; BOTH past
 brand names 'meri' and 'menen' stay reserved. THE ONLY pixel asset carrying
 the name is the og card, so it is regenerated with the Mudayi wordmark
 (1200x630, 55786B) from the same uploaded green-M mark and pipeline; EVERY
@@ -46,6 +46,23 @@ deployment lands (integration fix / redeploy / custom domain wired), it
 serves Mudayi v279 directly. task279_prod_spotcheck (minted, P4a3
 Menen-nowhere added) runs as soon as prod answers again; DNS A @ ->
 216.198.79.1 for the user's custom domain is in progress on the user side.
+
+PROD VERIFIED (23/23, task279_prod_spotcheck against
+https://mudayi.vercel.app): the user renamed the Vercel project to
+"mudayi" in the dashboard and the v279 push (1d0f42c) fired the deployment.
+Prod now serves Mudayi v279 (P1a version + P1b sw.js circub-v279), the
+name everywhere (P2a-d boot splash/title/manifest/llms), the green-M mark
+green-on-transparency with the byte pins (P3a-c), zero circubAwd / Meri /
+Menen in served HTML (P4a/a2/a3) with lowercase circubawd only inside
+vercel.app canonical URLs (P4b), and every v275/v276 contract holds on the
+new origin (P5a-f desktop Get-the-app + 'Install the Mudayi app' dialog,
+P6 320px zero overflow + slack, P7a-c member shell + guest-only
+header-install). circubawd.vercel.app 307-redirects to mudayi.vercel.app,
+so old links keep working. Follow-ups for a later session: Vercel env
+NEXTAUTH_URL / in-app APP_ORIGIN canonical still say circubawd.vercel.app
+(harmless while the redirect exists - flip them when the custom domain
+lands) and the custom-domain DNS A @ -> 216.198.79.1 is pending
+propagation at the registrar.
 
 ## v278 (2026-12-13) - the name is Menen + every logo in the app is the user's mark
 User: "make the name menen and make every logo in sid the app to like the
