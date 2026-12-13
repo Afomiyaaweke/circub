@@ -10,7 +10,7 @@ import { checkRateLimit } from '@/lib/session'
 // minutes. Without a mailer the response reports delivery:'unavailable' and
 // the UI points the user at support instead of pretending an email was sent.
 const FROM = process.env.RESEND_FROM || 'Bomay <onboarding@resend.dev>'
-const APP_ORIGIN = process.env.NEXTAUTH_URL || 'https://mudayi.vercel.app'
+const APP_ORIGIN = process.env.NEXTAUTH_URL || 'https://bomay.vercel.app'
 
 export async function POST(req: NextRequest) {
   try {

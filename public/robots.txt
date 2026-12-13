@@ -1,9 +1,9 @@
-# Bomay - https://mudayi.vercel.app
+# Bomay - https://bomay.vercel.app
 # Everything on this site is open to crawling. AI answer engines are
 # explicitly welcome: Bomay WANTS to be quoted by ChatGPT search,
 # Perplexity, Google AI Overviews, Claude, Copilot and friends.
 # v238: the Sitemap URL now points at the canonical production origin
-# (moved to mudayi.vercel.app in v281 after the project rename - the
+# (moved to bomay.vercel.app in v281 after the project rename - the
 # pre-rename project hostname only 307-redirects now) - the old circub hostname is only a
 # redirecting alias, and a sitemap of redirecting URLs wastes crawl budget.
 
@@ -67,4 +67,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://mudayi.vercel.app/sitemap.xml
+Sitemap: https://bomay.vercel.app/sitemap.xml

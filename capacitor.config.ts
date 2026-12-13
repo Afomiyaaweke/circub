@@ -23,10 +23,10 @@ const config: CapacitorConfig = {
     // (read: slow loads) and any navigation to the redirect target left the
     // app shell (allowNavigation did not cover it). Change here if the
     // domain ever moves.
-    url: 'https://mudayi.vercel.app',
+    url: 'https://bomay.vercel.app',
     androidScheme: 'https',
     // Keep navigations inside the app instead of opening the browser
-    allowNavigation: ['mudayi.vercel.app'],
+    allowNavigation: ['bomay.vercel.app'],
   },
 };
 

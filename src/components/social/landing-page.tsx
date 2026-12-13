@@ -144,7 +144,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How do I install the Bomay app on my phone?",
-    a: "Open mudayi.vercel.app in your phone's browser. On Android tap 'Get the mobile app' and confirm, or use Chrome's menu > Install app. On iPhone tap the share button in Safari and choose 'Add to Home Screen'. The app opens full-screen with its own icon, like a native app.",
+    a: "Open bomay.vercel.app in your phone's browser. On Android tap 'Get the mobile app' and confirm, or use Chrome's menu > Install app. On iPhone tap the share button in Safari and choose 'Add to Home Screen'. The app opens full-screen with its own icon, like a native app.",
   },
   {
     q: "How are prices verified?",

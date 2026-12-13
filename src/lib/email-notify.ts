@@ -28,7 +28,7 @@ import { db } from '@/lib/db'
 
 const RESEND_URL = process.env.RESEND_API_URL || 'https://api.resend.com'
 const FROM = process.env.RESEND_FROM || 'Bomay <onboarding@resend.dev>'
-const APP_ORIGIN = process.env.NEXTAUTH_URL || 'https://mudayi.vercel.app'
+const APP_ORIGIN = process.env.NEXTAUTH_URL || 'https://bomay.vercel.app'
 const MAX_RECIPIENTS = 50
 
 function esc(v: string): string {

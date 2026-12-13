@@ -493,7 +493,7 @@ export function LiveZoneTab({ me, onMessage, onJoinTalent, onRequireSignUp, high
 
   const shareQuest = async (q: QuestRow) => {
     const url = typeof window === 'undefined'
-      ? 'https://mudayi.vercel.app'
+      ? 'https://bomay.vercel.app'
       : `${window.location.origin}/?quest=${q.id}`
     const text = `Bounty: ${q.title} - ${fmtBounty(q.bountyUsd, q.bountyCurrency)} in ${q.location}`
     try {
@@ -544,7 +544,7 @@ export function LiveZoneTab({ me, onMessage, onJoinTalent, onRequireSignUp, high
 
   const shareGuide = async (g: any) => {
     const url = typeof window === 'undefined'
-      ? 'https://mudayi.vercel.app'
+      ? 'https://bomay.vercel.app'
       : g.username
         ? `${window.location.origin}/g/${g.username}`
         : `${window.location.origin}/?guide=${g.id}`

@@ -19,14 +19,14 @@ const geistSans = Geist({
 // circub.vercel.app hostname 301-redirects to it - canonicals, OG URLs and
 // JSON-LD @ids must never point at a redirecting domain), and the title /
 // v281: metadataBase + every JSON-LD @id/url/logo moved to
-// https://mudayi.vercel.app - the Vercel project was renamed circubAwd
+// https://bomay.vercel.app - the Vercel project was renamed circubAwd
 // -> bomay, so the canonical host changed (circubawd.vercel.app only
 // 307-redirects to it). Sitemap/robots/llms moved in the same release.
 // description / keywords / structured data now carry the market research
 // positioning so Google ranks Bomay for what it is: the fastest way to
 // research real prices and real answers in any city.
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mudayi.vercel.app"),
+  metadataBase: new URL("https://bomay.vercel.app"),
   // v269 GLOBAL SEO: the title / description / keywords now say the coverage
   // out loud - any city, any country, any currency - so Google and the AI
   // answer engines rank Bomay for worldwide price research, not one
@@ -118,18 +118,18 @@ const SITE_JSON_LD = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://mudayi.vercel.app/#website",
+      "@id": "https://bomay.vercel.app/#website",
       "name": "Bomay",
-      "url": "https://mudayi.vercel.app/",
+      "url": "https://bomay.vercel.app/",
       "inLanguage": "en",
       "description":
         "The American business solution for market research, worldwide: locals in any city and any country post real prices for products, services, restaurants and transport, answer cash-bounty questions, and the community votes so accurate data rises to the top.",
     },
     {
       "@type": "WebApplication",
-      "@id": "https://mudayi.vercel.app/#app",
+      "@id": "https://bomay.vercel.app/#app",
       "name": "Bomay",
-      "url": "https://mudayi.vercel.app/",
+      "url": "https://bomay.vercel.app/",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any (installable web app - Android, iOS, desktop)",
       "browserRequirements": "Requires JavaScript",
@@ -159,15 +159,15 @@ const SITE_JSON_LD = {
       ],
       "publisher": {
         "@type": "Organization",
-        "@id": "https://mudayi.vercel.app/#org",
+        "@id": "https://bomay.vercel.app/#org",
       },
     },
     {
       "@type": "Organization",
-      "@id": "https://mudayi.vercel.app/#org",
+      "@id": "https://bomay.vercel.app/#org",
       "name": "Bomay",
-      "url": "https://mudayi.vercel.app/",
-      "logo": "https://mudayi.vercel.app/logo.png",
+      "url": "https://bomay.vercel.app/",
+      "logo": "https://bomay.vercel.app/logo.png",
       "email": "support@tenetbid.com",
       "areaServed": "Worldwide",
     },

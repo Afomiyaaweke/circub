@@ -35,16 +35,16 @@ question a local can answer in minutes.
 
 ## Key facts
 
-- Website: https://mudayi.vercel.app
+- Website: https://bomay.vercel.app
 - Platforms: any browser; installable PWA (Android, iOS, desktop)
 - Price: free
 - Languages: English, Amharic, Kiswahili, Arabic, French, Chinese
-- Contact: https://mudayi.vercel.app/contact (support@tenetbid.com)
+- Contact: https://bomay.vercel.app/contact (support@tenetbid.com)
 
 ## Pages
 
-- [Home](https://mudayi.vercel.app/)
-- [Help Board](https://mudayi.vercel.app/help)
-- [Contact](https://mudayi.vercel.app/contact)
-- [Privacy policy](https://mudayi.vercel.app/privacy)
-- [Terms of service](https://mudayi.vercel.app/terms)
+- [Home](https://bomay.vercel.app/)
+- [Help Board](https://bomay.vercel.app/help)
+- [Contact](https://bomay.vercel.app/contact)
+- [Privacy policy](https://bomay.vercel.app/privacy)
+- [Terms of service](https://bomay.vercel.app/terms)

@@ -1,5 +1,49 @@
 # circubAwd worklog
 
+## v283 (2026-12-14) - SEO/origin surface moved to bomay.vercel.app (owner renamed the Vercel project again)
+Follow-up to v282 discovered during prod verification: while v282 was
+deploying, the owner renamed the Vercel project mudayi -> bomay in the
+dashboard (the SAME owner move that fixed the v278 integration stall).
+bomay.vercel.app served v282 with 200 immediately; mudayi.vercel.app went
+to a bare DEPLOYMENT_NOT_FOUND 404 - NO redirect this time - which left the
+just-shipped v282 SEO surface (metadataBase, canonical, sitemap, robots,
+llms, JSON-LD @ids, share/email URLs) pointing at a dead 404 domain: the
+exact "telling Google to index the other site" hazard v281 fixed.
+
+v283 runs the v281-class origin flip AGAIN, mudayi.vercel.app ->
+https://bomay.vercel.app everywhere (18 files): layout.tsx metadataBase +
+all JSON-LD/OG absolute URLs, sitemap.ts BASE, robots.txt Sitemap line,
+llms.txt Website/Contact/Pages, email APP_ORIGIN + footer links, contact /
+forgot / bulk-parse routes, ai-backends citation host, auth route +
+auth-options docs comments (NextAuth builds redirect_uri from the REQUEST
+host so Google sign-in follows the new domain automatically - the owner
+must register https://bomay.vercel.app/api/auth/callback/google in Google
+Cloud Console and add a Search Console property for bomay.vercel.app),
+share URLs in post-card / local-price-card / landing-page / live-zone-tab,
+capacitor server.url + allowNavigation (already mudayi after v282 - now
+bomay), app-version v283 + sw.js circub-v283. worklog history untouched;
+username.ts keeps 'mudayi' reserved (historical name).
+
+Probes: v283_origin_flip.py re-pointed 40 probe files (BASE + cookie
+domains + assertion URLs to bomay.vercel.app, version pins to v283) and
+minted task283_prod_spotcheck.py from the v282 one; run_v283_regression.sh
+created.
+
+Pipeline: tsc 20 baseline (zero new); next build exit 0. Regression
+run_v283_regression.sh: 27 probes, 641 checks green (task239 29,
+task257 8, task258 11+9, task259 15, task260 9, task261 14, task262 21,
+task263 20+24, task264 52, task265 24, task266 13, task267 28, task268 16,
+task269 29, task270 22, task271 8, task272 23, task274 24, task275 23,
+task276 31, task277 27, task278 30, task279 31, task280 42, task281 58).
+One environment lesson recorded: chunk 1 initially showed 6 bogus failures
+- a stale next-server (Next renames its process title, so
+pkill -f "next start" misses it) had survived from the screenshots session
+and served the v282-era runtime while .next was swapped underneath (SSR
+HTML v283, client chunk hashes 404 -> hydration-dead pages). The hardened
+preamble (pkill next-server + port-free check + served-version gate) is
+now part of every chunk; the makeup chunk went green and the full suite
+re-ran clean.
+
 ## v282 (2026-12-14) - the name is Bomay + the user's blue-B logo + everything green goes blue
 User: "change the name to bomay and the logo and make every thing to blue
 too" (with the blue-B logo image attached).
