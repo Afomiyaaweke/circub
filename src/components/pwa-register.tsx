@@ -29,7 +29,7 @@ if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
 }
 
 /**
- * Registers the Menen service worker (production only).
+ * Registers the Mudayi service worker (production only).
  *
  * Update flow (keeps MOBILE and WEB on the same build - v228 hardening):
  *  1. sw.js is network-first for navigations, so every open loads the latest

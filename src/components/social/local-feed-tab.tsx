@@ -40,7 +40,7 @@ const FEED_STEP = 10
 // ============================================================================
 // v269 GLOBAL SEO - WORLD SAMPLE PRICES strip.
 // The Local feed is the app's crawled home surface, and every real post on
-// it today comes from one market, so crawlers read Menen as a single-
+// it today comes from one market, so crawlers read Mudayi as a single-
 // country site. These display-only sample cards sit ABOVE the "Local
 // Products" grid whenever no filter is active and show the SAME card format
 // from eight cities across four continents, each in its own currency -

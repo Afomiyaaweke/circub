@@ -19,24 +19,24 @@ const geistSans = Geist({
 // circub.vercel.app hostname 301-redirects to it - canonicals, OG URLs and
 // JSON-LD @ids must never point at a redirecting domain), and the title /
 // description / keywords / structured data now carry the market research
-// positioning so Google ranks Menen for what it is: the fastest way to
+// positioning so Google ranks Mudayi for what it is: the fastest way to
 // research real prices and real answers in any city.
 export const metadata: Metadata = {
   metadataBase: new URL("https://circubawd.vercel.app"),
   // v269 GLOBAL SEO: the title / description / keywords now say the coverage
   // out loud - any city, any country, any currency - so Google and the AI
-  // answer engines rank Menen for worldwide price research, not one
+  // answer engines rank Mudayi for worldwide price research, not one
   // market. (The community itself is worldwide: prices post wherever locals
   // post, the composer resolves every UN member state, and the app UI ships
   // in six languages.)
-  title: "Menen · Market research in minutes - real prices and answers from locals in any country",
-  description: "Real local prices from any city and any country, cash-bounty questions answered in minutes, an AI price scanner, itemized proforma estimates and registered sellers - the worldwide crowd-sourced price guide, free on Menen.",
-  keywords: ["market research", "market research tool", "best market research tool", "price intelligence", "consumer insights", "field research", "real local prices", "prices worldwide", "global price comparison", "cost of living comparison", "travel prices", "travel budget planner", "what things cost", "what things cost around the world", "verified locals", "community prices", "local prices any country", "find local businesses", "proforma", "registered sales", "Menen"],
-  authors: [{ name: "Menen Team" }],
+  title: "Mudayi · Market research in minutes - real prices and answers from locals in any country",
+  description: "Real local prices from any city and any country, cash-bounty questions answered in minutes, an AI price scanner, itemized proforma estimates and registered sellers - the worldwide crowd-sourced price guide, free on Mudayi.",
+  keywords: ["market research", "market research tool", "best market research tool", "price intelligence", "consumer insights", "field research", "real local prices", "prices worldwide", "global price comparison", "cost of living comparison", "travel prices", "travel budget planner", "what things cost", "what things cost around the world", "verified locals", "community prices", "local prices any country", "find local businesses", "proforma", "registered sales", "Mudayi"],
+  authors: [{ name: "Mudayi Team" }],
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
-    title: "Menen",
+    title: "Mudayi",
     statusBarStyle: "black-translucent",
   },
   formatDetection: { telephone: false },
@@ -78,10 +78,10 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
-    title: "Menen · Market research in minutes - real prices and answers from locals in any country",
-    description: "Real local prices from any city and any country, cash-bounty questions answered in minutes, an AI price scanner, itemized proforma estimates and registered sellers - the worldwide crowd-sourced price guide, free on Menen.",
+    title: "Mudayi · Market research in minutes - real prices and answers from locals in any country",
+    description: "Real local prices from any city and any country, cash-bounty questions answered in minutes, an AI price scanner, itemized proforma estimates and registered sellers - the worldwide crowd-sourced price guide, free on Mudayi.",
     url: "/",
-    siteName: "Menen",
+    siteName: "Mudayi",
     type: "website",
     locale: "en_US",
     images: [
@@ -89,21 +89,21 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Menen - know what things actually cost anywhere in the world, from the locals",
+        alt: "Mudayi - know what things actually cost anywhere in the world, from the locals",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Menen · Market research in minutes - real prices and answers from locals in any country",
-    description: "Real local prices from any city and any country, cash-bounty questions answered in minutes, an AI price scanner, itemized proforma estimates and registered sellers - the worldwide crowd-sourced price guide, free on Menen.",
+    title: "Mudayi · Market research in minutes - real prices and answers from locals in any country",
+    description: "Real local prices from any city and any country, cash-bounty questions answered in minutes, an AI price scanner, itemized proforma estimates and registered sellers - the worldwide crowd-sourced price guide, free on Mudayi.",
     images: ["/og-image.png"],
   },
 };
 
 // v114 AI/SEO: sitewide structured data. Three schema.org entities so both
 // classic search engines and AI answer engines (ChatGPT search, Perplexity,
-// Google AI Overviews, Copilot) can quote Menen accurately: the site
+// Google AI Overviews, Copilot) can quote Mudayi accurately: the site
 // itself, the installable application, and the organization behind it.
 // Facts only - no invented ratings, no invented numbers.
 const SITE_JSON_LD = {
@@ -112,7 +112,7 @@ const SITE_JSON_LD = {
     {
       "@type": "WebSite",
       "@id": "https://circubawd.vercel.app/#website",
-      "name": "Menen",
+      "name": "Mudayi",
       "url": "https://circubawd.vercel.app/",
       "inLanguage": "en",
       "description":
@@ -121,7 +121,7 @@ const SITE_JSON_LD = {
     {
       "@type": "WebApplication",
       "@id": "https://circubawd.vercel.app/#app",
-      "name": "Menen",
+      "name": "Mudayi",
       "url": "https://circubawd.vercel.app/",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any (installable web app - Android, iOS, desktop)",
@@ -158,7 +158,7 @@ const SITE_JSON_LD = {
     {
       "@type": "Organization",
       "@id": "https://circubawd.vercel.app/#org",
-      "name": "Menen",
+      "name": "Mudayi",
       "url": "https://circubawd.vercel.app/",
       "logo": "https://circubawd.vercel.app/logo.png",
       "email": "support@tenetbid.com",
@@ -232,11 +232,11 @@ export default function RootLayout({
             body so it beats every other paint; <noscript> below unhides the
             app for no-JS visitors and crawlers. */}
         <style id="circub-boot-style" dangerouslySetInnerHTML={{ __html: BOOT_STYLE }} />
-        <div id="circub-boot" role="status" aria-label="Menen is loading">
+        <div id="circub-boot" role="status" aria-label="Mudayi is loading">
           <div className="circub-ring" />
           {/* v278: the boot mark is the user's real logo (logo-mark.png), not a letter tile */}
           <img src="/logo-mark.png" alt="" width={58} height={58} className="circub-mark" aria-hidden="true" />
-          <b>Menen</b>
+          <b>Mudayi</b>
           <small>Loading local prices…</small>
         </div>
         <noscript>

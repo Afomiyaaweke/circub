@@ -1,5 +1,52 @@
 # circubAwd worklog
 
+## v279 (2026-12-13) - the name is Mudayi (rename-only release)
+User: "make the name mudayi". v279 renames Menen -> Mudayi in every
+user-visible string: 52 files / 235 whole-word hits via re.sub
+\bMenen\b/\bmenen\b/\bMENEN\b (same word-boundary safety as v278 - nothing
+partial-word can corrupt) across all six i18n dictionaries, SSR
+title/meta/JSON-LD, boot splash (<b>Mudayi</b> + aria-label "Mudayi is
+loading"), manifest name/short_name, llms.txt + robots.txt, install dialog
+"Install the Mudayi app", legal content, auth emails, AI prompt copy, share
+posters, capcacitor appName. Reserved usernames gain 'mudayi'; BOTH past
+brand names 'meri' and 'menen' stay reserved. THE ONLY pixel asset carrying
+the name is the og card, so it is regenerated with the Mudayi wordmark
+(1200x630, 55786B) from the same uploaded green-M mark and pipeline; EVERY
+other mark asset (logo-mark/logo, favicon set, apple-touch, PWA icons) is
+touched nowhere - byte-exact from v278, so the L1/P3a exact-21734B pins
+hold unchanged. Technical layer untouched (circubAwd.* localStorage keys,
+circub-boot ids, history keys, circubawd.vercel.app URLs, identifiers).
+sw.js circub-v279; APP_VERSION v279 (both bumped together).
+
+Proof: task279_rebrand_probe 31/31 (minted from task278 + new B1c: 'Menen'
+nowhere in served HTML, on top of B1b 'Meri' nowhere; Mudayi boot splash +
+title + manifest + llms + header alt at 36px + install dialog; mark pins
+intact; desktop/320/member contracts green). All probes re-pointed
+v278->v279 + Menen->Mudayi (task278_rebrand_probe now also asserts v279 -
+superseded by task279, kept as second opinion). Full regression 541 green
+across 25 probes (task239 29, task257 8, task258 9+11, task259 15, task260
+9, task261 14, task262 21, task263 24+20, task264 52, task265 24, task266
+13, task267 28, task268 16, task269 29, task270 22, task271 8, task272 23,
+task274 24, task275 23, task276 31, task277 27, task278 30, task279 31).
+tsc 20 baseline (zero new); next build exit 0.
+
+Sandbox note (5th recycle): repo re-cloned at cf85501 (= v278 tip);
+.env committed in-repo, DATABASE_URL=file:/home/z/my-project/db/custom.db
+survived the recycle; npm install needs --legacy-peer-deps (next-auth 4 vs
+@auth/core ^0.41.3 ERESOLVE); this sandbox KILLS background processes at
+tool-call end, so the suite runs in 4 chunks, each with its own
+pkill+start+wait preamble (task261/task277/task278/task279 self-start
+inside the probe and are immune).
+
+Prod note at delivery: circubawd.vercel.app still serves DEPLOYMENT_NOT_FOUND
+- the v278 deployment never fired (Vercel-GitHub integration broken
+server-side; owner dashboard action needed) and the v278 worklog push
+(cf85501) also fired nothing. This v279 push rides on top: the moment a
+deployment lands (integration fix / redeploy / custom domain wired), it
+serves Mudayi v279 directly. task279_prod_spotcheck (minted, P4a3
+Menen-nowhere added) runs as soon as prod answers again; DNS A @ ->
+216.198.79.1 for the user's custom domain is in progress on the user side.
+
 ## v278 (2026-12-13) - the name is Menen + every logo in the app is the user's mark
 User: "make the name menen and make every logo in sid the app to like the
 logo i gave u". v278 renames Meri -> Menen in every user-visible string

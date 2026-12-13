@@ -1,13 +1,13 @@
-# Menen
+# Mudayi
 
-> Menen is a free market research tool powered by real locals: real,
+> Mudayi is a free market research tool powered by real locals: real,
 > current prices for everyday things in any city - food, transport, hotels,
 > services - cash-bounty questions answered by people who live there in
 > minutes, an AI price scanner, an itemized proforma cost estimator, and
 > registered Sales sellers. Installable as a mobile app (PWA) on Android,
 > iOS and desktop; no app store needed.
 
-Menen ("the best market research tool is the crowd that lives there") is
+Mudayi ("the best market research tool is the crowd that lives there") is
 built on one idea: the most reliable market data comes from people who
 actually live there. Locals post prices for products, services, restaurants
 and transport in their own city and currency. The community votes and rates
@@ -16,7 +16,7 @@ build a proforma list and see what their budget covers in each place, scan
 any item with the AI price scanner (PriceLens), or put a cash bounty on any
 question a local can answer in minutes.
 
-## What you can do with Menen
+## What you can do with Mudayi
 
 - **Post real prices** (free account): name an item, its price, currency and
   place - optional photo - so the next person isn't guessing.

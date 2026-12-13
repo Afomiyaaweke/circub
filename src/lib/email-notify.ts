@@ -27,7 +27,7 @@
 import { db } from '@/lib/db'
 
 const RESEND_URL = process.env.RESEND_API_URL || 'https://api.resend.com'
-const FROM = process.env.RESEND_FROM || 'Menen <onboarding@resend.dev>'
+const FROM = process.env.RESEND_FROM || 'Mudayi <onboarding@resend.dev>'
 const APP_ORIGIN = process.env.NEXTAUTH_URL || 'https://circubawd.vercel.app'
 const MAX_RECIPIENTS = 50
 
@@ -87,16 +87,16 @@ function brandedPostEmail(payload: NewPostEmail): string {
     `<div style="max-width:520px;margin:0 auto;background:#0b1f16;border-radius:16px;overflow:hidden;border:1px solid #1c3a2c">`,
     `<div style="padding:20px 24px;border-bottom:1px solid #1c3a2c">`,
     `<img src="${APP_ORIGIN}/logo-mark.png" alt="" width="40" height="40" style="display:inline-block;vertical-align:middle;border-radius:9px">`,
-    `<span style="color:#eaf2ee;font-size:18px;font-weight:700;margin-left:10px;vertical-align:middle">Menen</span>`,
+    `<span style="color:#eaf2ee;font-size:18px;font-weight:700;margin-left:10px;vertical-align:middle">Mudayi</span>`,
     `</div>`,
     `<div style="padding:24px">`,
     `<p style="margin:0 0 6px;color:#14c37c;font-size:12px;text-transform:uppercase;letter-spacing:1px">New post on your network</p>`,
     `<p style="margin:0 0 16px;color:#eaf2ee;font-size:20px;font-weight:700;line-height:1.3">${esc(payload.headline)}</p>`,
     `<table style="width:100%;border-collapse:collapse;background:#02140c;border-radius:12px">${rows}</table>`,
-    `<p style="margin:22px 0 0"><a href="${esc(APP_ORIGIN)}" style="display:inline-block;background:#14c37c;color:#02140c;font-weight:700;font-size:15px;padding:12px 26px;border-radius:9999px;text-decoration:none">Open Menen</a></p>`,
+    `<p style="margin:22px 0 0"><a href="${esc(APP_ORIGIN)}" style="display:inline-block;background:#14c37c;color:#02140c;font-weight:700;font-size:15px;padding:12px 26px;border-radius:9999px;text-decoration:none">Open Mudayi</a></p>`,
     `</div>`,
     `<div style="padding:14px 24px;border-top:1px solid #1c3a2c">`,
-    `<p style="margin:0;color:#8aa39a;font-size:12px;line-height:1.5">You are getting this because you follow ${esc(payload.authorName)} on Menen. Local prices, community posts and bounties from people in your network.</p>`,
+    `<p style="margin:0;color:#8aa39a;font-size:12px;line-height:1.5">You are getting this because you follow ${esc(payload.authorName)} on Mudayi. Local prices, community posts and bounties from people in your network.</p>`,
     `</div>`,
     `</div></div>`,
   ].join('')
@@ -124,7 +124,7 @@ export async function notifyFollowersNewPost(payload: NewPostEmail): Promise<num
       .slice(0, MAX_RECIPIENTS)
     if (recipients.length === 0) return 0
 
-    const subject = `Menen: ${payload.headline}`.slice(0, 200)
+    const subject = `Mudayi: ${payload.headline}`.slice(0, 200)
     const html = brandedPostEmail(payload)
     const results = await Promise.allSettled(
       recipients.map((r) => sendEmail({ to: [r.follower.email], subject, html }))
@@ -159,7 +159,7 @@ export async function sendProReceiptEmail(opts: {
       `<div style="max-width:520px;margin:0 auto;background:#0b1f16;border-radius:16px;overflow:hidden;border:1px solid #1c3a2c">`,
       `<div style="padding:20px 24px;border-bottom:1px solid #1c3a2c">`,
       `<img src="${APP_ORIGIN}/logo-mark.png" alt="" width="40" height="40" style="display:inline-block;vertical-align:middle;border-radius:9px">`,
-      `<span style="color:#eaf2ee;font-size:18px;font-weight:700;margin-left:10px;vertical-align:middle">Menen</span>`,
+      `<span style="color:#eaf2ee;font-size:18px;font-weight:700;margin-left:10px;vertical-align:middle">Mudayi</span>`,
       `</div>`,
       `<div style="padding:24px">`,
       `<p style="margin:0 0 6px;color:#14c37c;font-size:12px;text-transform:uppercase;letter-spacing:1px">Pro subscription receipt</p>`,
@@ -172,13 +172,13 @@ export async function sendProReceiptEmail(opts: {
       `<p style="margin:22px 0 0"><a href="${esc(APP_ORIGIN)}" style="display:inline-block;background:#14c37c;color:#02140c;font-weight:700;font-size:15px;padding:12px 26px;border-radius:9999px;text-decoration:none">Build my proforma</a></p>`,
       `</div>`,
       `<div style="padding:14px 24px;border-top:1px solid #1c3a2c">`,
-      `<p style="margin:0;color:#8aa39a;font-size:12px;line-height:1.5">You can cancel any time from the proforma panel on Menen - cancelling ends Pro immediately and returns you to the 3 free daily questions.</p>`,
+      `<p style="margin:0;color:#8aa39a;font-size:12px;line-height:1.5">You can cancel any time from the proforma panel on Mudayi - cancelling ends Pro immediately and returns you to the 3 free daily questions.</p>`,
       `</div>`,
       `</div></div>`,
     ].join('')
     const res = await sendEmail({
       to: [opts.to],
-      subject: `Menen Pro receipt - active until ${until}`,
+      subject: `Mudayi Pro receipt - active until ${until}`,
       html,
     })
     return res.ok

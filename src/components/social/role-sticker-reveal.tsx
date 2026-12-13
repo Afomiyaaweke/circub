@@ -55,7 +55,7 @@ const CATEGORY_META: Record<RoleCategory, {
 }> = {
   LEGEND: {
     label: 'Legend',
-    blurb: 'A top-rated name on Menen - travelers keep vouching.',
+    blurb: 'A top-rated name on Mudayi - travelers keep vouching.',
     gradient: 'from-amber-400 via-yellow-300 to-amber-500',
     ring: 'ring-amber-300/40',
     chip: 'bg-amber-500/15 text-amber-600 border border-amber-400/30',

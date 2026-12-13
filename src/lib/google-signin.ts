@@ -19,7 +19,7 @@
 // not be secure"), and in our market most first visits arrive from a chat
 // link - so the button fires, the user reaches Google, and Google itself
 // bounces. The helper now detects those user agents up front and the modals
-// tell the user to open Menen in Chrome / Safari instead of dying on
+// tell the user to open Mudayi in Chrome / Safari instead of dying on
 // Google's page with no context.
 
 export type GoogleSignInResult =
@@ -76,7 +76,7 @@ export function googleSignInFailureText(result: Exclude<GoogleSignInResult, 'ok'
 } {
   if (result === 'webview') {
     return {
-      title: 'Open Menen in a real browser first',
+      title: 'Open Mudayi in a real browser first',
       description:
         'Google blocks sign-in inside chat apps (WhatsApp, Facebook, Instagram). Open this page in Chrome or Safari and tap Continue with Google again.',
     }

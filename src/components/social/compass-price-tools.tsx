@@ -1,7 +1,7 @@
 'use client'
 
 /**
- * Menen Compass - the proforma behind the brand.
+ * Mudayi Compass - the proforma behind the brand.
  *
  * v249 - AI-ONLY (user: "remove this" + screenshot of the bare "YOUR
  * SHOPPING LIST" editor: the visiting date pickers, the add-item box and
@@ -26,7 +26,7 @@
  * these numbers, each with the poster's name, avatar initials, place
  * and helpful votes - your own chosen stops first.
  *
- * Everything is still priced from the REAL price posts on Menen (the
+ * Everything is still priced from the REAL price posts on Mudayi (the
  * public /api/local-prices feed - the same posts the Local tab shows; no
  * synthetic numbers anywhere):
  *
@@ -1041,7 +1041,7 @@ export function CompassPriceTools() {
                 <div className="flex items-center gap-2">
                   <Crown className="w-4 h-4 text-emerald-600 shrink-0" />
                   <p className="text-sm font-bold text-foreground">
-                    Menen Pro - {quota?.priceLabel || '$4.99'}<span className="font-medium text-muted-foreground">/month</span>
+                    Mudayi Pro - {quota?.priceLabel || '$4.99'}<span className="font-medium text-muted-foreground">/month</span>
                   </p>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">

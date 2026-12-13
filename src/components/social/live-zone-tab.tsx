@@ -498,7 +498,7 @@ export function LiveZoneTab({ me, onMessage, onJoinTalent, onRequireSignUp, high
     const text = `Bounty: ${q.title} - ${fmtBounty(q.bountyUsd, q.bountyCurrency)} in ${q.location}`
     try {
       if (typeof navigator !== 'undefined' && navigator.share) {
-        await navigator.share({ title: 'Menen bounty', text, url })
+        await navigator.share({ title: 'Mudayi bounty', text, url })
         return
       }
       await navigator.clipboard.writeText(`${text} ${url}`)
@@ -549,10 +549,10 @@ export function LiveZoneTab({ me, onMessage, onJoinTalent, onRequireSignUp, high
         ? `${window.location.origin}/g/${g.username}`
         : `${window.location.origin}/?guide=${g.id}`
     const rls = guideRolesOrLegacy((g as any).guideRoles)
-    const text = `${g.name} - ${roleNoun(rls[0] || 'local')} on Menen`
+    const text = `${g.name} - ${roleNoun(rls[0] || 'local')} on Mudayi`
     try {
       if (typeof navigator !== 'undefined' && navigator.share) {
-        await navigator.share({ title: 'Menen talent', text, url })
+        await navigator.share({ title: 'Mudayi talent', text, url })
         return
       }
       await navigator.clipboard.writeText(`${text} ${url}`)

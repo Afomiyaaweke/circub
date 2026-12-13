@@ -96,12 +96,12 @@ export async function POST(req: NextRequest) {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            from: process.env.RESEND_FROM || 'Menen <onboarding@resend.dev>',
+            from: process.env.RESEND_FROM || 'Mudayi <onboarding@resend.dev>',
             to: [toEmail],
             reply_to: email,
-            subject: subject ? `[Menen Contact] ${subject}` : '[Menen Contact] New message',
+            subject: subject ? `[Mudayi Contact] ${subject}` : '[Mudayi Contact] New message',
             text: [
-              `New message from the Menen /contact page:`,
+              `New message from the Mudayi /contact page:`,
               ``,
               `Name: ${name}`,
               `Email: ${email}`,
@@ -146,13 +146,13 @@ export async function POST(req: NextRequest) {
             'Content-Type': 'application/json',
             Origin: siteOrigin,
             Referer: `${siteOrigin}/contact`,
-            'User-Agent': 'Mozilla/5.0 (compatible; Menen/1.0)',
+            'User-Agent': 'Mozilla/5.0 (compatible; Mudayi/1.0)',
           },
           signal: AbortSignal.timeout(20_000),
           body: JSON.stringify({
             _subject: subject
-              ? `[Menen Contact] ${subject}`
-              : '[Menen Contact] New message',
+              ? `[Mudayi Contact] ${subject}`
+              : '[Mudayi Contact] New message',
             _template: 'table',
             _captcha: 'false',
             _replyto: email,

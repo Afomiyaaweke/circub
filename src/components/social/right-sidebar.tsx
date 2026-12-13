@@ -86,10 +86,10 @@ export function RightSidebar({
       : typeof window !== 'undefined' ? window.location.origin : ''
     const lvl = levelFromRating(user.helpfulVotes, user.localPostCount)
     const fighter = fighterFromPicture(user.profilePicture)
-    const text = `${fighter ? `${fighter.name} the ${fighter.epithet} · ` : ''}LVL ${lvl} ${levelTitle(lvl)} - ${user.helpfulVotes ?? 0} helpful votes on ${user.localPostCount ?? 0} deals. Challenge my fighter on Menen!`
+    const text = `${fighter ? `${fighter.name} the ${fighter.epithet} · ` : ''}LVL ${lvl} ${levelTitle(lvl)} - ${user.helpfulVotes ?? 0} helpful votes on ${user.localPostCount ?? 0} deals. Challenge my fighter on Mudayi!`
     try {
       if (typeof navigator !== 'undefined' && navigator.share) {
-        await navigator.share({ title: `${user.name} on Menen`, text, url: link })
+        await navigator.share({ title: `${user.name} on Mudayi`, text, url: link })
         return
       }
       await navigator.clipboard.writeText(`${text} ${link}`)

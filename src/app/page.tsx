@@ -59,8 +59,8 @@ export async function generateMetadata({
         ? `${post.currency} ${post.priceMin.toLocaleString("en-US")}${formatUnitSuffix(post.unit)}`
         : `${post.currency} ${post.priceMin.toLocaleString("en-US")} - ${post.priceMax.toLocaleString("en-US")}${formatUnitSuffix(post.unit)}`;
     const kind = post.postType === "SERVICE" ? "service" : "product";
-    const title = `${post.productName} - ${range} · real local price on Menen`;
-    const description = `Locals report this ${kind}${place ? ` in ${place}` : ""} costs ${range}. See the full price details, GPS directions and community votes on Menen.`;
+    const title = `${post.productName} - ${range} · real local price on Mudayi`;
+    const description = `Locals report this ${kind}${place ? ` in ${place}` : ""} costs ${range}. See the full price details, GPS directions and community votes on Mudayi.`;
     // Uploaded photos are data: URLs (crawler-invisible) - the image route
     // serves them as real bytes. Posts without a photo keep the sitewide
     // og:image from the root layout.
@@ -73,7 +73,7 @@ export async function generateMetadata({
         title,
         description,
         url: `/?post=${postId}`,
-        siteName: "Menen",
+        siteName: "Mudayi",
         type: "website",
         images: image ? [{ url: image }] : undefined,
       },
