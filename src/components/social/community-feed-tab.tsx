@@ -915,35 +915,41 @@ export function CommunityFeedTab({ me, highlightPostId, onHighlightDone }: Commu
                         </>
                       )}
 
-                      {/* Like / Comment / Share / Save — full-width Facebook-style action bar */}
+                      {/* Like / Comment / Share / Save — full-width Facebook-style action bar.
+                          v281: min-w-0 + truncate on every button - with real prod data the
+                          like/comment count suffixes ("Like · 12") push the bar's min-content
+                          past the 320px viewport and the last button (Save) overflowed the
+                          document by 8px (prod P6 catch; local seed data has no counts so
+                          the local probes never saw it). flex-1 + min-w-0 lets flex shrink
+                          every button to an equal share; truncate ellipsizes the label. */}
                       <div className="mt-3 flex items-center gap-1 border-t border-border pt-2">
                         <button
                           onClick={() => handleLike(post.id)}
                           disabled={likingId === post.id}
                           className={cn(
-                            'flex flex-1 items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-medium transition-colors hover:bg-accent',
+                            'flex min-w-0 flex-1 items-center justify-center gap-1 rounded-md py-1.5 text-xs font-medium transition-colors hover:bg-accent',
                             liked ? 'text-rose-500' : 'text-muted-foreground hover:text-rose-500'
                           )}
                         >
-                          <Heart className={cn('w-4 h-4', liked && 'fill-current')} />
-                          Like{post.likes?.length ? ` · ${post.likes.length}` : ''}
+                          <Heart className={cn('w-4 h-4 shrink-0', liked && 'fill-current')} />
+                          <span className="truncate">Like{post.likes?.length ? ` · ${post.likes.length}` : ''}</span>
                         </button>
                         <button
                           onClick={() => toggleComments(post.id)}
-                          className="flex flex-1 items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+                          className="flex min-w-0 flex-1 items-center justify-center gap-1 rounded-md py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                         >
-                          <MessageSquare className="w-4 h-4" />
-                          Comment{post.comments?.length ? ` · ${post.comments.length}` : ''}
+                          <MessageSquare className="w-4 h-4 shrink-0" />
+                          <span className="truncate">Comment{post.comments?.length ? ` · ${post.comments.length}` : ''}</span>
                         </button>
                         {!isSeed && (
                           <button
                             onClick={() => handleShare(post)}
                             disabled={sharingId === post.id}
                             data-testid="community-share-btn"
-                            className="flex flex-1 items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+                            className="flex min-w-0 flex-1 items-center justify-center gap-1 rounded-md py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                           >
-                            {sharingId === post.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <Share2 className="w-4 h-4" />}
-                            Share
+                            {sharingId === post.id ? <Loader2 className="w-4 h-4 shrink-0 animate-spin" /> : <Share2 className="w-4 h-4 shrink-0" />}
+                            <span className="truncate">Share</span>
                           </button>
                         )}
                         {!isSeed && (
@@ -953,12 +959,12 @@ export function CommunityFeedTab({ me, highlightPostId, onHighlightDone }: Commu
                             data-testid="community-save-btn"
                             aria-label={saved ? 'Unsave post' : 'Save post'}
                             className={cn(
-                              'flex flex-1 items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-medium transition-colors hover:bg-accent',
+                              'flex min-w-0 flex-1 items-center justify-center gap-1 rounded-md py-1.5 text-xs font-medium transition-colors hover:bg-accent',
                               saved ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
                             )}
                           >
-                            <Bookmark className={cn('w-4 h-4', saved && 'fill-current')} />
-                            {saved ? 'Saved' : 'Save'}
+                            <Bookmark className={cn('w-4 h-4 shrink-0', saved && 'fill-current')} />
+                            <span className="truncate">{saved ? 'Saved' : 'Save'}</span>
                           </button>
                         )}
                       </div>
