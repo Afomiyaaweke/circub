@@ -45,6 +45,25 @@ task269 29, task270 22, task271 8, task272 23, task274 24, task275 23,
 task276 31, task277 27, task278 30, task279 31, task280 42); tsc 20
 baseline (zero new); next build exit 0.
 
+PROD VERIFIED with 3 DB-caused exceptions (24/27, task280_prod_spotcheck
+against https://mudayi.vercel.app @ b9aa8c5): v280 live (P1a/P1b), every
+title exactly "Mudayi Market Research" incl. og:title (P2b/P2e), brand +
+mark pins + all v275/v276 contracts green (P2a/d, P3a-c, P4a/a2/a3/b,
+P5a-f, P6, P7b). The 3 failures are the SAME single root cause, delivered
+by the new diag endpoint: P8b shows ALL FIVE auth env vars present
+(DATABASE_URL, SESSION_SECRET, NEXTAUTH_URL, GOOGLE_CLIENT_ID,
+GOOGLE_CLIENT_SECRET) while P8c's SELECT 1 fails instantly with
+PrismaClientInitializationError and NO P-code -> the DATABASE_URL VALUE is
+unusable (malformed/edited in the dashboard) or the Neon project/compute is
+suspended/deleted - consistent with every DB touch 500ing in ~0.3s
+(P7a register). Google OAuth start machinery verified healthy on this
+deployment earlier (task280_google_probe G1-G3/G6); real sign-ins stay
+blocked ONLY by the database. OWNER ACTIONS queued: check the DATABASE_URL
+value in Vercel env vars against the Neon connection string, confirm the
+Neon project/compute is alive, redeploy; then re-run task280_prod_spotcheck
+- expect 27/27. Vercel runtime log line "Registration failed:" holds the
+full Prisma error text if more precision is needed.
+
 ## v279 (2026-12-13) - the name is Mudayi (rename-only release)
 User: "make the name mudayi". v279 renames Menen -> Mudayi in every
 user-visible string: 52 files / 235 whole-word hits via re.sub
