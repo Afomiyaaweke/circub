@@ -44,6 +44,23 @@ preamble (pkill next-server + port-free check + served-version gate) is
 now part of every chunk; the makeup chunk went green and the full suite
 re-ran clean.
 
+DELIVERY: commit a108753 pushed b52781a..a108753 -> origin/main; the bomay
+project's integration fired the deployment within ~50s of the push. PROD
+VERIFIED task283_prod_spotcheck.py 35/35 on https://bomay.vercel.app:
+v283 + sw circub-v283 served, boot splash "Bomay", title exactly "Bomay
+Market Research" (HTML + og:title), manifest name/short_name Bomay,
+llms.txt "# Bomay", diag version v283 with all auth env vars + db SELECT 1
+green, sitemap/robots/llms/canonical/JSON-LD/logo all at bomay.vercel.app
+with zero circubawd URLs in the home HTML, positioning in description/og/
+hero chip, the blue-B mark serves (55155B, 94.7% blue-dominant pixels,
+zero black bg), og-image Bomay card, install dialog "Install the Bomay
+app", 320px guest clean, member shell boots. OWNER follow-ups: register
+https://bomay.vercel.app/api/auth/callback/google in Google Cloud Console
+(redirect_uri now follows the request host), add the Search Console
+property for https://bomay.vercel.app and submit /sitemap.xml; old
+mudayi.vercel.app is a bare 404 (Vercel removed the renamed project's
+default domain without a redirect this time).
+
 ## v282 (2026-12-14) - the name is Bomay + the user's blue-B logo + everything green goes blue
 User: "change the name to bomay and the logo and make every thing to blue
 too" (with the blue-B logo image attached).
