@@ -56,10 +56,10 @@ export async function generateMetadata({ params }: { params: Promise<{ username:
   const { username } = await params
   try {
     const data = await getGuide(username)
-    if (!data) return { title: 'Not found · Mudayi' }
+    if (!data) return { title: 'Mudayi Market Research' }
     const { user, ratingCount } = data
     const roles = guideRolesOrLegacy(user.guideRoles)
-    const title = `${user.name} · ${roleListLabel(roles)}${user.location ? ` in ${user.location}` : ''} · Mudayi`
+    const title = 'Mudayi Market Research'
     const description = user.guideBio || user.headline || user.bio ||
       `Meet ${user.name}, a ${roleNoun(roles[0])} on Mudayi.${ratingCount > 0 ? ` Rated ${user.rating?.toFixed(1)} by ${ratingCount} traveler${ratingCount !== 1 ? 's' : ''}.` : ''}`
     return { title, description }

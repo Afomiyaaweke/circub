@@ -29,7 +29,9 @@ export const metadata: Metadata = {
   // market. (The community itself is worldwide: prices post wherever locals
   // post, the composer resolves every UN member state, and the app UI ships
   // in six languages.)
-  title: "Mudayi · Market research in minutes - real prices and answers from locals in any country",
+  // v280: the tab title is exactly "Mudayi Market Research" on EVERY page
+  // (user request) - the v269 coverage copy lives on in description/keywords.
+  title: "Mudayi Market Research",
   description: "Real local prices from any city and any country, cash-bounty questions answered in minutes, an AI price scanner, itemized proforma estimates and registered sellers - the worldwide crowd-sourced price guide, free on Mudayi.",
   keywords: ["market research", "market research tool", "best market research tool", "price intelligence", "consumer insights", "field research", "real local prices", "prices worldwide", "global price comparison", "cost of living comparison", "travel prices", "travel budget planner", "what things cost", "what things cost around the world", "verified locals", "community prices", "local prices any country", "find local businesses", "proforma", "registered sales", "Mudayi"],
   authors: [{ name: "Mudayi Team" }],
@@ -78,7 +80,7 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
-    title: "Mudayi · Market research in minutes - real prices and answers from locals in any country",
+    title: "Mudayi Market Research",
     description: "Real local prices from any city and any country, cash-bounty questions answered in minutes, an AI price scanner, itemized proforma estimates and registered sellers - the worldwide crowd-sourced price guide, free on Mudayi.",
     url: "/",
     siteName: "Mudayi",
@@ -95,7 +97,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mudayi · Market research in minutes - real prices and answers from locals in any country",
+    title: "Mudayi Market Research",
     description: "Real local prices from any city and any country, cash-bounty questions answered in minutes, an AI price scanner, itemized proforma estimates and registered sellers - the worldwide crowd-sourced price guide, free on Mudayi.",
     images: ["/og-image.png"],
   },

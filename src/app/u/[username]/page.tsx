@@ -74,9 +74,9 @@ export async function generateMetadata({ params }: { params: Promise<{ username:
   const { username } = await params
   try {
     const data = await getProfile(username)
-    if (!data) return { title: 'Profile not found · Mudayi' }
+    if (!data) return { title: 'Mudayi Market Research' }
     const { user } = data
-    const title = `${user.name} (@${user.username}) · Mudayi`
+    const title = 'Mudayi Market Research'
     const description = user.headline || user.bio || `See ${user.name}'s profile, posts and local price knowledge on Mudayi.`
     // v117: profile picture as the link-preview image. Uploaded avatars are
     // base64 data: URLs (crawlers cannot fetch them), so og:image points at

@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { ContactClient } from './contact-client'
 
 export const metadata: Metadata = {
-  title: 'Contact Us · Mudayi',
+  title: 'Mudayi Market Research',
   description:
     'Get in touch with the Mudayi team - send us a message, reach support at support@tenetbid.com, or call +251 956 140 291.',
 }

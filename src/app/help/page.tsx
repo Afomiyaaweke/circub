@@ -6,7 +6,7 @@ import type { Metadata } from 'next'
 import { HelpClient } from './help-client'
 
 export const metadata: Metadata = {
-  title: 'Help Board · Mudayi',
+  title: 'Mudayi Market Research',
   description:
     'One help page: ask the community anything - registered members answer - or post an instant quest with a cash bounty ("I need help around Merkato") and local guides claim it and contact you instantly.',
 }

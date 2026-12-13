@@ -1,5 +1,50 @@
 # circubAwd worklog
 
+## v280 (2026-12-13) - titles "Mudayi Market Research" everywhere + diag endpoint (post-rename auth/db investigation)
+User: "google auth is not working and change the title to mudayi market
+research in all place".
+
+TITLES: every page <title> is now exactly "Mudayi Market Research" -
+layout.tsx metadata.title + openGraph.title + twitter.title (the long v269
+string, 3 spots), privacy/terms/help/contact static metadata, u/[username]
++ g/[username] generateMetadata (incl. their not-found fallbacks). Landing
+hero copy ("Real people. Real data. Market research in minutes."), JSON-LD
+entity names, manifest, llms.txt and appleWebApp.title are not page titles
+and stay untouched. task269 H1 + task269 spotcheck P1 + task238 title
+asserts re-pointed (hero-copy asserts kept).
+
+GOOGLE AUTH diagnosis on the renamed origin (mudayi.vercel.app): NextAuth
+v4 builds redirect_uri from the REQUEST host (v271 TRUTH note in
+auth-options.ts), so after the project rename the handshake emitted
+https://mudayi.vercel.app/api/auth/callback/google - which was not
+registered when the user reported the break: Google's redirect_uri_mismatch
+is the reported breakage. TODAY the authorize request is ACCEPTED (302 into
+Google's sign-in identifier flow, no mismatch page) and the real-browser
+click-through lands on Google clean (task280_google_probe G1-G3 + G6
+green; /api/auth/config confirms client id + secret present on prod) - the
+redirect URI is now registered on the console side.
+
+THE DEEPER BREAK found while verifying: EVERY database touch on prod now
+fails instantly (register 500 in ~0.3s with the generic "database is waking
+up" text, /api/local-prices 500) - Google sign-in completes the OAuth dance
+but then cannot look up / auto-create the account row, so it still fails
+for users. The DB worked at v279's prod spotcheck right after the rename
+deployed; the failure window opened while the user was working in the
+Vercel/Neon dashboards. v280 ships /api/diag/env (PUBLIC, boolean-only +
+Prisma error code, NO values) so the post-deploy spotcheck can distinguish
+"env var missing" from "env present but DB unreachable" and the owner gets
+a precise pointer (Vercel env table, Neon compute/status, or the "Registration
+failed:" line in Vercel runtime logs).
+
+sw.js circub-v280; APP_VERSION v280. Proof: task280_rebrand_probe 42/42
+(titles T1-T4 + og/twitter meta + diag D1-D3 on top of the v279 brand/
+contract block), full regression 583 green across 26 probes (task239 29,
+task257 8, task258 9+11, task259 15, task260 9, task261 14, task262 21,
+task263 24+20, task264 52, task265 24, task266 13, task267 28, task268 16,
+task269 29, task270 22, task271 8, task272 23, task274 24, task275 23,
+task276 31, task277 27, task278 30, task279 31, task280 42); tsc 20
+baseline (zero new); next build exit 0.
+
 ## v279 (2026-12-13) - the name is Mudayi (rename-only release)
 User: "make the name mudayi". v279 renames Menen -> Mudayi in every
 user-visible string: 52 files / 235 whole-word hits via re.sub
