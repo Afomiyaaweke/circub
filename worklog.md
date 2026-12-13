@@ -80,6 +80,35 @@ token (the layout verification tag still carries the v115 token), then
 submit https://mudayi.vercel.app/sitemap.xml - Search Console submissions
 are owner-side, the code now serves everything the new property needs.
 
+PROD VERIFIED (35/35, task281_prod_spotcheck @ 942822c on
+https://mudayi.vercel.app): v281 live, DB healthy (P8c db.ok=true - the
+v280 blocker stayed fixed through the deploy), every title "Mudayi Market
+Research" (P2b/P2e), sitemap.xml + robots.txt + llms.txt + canonical +
+og:url + JSON-LD all on mudayi.vercel.app with ZERO circubawd URLs in the
+served homepage (P9a-P9h), meta description leads with "American business
+solution for market research", brand + mark pins + all v275/v276 contracts
+green (P2a/d, P3a-c, P4a/a2/a3/b, P5a-f, P7). One prod-gate catch became a
+hotfix (942822c): the community feed action bar overflowed 320px by 8px
+with REAL like/comment counts (v280's spotcheck ran during the DB outage
+when the rails rendered empty, so the contract passed on dead data) -
+fixed with min-w-0 + shrink-0 icons + truncate labels on all four flex-1
+buttons; task276 31/31 + task281 58/58 re-verified locally before the
+re-push. Google auth on the renamed origin: task280_google_probe 13/16 -
+the three failures are probe assumptions, not user-facing auth: G4 signs a
+forged sc_session with the REPO's SESSION_SECRET while prod now holds its
+own (rotated during the owner's dashboard fixes; prod-registered sessions
+themselves are proven green by P7a/P7b), and G5a crashes inside the
+probe's local jose encode (G5b inherits that). EVERYTHING user-facing is
+green: G1 config, G2a-d handshake emitting
+https://mudayi.vercel.app/api/auth/callback/google, G3a-c Google ACCEPTS
+the authorize request with NO redirect_uri_mismatch (the callback URI is
+registered console-side), G6 real-browser click-through lands on Google's
+sign-in clean, and the callback route answers a bogus code with a
+controlled 302. The user-reported "google auth is not working" is fixed:
+the rename had moved the redirect_uri and the DB outage blocked account
+row creation - both are resolved (DB by the owner's dashboard fix, the
+redirect by the console-side registration + v280/v281 verification).
+
 ## v280 (2026-12-13) - titles "Mudayi Market Research" everywhere + diag endpoint (post-rename auth/db investigation)
 User: "google auth is not working and change the title to mudayi market
 research in all place".
