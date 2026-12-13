@@ -82,7 +82,7 @@ const inputCls =
   'w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-teal-500/40'
 
 const questInputCls =
-  'w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/40'
+  'w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-blue-500/40'
 
 export function HelpClient() {
   // Shared identity (logged-in member or visitor) - drives both boards.
@@ -483,7 +483,7 @@ export function HelpClient() {
           className={
             'inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold transition-colors sm:px-4 sm:py-2 sm:text-sm ' +
             (tab === 'quests'
-              ? 'bg-emerald-600 text-white shadow-sm hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600'
+              ? 'bg-blue-600 text-white shadow-sm hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600'
               : 'text-muted-foreground hover:text-foreground')
           }
         >
@@ -642,7 +642,7 @@ export function HelpClient() {
       <div className={tab === 'quests' ? 'space-y-6' : 'hidden'} data-testid="quests-board">
         <div className="flex items-center gap-3">
           <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card shadow-sm">
-            <Zap className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
+            <Zap className="h-6 w-6 text-blue-600 dark:text-blue-400" />
           </span>
           <div className="min-w-0">
             <h2 className="text-lg font-bold text-foreground">Instant Side-Hustle Bounties</h2>
@@ -657,7 +657,7 @@ export function HelpClient() {
           <span className="rounded-full bg-orange-100 text-orange-700 dark:bg-orange-500/15 dark:text-orange-400 px-2.5 py-0.5 text-[11px] font-bold">
             1-Click Claim
           </span>
-          <span className="rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400 px-2.5 py-0.5 text-[11px] font-bold">
+          <span className="rounded-full bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400 px-2.5 py-0.5 text-[11px] font-bold">
             Funds escrowed by the poster
           </span>
           <span className="rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-bold text-foreground">
@@ -672,7 +672,7 @@ export function HelpClient() {
               })
               setPostErr('')
             }}
-            className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition-colors hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600"
+            className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600"
             data-testid="quest-post-toggle"
           >
             <Plus className="h-4 w-4" />
@@ -681,7 +681,7 @@ export function HelpClient() {
         </div>
 
         {postOk && (
-          <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300" data-testid="quest-post-ok">
+          <p className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm font-semibold text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300" data-testid="quest-post-ok">
             {postOk}
           </p>
         )}
@@ -734,7 +734,7 @@ export function HelpClient() {
                 <select
                   value={bountyCurrency}
                   onChange={(e) => setBountyCurrency(e.target.value)}
-                  className="shrink-0 rounded-xl border border-border bg-background px-2.5 py-2.5 text-sm font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+                  className="shrink-0 rounded-xl border border-border bg-background px-2.5 py-2.5 text-sm font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-blue-500/40"
                   data-testid="quest-currency-select"
                   aria-label="Bounty currency"
                 >
@@ -781,14 +781,14 @@ export function HelpClient() {
                 {QUEST_ASK_TYPES.map((t) => (
                   <label
                     key={t}
-                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${askTypes.includes(t) ? 'border-emerald-500 bg-emerald-50 text-emerald-700 dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-300' : 'border-border text-muted-foreground hover:text-foreground'}`}
+                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${askTypes.includes(t) ? 'border-blue-500 bg-blue-50 text-blue-700 dark:border-blue-500/40 dark:bg-blue-500/10 dark:text-blue-300' : 'border-border text-muted-foreground hover:text-foreground'}`}
                     data-testid={`quest-ask-${t.toLowerCase()}`}
                   >
                     <input
                       type="checkbox"
                       checked={askTypes.includes(t)}
                       onChange={() => toggleAsk(t)}
-                      className="h-3.5 w-3.5 accent-emerald-600"
+                      className="h-3.5 w-3.5 accent-blue-600"
                       data-testid={`quest-ask-check-${t.toLowerCase()}`}
                     />
                     {QUEST_ASK_LABELS[t]}
@@ -804,7 +804,7 @@ export function HelpClient() {
             <button
               type="submit"
               disabled={posting}
-              className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-emerald-700 disabled:opacity-60 dark:bg-emerald-500 dark:hover:bg-emerald-600"
+              className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-700 disabled:opacity-60 dark:bg-blue-500 dark:hover:bg-blue-600"
               data-testid="quest-post-submit"
             >
               <Send className="h-4 w-4" />
@@ -850,7 +850,7 @@ export function HelpClient() {
                     {parseAskTypes(q.askTypes).map((t) => (
                       <span
                         key={t}
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${t === 'BUSINESS' ? 'bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300' : t === 'RESEARCH' ? 'bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'}`}
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${t === 'BUSINESS' ? 'bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300' : t === 'RESEARCH' ? 'bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300' : 'bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300'}`}
                         data-testid={`ask-badge-${t.toLowerCase()}`}
                       >
                         {QUEST_ASK_LABELS[t]}
@@ -897,16 +897,16 @@ export function HelpClient() {
                   </div>
                   {isClaimed ? (
                     <div
-                      className="mt-1 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 dark:border-emerald-500/30 dark:bg-emerald-500/10"
+                      className="mt-1 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2 dark:border-blue-500/30 dark:bg-blue-500/10"
                       data-testid="quest-claimed"
                     >
                       {/* v219: the claimer's identity is never public. */}
-                      <p className="flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                      <p className="flex items-center gap-1.5 text-xs font-bold text-blue-700 dark:text-blue-300">
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         {q.myClaim || locallyClaimed[q.id] ? 'You claimed this - payout on completion' : 'Claimed - payout on completion'}
                       </p>
                       {revealed[q.id] && (
-                        <p className="mt-1 text-xs text-emerald-800 dark:text-emerald-200" data-testid="quest-contact-reveal">
+                        <p className="mt-1 text-xs text-blue-800 dark:text-blue-200" data-testid="quest-contact-reveal">
                           Contact the poster now: <span className="font-bold">{revealed[q.id]}</span>
                         </p>
                       )}
@@ -915,7 +915,7 @@ export function HelpClient() {
                           type="button"
                           onClick={() => dropClaimHere(q.id)}
                           disabled={questBusy === q.id}
-                          className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+                          className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-blue-800 dark:text-blue-300 hover:text-red-600 dark:hover:text-red-400 transition-colors"
                           data-testid="quest-drop-claim"
                         >
                           <X className="w-3 h-3" />
@@ -927,7 +927,7 @@ export function HelpClient() {
                           type="button"
                           onClick={() => dropClaimHere(q.id)}
                           disabled={questBusy === q.id}
-                          className={"mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 hover:text-red-600 dark:hover:text-red-400 transition-colors" + ((q.myClaim || locallyClaimed[q.id]) ? ' sm:ml-3' : '')}
+                          className={"mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-blue-800 dark:text-blue-300 hover:text-red-600 dark:hover:text-red-400 transition-colors" + ((q.myClaim || locallyClaimed[q.id]) ? ' sm:ml-3' : '')}
                           data-testid="quest-remove-claimer"
                         >
                           <UserX className="w-3 h-3" />
@@ -967,7 +967,7 @@ export function HelpClient() {
                         <button
                           type="submit"
                           disabled={claiming}
-                          className="flex-1 rounded-full bg-emerald-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition-colors hover:bg-emerald-700 disabled:opacity-60 dark:bg-emerald-500 dark:hover:bg-emerald-600"
+                          className="flex-1 rounded-full bg-blue-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-700 disabled:opacity-60 dark:bg-blue-500 dark:hover:bg-blue-600"
                           data-testid="quest-claim-submit"
                         >
                           {claiming ? 'Claiming...' : 'Claim & get contact'}
@@ -989,7 +989,7 @@ export function HelpClient() {
                         if (!me) { setRegisterOpen(true); return }
                         setClaimFor(q.id)
                       }}
-                      className="mt-1 w-full rounded-full bg-emerald-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition-colors hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600"
+                      className="mt-1 w-full rounded-full bg-blue-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition-colors hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600"
                       data-testid="quest-claim-btn"
                     >
                       Claim Bounty

@@ -182,7 +182,7 @@ export function parseLaneSearch(text: string): { role: 'guide' | 'local' | 'sale
 
 // v229 mockup accent glows - one soft blurred circle per swipe card,
 // rotated by index (emerald / sky / amber / rose), theme-safe opacities.
-const DECK_GLOWS = ['bg-emerald-500/15', 'bg-sky-500/15', 'bg-amber-500/15', 'bg-rose-500/15']
+const DECK_GLOWS = ['bg-blue-500/15', 'bg-sky-500/15', 'bg-amber-500/15', 'bg-rose-500/15']
 
 type QuestRow = {
   id: string
@@ -498,7 +498,7 @@ export function LiveZoneTab({ me, onMessage, onJoinTalent, onRequireSignUp, high
     const text = `Bounty: ${q.title} - ${fmtBounty(q.bountyUsd, q.bountyCurrency)} in ${q.location}`
     try {
       if (typeof navigator !== 'undefined' && navigator.share) {
-        await navigator.share({ title: 'Mudayi bounty', text, url })
+        await navigator.share({ title: 'Bomay bounty', text, url })
         return
       }
       await navigator.clipboard.writeText(`${text} ${url}`)
@@ -549,10 +549,10 @@ export function LiveZoneTab({ me, onMessage, onJoinTalent, onRequireSignUp, high
         ? `${window.location.origin}/g/${g.username}`
         : `${window.location.origin}/?guide=${g.id}`
     const rls = guideRolesOrLegacy((g as any).guideRoles)
-    const text = `${g.name} - ${roleNoun(rls[0] || 'local')} on Mudayi`
+    const text = `${g.name} - ${roleNoun(rls[0] || 'local')} on Bomay`
     try {
       if (typeof navigator !== 'undefined' && navigator.share) {
-        await navigator.share({ title: 'Mudayi talent', text, url })
+        await navigator.share({ title: 'Bomay talent', text, url })
         return
       }
       await navigator.clipboard.writeText(`${text} ${url}`)
@@ -1013,7 +1013,7 @@ export function LiveZoneTab({ me, onMessage, onJoinTalent, onRequireSignUp, high
       {/* ============ v230 BOUNTIES FEED (Instant Bounties) ============ */}
       <div className={cn('flex-1 min-h-0 flex flex-col', feed !== 'bounties' && 'hidden')} data-testid="bounty-board">
         {qPostOk && (
-          <p className="shrink-0 mx-2.5 mt-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300" data-testid="quest-post-ok">
+          <p className="shrink-0 mx-2.5 mt-2 rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm font-semibold text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300" data-testid="quest-post-ok">
             {qPostOk}
           </p>
         )}
@@ -1186,14 +1186,14 @@ export function LiveZoneTab({ me, onMessage, onJoinTalent, onRequireSignUp, high
                 {QUEST_ASK_TYPES.map((t) => (
                   <label
                     key={t}
-                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${qAsks.includes(t) ? 'border-emerald-500 bg-emerald-50 text-emerald-700 dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-300' : 'border-border text-muted-foreground hover:text-foreground'}`}
+                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${qAsks.includes(t) ? 'border-blue-500 bg-blue-50 text-blue-700 dark:border-blue-500/40 dark:bg-blue-500/10 dark:text-blue-300' : 'border-border text-muted-foreground hover:text-foreground'}`}
                     data-testid={`quest-ask-${t.toLowerCase()}`}
                   >
                     <input
                       type="checkbox"
                       checked={qAsks.includes(t)}
                       onChange={() => toggleAsk(t)}
-                      className="h-3.5 w-3.5 accent-emerald-600"
+                      className="h-3.5 w-3.5 accent-blue-600"
                       data-testid={`quest-ask-check-${t.toLowerCase()}`}
                     />
                     {QUEST_ASK_LABELS[t]}
@@ -1293,8 +1293,8 @@ export function LiveZoneTab({ me, onMessage, onJoinTalent, onRequireSignUp, high
 
                     {/* chips row - where + when, straight off the real post */}
                     <div className="relative flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 border border-emerald-200 text-emerald-800 dark:bg-emerald-500/10 dark:border-emerald-500/30 dark:text-emerald-300 min-w-0">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 border border-blue-200 text-blue-800 dark:bg-blue-500/10 dark:border-blue-500/30 dark:text-blue-300 min-w-0">
+                        <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0" />
                         <span className="truncate">{q.location}</span>
                       </span>
                       {q.deadlineText && (
@@ -1312,14 +1312,14 @@ export function LiveZoneTab({ me, onMessage, onJoinTalent, onRequireSignUp, high
 
                     {/* poster info chip (the ppl) - avatar initials, who
                         posted, how many tasks they have live */}
-                    <div className="relative mt-3 flex items-center gap-2 p-2 rounded-xl bg-emerald-50/70 border border-emerald-100 dark:bg-primary/10 dark:border-primary/20 min-w-0" data-testid="bounty-poster-row">
+                    <div className="relative mt-3 flex items-center gap-2 p-2 rounded-xl bg-blue-50/70 border border-blue-100 dark:bg-primary/10 dark:border-primary/20 min-w-0" data-testid="bounty-poster-row">
                       <span className="w-8 h-8 rounded-full bg-slate-900 dark:bg-primary text-white flex items-center justify-center font-black text-xs shrink-0">
                         {initialsOf(q.posterName)}
                       </span>
                       <div className="text-[11px] leading-tight min-w-0">
                         <p className="text-[10px] text-muted-foreground">Posted by {q.isMine ? 'you' : 'local hustler'}</p>
                         <p className="font-bold text-foreground truncate">
-                          {q.posterName} <span className="text-emerald-700 dark:text-emerald-400 font-semibold">• {qCount} task{qCount !== 1 ? 's' : ''} posted</span>
+                          {q.posterName} <span className="text-blue-700 dark:text-blue-400 font-semibold">• {qCount} task{qCount !== 1 ? 's' : ''} posted</span>
                         </p>
                       </div>
                       {q.isMine && !isClaimed && (
@@ -1354,7 +1354,7 @@ export function LiveZoneTab({ me, onMessage, onJoinTalent, onRequireSignUp, high
                       {parseAskTypes(q.askTypes).map((t) => (
                         <span
                           key={t}
-                          className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${t === 'BUSINESS' ? 'bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300' : t === 'RESEARCH' ? 'bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'}`}
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${t === 'BUSINESS' ? 'bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300' : t === 'RESEARCH' ? 'bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300' : 'bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300'}`}
                           data-testid={`ask-badge-${t.toLowerCase()}`}
                         >
                           {QUEST_ASK_LABELS[t]}
@@ -1363,7 +1363,7 @@ export function LiveZoneTab({ me, onMessage, onJoinTalent, onRequireSignUp, high
                     </div>
 
                     {/* GUARANTEED ESCROW REWARD banner - the green strip */}
-                    <div className="relative mt-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 px-3.5 py-3 text-white shadow-sm flex items-center justify-between gap-2" data-testid="bounty-reward-banner">
+                    <div className="relative mt-3 rounded-2xl bg-gradient-to-r from-blue-500 to-blue-600 px-3.5 py-3 text-white shadow-sm flex items-center justify-between gap-2" data-testid="bounty-reward-banner">
                       <div className="min-w-0">
                         <p className="text-[10px] uppercase font-bold tracking-wider opacity-90">Guaranteed escrow reward</p>
                         <p className="text-2xl font-black tracking-tight leading-none" data-testid="bounty-reward">{fmtBounty(q.bountyUsd, q.bountyCurrency)}</p>
@@ -1426,20 +1426,20 @@ export function LiveZoneTab({ me, onMessage, onJoinTalent, onRequireSignUp, high
                         <div className="space-y-2">
                           {isClaimed && (
                             <div
-                              className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 dark:border-emerald-500/30 dark:bg-emerald-500/10"
+                              className="rounded-xl border border-blue-200 bg-blue-50 px-3 py-2 dark:border-blue-500/30 dark:bg-blue-500/10"
                               data-testid="bounty-claimed"
                             >
                               {/* v219: no claimer name is shown to the public - only
                                   the two session-scoped views below know more.
                                   v248: the COUNT is public - many users can claim. */}
-                              <p className="flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                              <p className="flex items-center gap-1.5 text-xs font-bold text-blue-700 dark:text-blue-300">
                                 <CheckCircle2 className="h-3.5 w-3.5" />
                                 {q.myClaim || locallyClaimed[q.id]
                                   ? 'You claimed this - payout on completion'
                                   : `${q.claimCount} hustler${q.claimCount !== 1 ? 's' : ''} claimed this`}
                               </p>
                               {revealed[q.id] && (
-                                <p className="mt-1 text-xs text-emerald-800 dark:text-emerald-200" data-testid="quest-contact-reveal">
+                                <p className="mt-1 text-xs text-blue-800 dark:text-blue-200" data-testid="quest-contact-reveal">
                                   Contact the poster now: <span className="font-bold">{revealed[q.id]}</span>
                                 </p>
                               )}
@@ -1448,7 +1448,7 @@ export function LiveZoneTab({ me, onMessage, onJoinTalent, onRequireSignUp, high
                                   type="button"
                                   onClick={() => dropClaimHere(q.id)}
                                   disabled={questBusy === q.id}
-                                  className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+                                  className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-blue-800 dark:text-blue-300 hover:text-red-600 dark:hover:text-red-400 transition-colors"
                                   data-testid="quest-drop-claim"
                                 >
                                   <X className="w-3 h-3" />
@@ -1488,7 +1488,7 @@ export function LiveZoneTab({ me, onMessage, onJoinTalent, onRequireSignUp, high
                           )}
                           {q.isMine && (
                             <p
-                              className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300"
+                              className="flex items-center gap-1.5 text-[11px] font-semibold text-blue-700 dark:text-blue-300"
                               data-testid="quest-manage-hint"
                             >
                               <Users className="w-3.5 h-3.5 shrink-0" />
@@ -1938,7 +1938,7 @@ export function LiveZoneTab({ me, onMessage, onJoinTalent, onRequireSignUp, high
                           )}
                           {g.verifiedLocal && <BadgeCheck className="w-3.5 h-3.5 text-primary shrink-0" />}
                           {(g as any).idVerified && (
-                            <span className="inline-flex items-center gap-0.5 text-[9px] font-medium text-emerald-700 bg-emerald-100 rounded px-1 py-0.5 shrink-0" title="ID or passport verified">
+                            <span className="inline-flex items-center gap-0.5 text-[9px] font-medium text-blue-700 bg-blue-100 rounded px-1 py-0.5 shrink-0" title="ID or passport verified">
                               <ShieldCheck className="w-2.5 h-2.5" />
                               ID
                             </span>
@@ -2104,8 +2104,8 @@ export function LiveZoneTab({ me, onMessage, onJoinTalent, onRequireSignUp, high
                           {g.guideLicense ? ' · Licensed guide' : ''}
                           {g.location ? ` · ${g.location}` : ''}
                         </p>
-                        <span className={cn('mt-1 inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded border max-w-full', g.guideAvailable ? 'text-emerald-700 bg-emerald-50 border-emerald-200 dark:text-emerald-400 dark:bg-emerald-500/10 dark:border-emerald-500/30' : 'text-muted-foreground bg-accent border-border')}>
-                          <span className={cn('w-1.5 h-1.5 rounded-full shrink-0', g.guideAvailable ? 'bg-emerald-500 animate-pulse' : 'bg-muted-foreground/50')} />
+                        <span className={cn('mt-1 inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded border max-w-full', g.guideAvailable ? 'text-blue-700 bg-blue-50 border-blue-200 dark:text-blue-400 dark:bg-blue-500/10 dark:border-blue-500/30' : 'text-muted-foreground bg-accent border-border')}>
+                          <span className={cn('w-1.5 h-1.5 rounded-full shrink-0', g.guideAvailable ? 'bg-blue-500 animate-pulse' : 'bg-muted-foreground/50')} />
                           <span className="truncate">
                             {g.guideAvailable ? 'Accepting gigs right now' : 'Offline'}
                             {g.distanceKm != null && ` · ${g.distanceKm} km away`}
@@ -2136,7 +2136,7 @@ export function LiveZoneTab({ me, onMessage, onJoinTalent, onRequireSignUp, high
                       </div>
                       <div>
                         <p className="text-[9px] font-bold tracking-wider text-muted-foreground uppercase">Total earnings</p>
-                        <p className="text-base font-black text-emerald-700 dark:text-emerald-400 leading-tight" data-testid="talent-earnings">
+                        <p className="text-base font-black text-blue-700 dark:text-blue-400 leading-tight" data-testid="talent-earnings">
                           {g.guideCurrency || '$'}{(((g as any).localPostCount ?? 0) * (g.guideHourlyRate ?? 15)).toLocaleString()}
                         </p>
                       </div>
@@ -2183,7 +2183,7 @@ export function LiveZoneTab({ me, onMessage, onJoinTalent, onRequireSignUp, high
                     {(g.guideSpecialties.length > 0 || g.guideLanguages.length > 0) && (
                       <div className="relative mt-3 flex items-center gap-1.5 flex-wrap">
                         {g.guideSpecialties.map((spec: string) => (
-                          <Badge key={spec} variant="secondary" className="bg-emerald-100 text-emerald-900 dark:bg-primary/15 dark:text-emerald-300 text-[10px] font-bold rounded-md">{spec}</Badge>
+                          <Badge key={spec} variant="secondary" className="bg-blue-100 text-blue-900 dark:bg-primary/15 dark:text-blue-300 text-[10px] font-bold rounded-md">{spec}</Badge>
                         ))}
                         {g.guideLanguages.map((lang: string) => (
                           <Badge key={lang} variant="secondary" className="bg-card border border-border text-muted-foreground text-[10px] font-semibold rounded-md">{lang}</Badge>

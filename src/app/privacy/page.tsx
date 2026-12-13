@@ -3,8 +3,8 @@ import { LegalPage } from '@/components/social/legal-page'
 import { PRIVACY_DOC } from '@/lib/legal-content'
 
 export const metadata: Metadata = {
-  title: 'Mudayi Market Research',
-  description: 'How Mudayi (Tenetbid) collects, uses, shares, and protects your information.',
+  title: 'Bomay Market Research',
+  description: 'How Bomay (Tenetbid) collects, uses, shares, and protects your information.',
 }
 
 export default function PrivacyPage() {

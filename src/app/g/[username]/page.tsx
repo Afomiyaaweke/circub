@@ -3,7 +3,7 @@
 // A shareable, works-logged-out page per registered tour guide that travelers
 // can paste anywhere (WhatsApp, Instagram bio, flyers). Shows the guide's
 // profile, star rating, languages/specialties, hourly rate, their tour
-// videos (YouTube / Instagram embeds) and a clear "book on Mudayi" CTA.
+// videos (YouTube / Instagram embeds) and a clear "book on Bomay" CTA.
 // Queries the DB directly server-side and exposes ONLY public fields -
 // never email, never the verification document.
 // ============================================================================
@@ -56,15 +56,15 @@ export async function generateMetadata({ params }: { params: Promise<{ username:
   const { username } = await params
   try {
     const data = await getGuide(username)
-    if (!data) return { title: 'Mudayi Market Research' }
+    if (!data) return { title: 'Bomay Market Research' }
     const { user, ratingCount } = data
     const roles = guideRolesOrLegacy(user.guideRoles)
-    const title = 'Mudayi Market Research'
+    const title = 'Bomay Market Research'
     const description = user.guideBio || user.headline || user.bio ||
-      `Meet ${user.name}, a ${roleNoun(roles[0])} on Mudayi.${ratingCount > 0 ? ` Rated ${user.rating?.toFixed(1)} by ${ratingCount} traveler${ratingCount !== 1 ? 's' : ''}.` : ''}`
+      `Meet ${user.name}, a ${roleNoun(roles[0])} on Bomay.${ratingCount > 0 ? ` Rated ${user.rating?.toFixed(1)} by ${ratingCount} traveler${ratingCount !== 1 ? 's' : ''}.` : ''}`
     return { title, description }
   } catch {
-    return { title: 'Local on Mudayi' }
+    return { title: 'Local on Bomay' }
   }
 }
 
@@ -88,7 +88,7 @@ export default async function GuideLinkPage({ params }: { params: Promise<{ user
           <p className="mt-2 text-sm text-muted-foreground">
             No registered local uses <span className="font-semibold">@{normalizeUsername(username)}</span> - the link may be mistyped or they stepped away from the program.
           </p>
-          <Button asChild className="mt-5 rounded-full"><Link href="/">Open Mudayi</Link></Button>
+          <Button asChild className="mt-5 rounded-full"><Link href="/">Open Bomay</Link></Button>
         </div>
       </main>
     )
@@ -120,16 +120,16 @@ export default async function GuideLinkPage({ params }: { params: Promise<{ user
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5 flex-wrap">
               <Compass className="w-4 h-4 text-primary shrink-0" />
-              <span data-testid="guide-page-eyebrow" className="text-[11px] font-semibold uppercase tracking-wider text-primary">{roleListLabel(roles)} on Mudayi</span>
+              <span data-testid="guide-page-eyebrow" className="text-[11px] font-semibold uppercase tracking-wider text-primary">{roleListLabel(roles)} on Bomay</span>
               {user.guideAvailable && (
-                <Badge variant="secondary" className="bg-emerald-100 text-emerald-700 text-[10px]">Available now</Badge>
+                <Badge variant="secondary" className="bg-blue-100 text-blue-700 text-[10px]">Available now</Badge>
               )}
             </div>
             <h1 data-testid="guide-page-name" className="mt-1 text-xl font-bold text-foreground flex items-center gap-1.5 flex-wrap">
               {user.name}
               {idVerified && <VerifiedIcon className="w-4 h-4 text-blue-500" aria-label="Verified with ID or passport" />}
               {user.guideLicense && (
-                <Badge variant="secondary" className="bg-emerald-100 text-emerald-700 text-[10px]">
+                <Badge variant="secondary" className="bg-blue-100 text-blue-700 text-[10px]">
                   <Award className="w-2.5 h-2.5 mr-0.5" />Licensed
                 </Badge>
               )}
@@ -152,7 +152,7 @@ export default async function GuideLinkPage({ params }: { params: Promise<{ user
                 {ratingCount > 0 ? `${ratingCount} traveler review${ratingCount !== 1 ? 's' : ''}` : 'No reviews yet'}
               </span>
               {idVerified && (
-                <span className="inline-flex items-center gap-0.5 text-[10px] font-medium text-emerald-700 bg-emerald-100 rounded px-1.5 py-0.5">
+                <span className="inline-flex items-center gap-0.5 text-[10px] font-medium text-blue-700 bg-blue-100 rounded px-1.5 py-0.5">
                   <ShieldCheck className="w-2.5 h-2.5" />
                   ID verified
                 </span>
@@ -202,15 +202,15 @@ export default async function GuideLinkPage({ params }: { params: Promise<{ user
           <Button asChild className="rounded-full gap-2" data-testid="guide-page-book">
             <Link href="/">
               {roles.includes('guide')
-                ? <><CalendarCheck className="w-4 h-4" />Book this guide on Mudayi</>
-                : <><CalendarCheck className="w-4 h-4" />Meet {user.name.split(' ')[0]} on Mudayi</>
+                ? <><CalendarCheck className="w-4 h-4" />Book this guide on Bomay</>
+                : <><CalendarCheck className="w-4 h-4" />Meet {user.name.split(' ')[0]} on Bomay</>
               }
             </Link>
           </Button>
           <CopyLinkButton
             url={shareUrl}
-            title={`${user.name} · ${roleListLabel(roles)} on Mudayi`}
-            text={`Check out ${user.name}, a ${roleNoun(roles[0])} on Mudayi`}
+            title={`${user.name} · ${roleListLabel(roles)} on Bomay`}
+            text={`Check out ${user.name}, a ${roleNoun(roles[0])} on Bomay`}
           />
         </div>
 
@@ -235,8 +235,8 @@ export default async function GuideLinkPage({ params }: { params: Promise<{ user
 
         {/* footer CTA */}
         <div className="mt-10 text-center">
-          <p className="text-xs text-muted-foreground mb-3">Real prices, real locals, real guides - all on Mudayi.</p>
-          <Button asChild variant="outline" className="rounded-full"><Link href="/">Open Mudayi</Link></Button>
+          <p className="text-xs text-muted-foreground mb-3">Real prices, real locals, real guides - all on Bomay.</p>
+          <Button asChild variant="outline" className="rounded-full"><Link href="/">Open Bomay</Link></Button>
         </div>
       </div>
     </main>

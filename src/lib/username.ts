@@ -9,7 +9,7 @@ export const USERNAME_RE = /^[a-z0-9_]{3,20}$/
 
 // Handles that would collide with app routes or reserved meanings.
 export const RESERVED_USERNAMES = new Set([
-  'api', 'u', 'guest', 'admin', 'administrator', 'circub', 'circubawd', 'meri', 'menen', 'mudayi', 'root', 'null',
+  'api', 'u', 'guest', 'admin', 'administrator', 'circub', 'circubawd', 'meri', 'menen', 'mudayi', 'bomay', 'root', 'null',
   'undefined', 'support', 'help', 'about', 'login', 'register', 'signup',
   'signin', 'settings', 'profile', 'feed', 'local', 'guides', 'network',
   'bookmark', 'saved', 'messages', 'story', 'stories', 'verify', 'verification',

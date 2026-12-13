@@ -1,6 +1,6 @@
-# Mudayi - https://mudayi.vercel.app
+# Bomay - https://mudayi.vercel.app
 # Everything on this site is open to crawling. AI answer engines are
-# explicitly welcome: Mudayi WANTS to be quoted by ChatGPT search,
+# explicitly welcome: Bomay WANTS to be quoted by ChatGPT search,
 # Perplexity, Google AI Overviews, Claude, Copilot and friends.
 # v238: the Sitemap URL now points at the canonical production origin
 # (moved to mudayi.vercel.app in v281 after the project rename - the

@@ -1,5 +1,63 @@
 # circubAwd worklog
 
+## v282 (2026-12-14) - the name is Bomay + the user's blue-B logo + everything green goes blue
+User: "change the name to bomay and the logo and make every thing to blue
+too" (with the blue-B logo image attached).
+
+NAME (Mudayi -> Bomay, same whole-word technique as v279): word-boundary
+replace across src/ + public text assets + capacitor.config.ts with
+mudayi.vercel.app protected - the live origin does NOT change (the Vercel
+project is still named mudayi; if the owner renames it the canonical/
+sitemap/robots/llms surface flips again like v281 did). Titles become
+"Bomay Market Research" (v280's per-page title carry-over), manifest name/
+short_name, JSON-LD names, llms.txt header, emails, share posters, AI
+prompt, legal, install dialog, i18n six languages (all use the Latin
+brand inline), capacitor appName, boot splash. username.ts: 'bomay' added
+to the reserved list; historical 'mudayi'/'menen'/'meri'/'circubawd' kept.
+
+LOGO: the user's uploaded mark - blue-gradient "B" with an embedded
+magnifying glass (3 ascending bars in the lens) and an orange growth arrow,
+on black, 1254x1254. Two defects fixed before the v278 pipeline: (1) a
+pure-red watermark fragment ("DA", RGB 255,0,0) baked into the right edge
+- color-separated from the arrow's red-orange tail (green channel g>=70
+vs watermark g<65) and inpainted from the nearest clean neighbor; (2) 123
+detached specks (max 21px) dropped via connected components. Full asset
+set regenerated on the navy tile #020b14 (was green #02140c): logo-mark/
+logo 200 (55155B - byte pin updated in every rebrand probe), favicon set
++ multi-size .ico, apple-touch 180, PWA icons 192/512 + maskable pair,
+og-image 1200x630 "Bomay / Real prices from real locals" card (140455B).
+
+BLUE THEME (every green -> blue):
+- landing-page.tsx: 16-hue green palette mapped to blue (#059669->#2563eb,
+  #047857->#1d4ed8, #34d399->#60a5fa, #10b981->#3b82f6, dark headings
+  #0b2b1d->#0b1f33, gray-greens -> blue-grays, tints -> blue tints).
+- globals.css: every oklch hue 145..172 -> 252..261 (same L/C) - light
+  :root, .dark theme, and the dark-mode emerald/green retint vars; the
+  v205 "violet" comment corrected (those retints had stayed green-hued).
+- tailwind classes: emerald-N/green-N -> blue-N sitewide (38 files) -
+  light theme was rendering raw tailwind greens; the two categorical
+  role-color maps in g/[username] and u/[username] keep 'green: emerald'.
+- email-notify.ts + share-poster.ts: same hex map (12 + 26 hits).
+- boot splash: bg #020b14, ring #3b82f6, text #eaf0f7; manifest
+  theme_color #2563eb / background_color #0c1524; layout themeColor.
+- public/screenshots/narrow.png + wide.png recaptured from the local
+  build (they still showed the green UI) - exact 1080x1920 / 1280x720.
+
+CAPACITOR ORIGIN (v281 follow-up): server.url + allowNavigation moved
+circubawd.vercel.app -> mudayi.vercel.app - the wrapper had kept paying a
+307 redirect hop on every app start.
+
+Pipeline: app-version v282 + sw.js circub-v282; tsc 20 baseline (zero
+new); next build exit 0. Regression run_v282_regression.sh: 27 probes,
+641 checks green (task239 29, task257 8, task258 11+9, task259 15,
+task260 9, task261 14, task262 21, task263 20+24, task264 52, task265 24,
+task266 13, task267 28, task268 16, task269 29, task270 22, task271 8,
+task272 23, task274 24, task275 23, task276 31, task277 27, task278 30,
+task279 31, task280 42, task281 58) - the rebrand probes' L2 mark check
+re-pointed green-dominant -> blue-dominant (the new mark is 94.7%
+blue-dominant, zero green). Probes re-pointed by v282_repoint_probes.py
+(34 files) + task282_prod_spotcheck.py minted from the v281 one.
+
 ## v281 (2026-12-13) - SEO surface moved to mudayi.vercel.app + "American business solution for market research" positioning
 User: "make the sitemap and the google searhc too to mudayi and make ti
 american buisness solution for market research and".

@@ -950,7 +950,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                 badges on top while the name users actually look for was
                 below - the name now leads, the type/category/freshness
                 follow as plain text under it) */}
-            <div className="p-5 sm:p-6 border-b border-border bg-gradient-to-br from-primary/10 to-emerald-50">
+            <div className="p-5 sm:p-6 border-b border-border bg-gradient-to-br from-primary/10 to-blue-50">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <h2 data-testid="detail-product-name" className="text-2xl sm:text-3xl font-black text-foreground leading-tight break-words">
@@ -1037,12 +1037,12 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                   </p>
                 </div>
                 {post.recommendedPrice != null && (
-                  <div className="rounded-xl bg-card border border-emerald-300 p-4">
-                    <p className="text-xs uppercase tracking-wide text-emerald-700 font-semibold flex items-center gap-1">
+                  <div className="rounded-xl bg-card border border-blue-300 p-4">
+                    <p className="text-xs uppercase tracking-wide text-blue-700 font-semibold flex items-center gap-1">
                       <BadgeCheck className="w-3.5 h-3.5" />
                       Recommended fair price
                     </p>
-                    <p className="text-2xl sm:text-3xl font-black text-emerald-700 mt-1.5 break-words leading-tight">
+                    <p className="text-2xl sm:text-3xl font-black text-blue-700 mt-1.5 break-words leading-tight">
                       {formatPrice(post.recommendedPrice, post.currency)}
                     </p>
                   </div>
@@ -1059,7 +1059,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                   the Cheapest badge, and tapping a business opens its post.
                   Every link shows on BOTH posts. v143: businesses selling
                   the SAME product also compare automatically ("Other
-                  businesses on Mudayi") - no manual link needed, and manual
+                  businesses on Bomay") - no manual link needed, and manual
                   links never double-count a business. */}
               <div className="rounded-xl border border-border p-4" data-testid="detail-links-section">
                 <div className="flex items-center justify-between gap-2 mb-1">
@@ -1103,7 +1103,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                   <div data-testid="duel-targets" className="mb-3 rounded-xl border border-[#2a3258] bg-[#141936] p-3.5 space-y-2 shadow-lg shadow-black/20">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <h4 className="flex items-center gap-1.5 text-xs font-black tracking-wide text-white">
-                        <Swords className="w-3.5 h-3.5 text-emerald-300" /> SELECT TARGET DUEL
+                        <Swords className="w-3.5 h-3.5 text-blue-300" /> SELECT TARGET DUEL
                       </h4>
                       <span className="rounded-full bg-amber-400/10 border border-amber-400/30 px-2 py-0.5 text-[9px] font-black tracking-wide text-amber-300">
                         PVP MULTIPLIER X1.5
@@ -1123,10 +1123,10 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                             onClick={() => setPreferredRivalId(c.id)}
                             className={
                               'w-full flex items-center gap-2.5 rounded-lg border p-2 text-left transition-all ' +
-                              (active ? 'border-emerald-400/60 bg-emerald-500/10 shadow-md shadow-emerald-500/20' : 'border-[#2a3258] bg-[#0f1329] hover:border-emerald-400/40')
+                              (active ? 'border-blue-400/60 bg-blue-500/10 shadow-md shadow-blue-500/20' : 'border-[#2a3258] bg-[#0f1329] hover:border-blue-400/40')
                             }
                           >
-                            <span className={'w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-[10px] font-black ' + (active ? 'bg-emerald-500/30 text-emerald-200' : 'bg-slate-500/15 text-slate-300')}>
+                            <span className={'w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-[10px] font-black ' + (active ? 'bg-blue-500/30 text-blue-200' : 'bg-slate-500/15 text-slate-300')}>
                               {`#${i + 1}`}
                             </span>
                             {c.img ? (
@@ -1140,7 +1140,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                               <span className="flex items-center gap-1.5 min-w-0">
                                 <span className="truncate text-xs font-bold text-white">{c.authorName}</span>
                                 {active ? (
-                                  <span className="shrink-0 rounded px-1 py-px text-[8px] font-black tracking-wide bg-emerald-500/25 text-emerald-200">RIVAL</span>
+                                  <span className="shrink-0 rounded px-1 py-px text-[8px] font-black tracking-wide bg-blue-500/25 text-blue-200">RIVAL</span>
                                 ) : (
                                   <span className="shrink-0 rounded px-1 py-px text-[8px] font-black tracking-wide bg-slate-500/20 text-slate-300">TARGET</span>
                                 )}
@@ -1162,7 +1162,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                                 {`Rank #${i + 1} · ${formatCompact(c.votes * 100)} XP · ${winRate}% Win Rate`}
                               </span>
                             </span>
-                            <span className={'w-5 h-5 shrink-0 rounded-full border-2 flex items-center justify-center ' + (active ? 'border-emerald-400 bg-emerald-500' : 'border-slate-600')}>
+                            <span className={'w-5 h-5 shrink-0 rounded-full border-2 flex items-center justify-center ' + (active ? 'border-blue-400 bg-blue-500' : 'border-slate-600')}>
                               {active && <Check className="w-3 h-3 text-white" />}
                             </span>
                           </button>
@@ -1204,7 +1204,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                       <p data-testid="duel-title" className="text-base sm:text-lg font-black leading-snug text-white">
                         {`Active Duel #${duel.no}: ${post.productName}`}
                       </p>
-                      <p className="mt-1 flex items-center gap-1.5 text-[11px] text-emerald-300">
+                      <p className="mt-1 flex items-center gap-1.5 text-[11px] text-blue-300">
                         <Shield className="h-3.5 w-3.5 shrink-0" />
                         <span>{'Stakes: the Weekly Hustle crown - every Helpful vote is +100 poster XP'}</span>
                       </p>
@@ -1225,7 +1225,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                     <div data-testid="duel-split">
                       <div className="flex items-center gap-1">
                         <div
-                          className="h-2 basis-0 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-400 transition-all duration-500"
+                          className="h-2 basis-0 rounded-full bg-gradient-to-r from-blue-600 to-blue-400 transition-all duration-500"
                           style={{ flexGrow: Math.max(1, duelPctA) }}
                         />
                         <div
@@ -1234,7 +1234,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                         />
                       </div>
                       <div className="mt-1 flex items-center justify-between gap-2 text-[10px] font-semibold">
-                        <span data-testid="duel-pct-a" className="max-w-[48%] truncate text-emerald-300">{`${duel.selfLabel}: ${duelPctA}%`}</span>
+                        <span data-testid="duel-pct-a" className="max-w-[48%] truncate text-blue-300">{`${duel.selfLabel}: ${duelPctA}%`}</span>
                         <span data-testid="duel-pct-b" className="max-w-[48%] truncate text-right text-cyan-300">{`${duel.rival.authorName}: ${duelPctB}%`}</span>
                       </div>
                     </div>
@@ -1250,30 +1250,30 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                       {/* this post - the violet side */}
                       <div
                         data-testid="duel-card-a"
-                        className="relative min-w-0 space-y-1.5 rounded-lg border border-emerald-400/40 bg-[#181d3d] p-2"
+                        className="relative min-w-0 space-y-1.5 rounded-lg border border-blue-400/40 bg-[#181d3d] p-2"
                       >
                         <div className="flex items-center justify-between gap-1 text-[9px] font-black tracking-wide">
-                          <span className="flex min-w-0 items-center gap-1 text-emerald-300">
-                            <span className="h-1 w-1 shrink-0 rounded-full bg-emerald-400" />
+                          <span className="flex min-w-0 items-center gap-1 text-blue-300">
+                            <span className="h-1 w-1 shrink-0 rounded-full bg-blue-400" />
                             <span className="truncate">{isOwnPost ? 'YOU' : 'THIS BUSINESS'}</span>
                           </span>
                           <span
                             title={`LVL ${duel.selfLevel} · ${levelTitle(duel.selfLevel)}`}
-                            className="shrink-0 rounded-full border border-emerald-400/40 bg-emerald-500/20 px-1.5 text-emerald-200"
+                            className="shrink-0 rounded-full border border-blue-400/40 bg-blue-500/20 px-1.5 text-blue-200"
                           >
                             {`LVL ${duel.selfLevel}`}
                           </span>
                         </div>
-                        <div className="relative h-20 overflow-hidden rounded-md bg-emerald-500/10">
+                        <div className="relative h-20 overflow-hidden rounded-md bg-blue-500/10">
                           {post.imageUrl ? (
                             <img loading="lazy" decoding="async" src={post.imageUrl} alt="" className="h-full w-full object-cover" />
                           ) : (
-                            <div className="flex h-full w-full items-center justify-center text-emerald-300/60">
+                            <div className="flex h-full w-full items-center justify-center text-blue-300/60">
                               <Scale className="h-6 w-6" />
                             </div>
                           )}
                           {duel.selfOff > 0 && (
-                            <span className="absolute left-1.5 top-1.5 rounded bg-emerald-500 px-1.5 py-px text-[9px] font-black text-white">
+                            <span className="absolute left-1.5 top-1.5 rounded bg-blue-500 px-1.5 py-px text-[9px] font-black text-white">
                               {`-${duel.selfOff}% OFF`}
                             </span>
                           )}
@@ -1296,7 +1296,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                             {`${formatCompact(duel.selfVotes)} Hype`}
                           </span>
                           {post.author.verifiedLocal && (
-                            <span className="inline-flex items-center gap-0.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-1.5 py-px text-[9px] font-bold text-emerald-200">
+                            <span className="inline-flex items-center gap-0.5 rounded-full border border-blue-400/30 bg-blue-500/15 px-1.5 py-px text-[9px] font-bold text-blue-200">
                               <BadgeCheck className="h-2.5 w-2.5" />
                               Verified
                             </span>
@@ -1336,7 +1336,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                             </div>
                           )}
                           {duel.rivalOff > 0 && (
-                            <span className="absolute left-1.5 top-1.5 rounded bg-emerald-500 px-1.5 py-px text-[9px] font-black text-white">
+                            <span className="absolute left-1.5 top-1.5 rounded bg-blue-500 px-1.5 py-px text-[9px] font-black text-white">
                               {`-${duel.rivalOff}% OFF`}
                             </span>
                           )}
@@ -1371,7 +1371,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                       </button>
                       <span
                         data-testid="duel-vs"
-                        className="absolute left-1/2 top-1/2 z-20 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-emerald-400/70 bg-[#141936] text-[10px] font-black text-white shadow-lg shadow-emerald-500/40"
+                        className="absolute left-1/2 top-1/2 z-20 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-blue-400/70 bg-[#141936] text-[10px] font-black text-white shadow-lg shadow-blue-500/40"
                       >
                         VS
                       </span>
@@ -1389,14 +1389,14 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                       {duel.metrics.map((m) => (
                         <div key={m.label} data-testid="duel-metric" data-label={m.label} data-a={m.a} data-b={m.b}>
                           <div className="flex items-center justify-between gap-2 text-[10px] font-semibold">
-                            <span className="shrink-0 text-emerald-300">{`${m.a} (${duel.selfName})`}</span>
+                            <span className="shrink-0 text-blue-300">{`${m.a} (${duel.selfName})`}</span>
                             <span className="truncate text-center uppercase tracking-wide text-slate-300">{m.label}</span>
                             <span className="shrink-0 text-cyan-300">{`${m.b} (${duel.rival.authorName})`}</span>
                           </div>
                           <div className="mt-1 flex items-center gap-1.5">
                             <div className="flex h-1.5 flex-1 justify-start">
                               <div
-                                className="h-full rounded-full bg-gradient-to-r from-emerald-600 to-emerald-400 transition-all duration-500"
+                                className="h-full rounded-full bg-gradient-to-r from-blue-600 to-blue-400 transition-all duration-500"
                                 style={{ width: `${Math.max(4, Math.min(100, m.aPct))}%` }}
                               />
                             </div>
@@ -1417,7 +1417,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                         type="button"
                         data-testid="duel-vote-a"
                         onClick={() => void handleVote('HELPFUL')}
-                        className="h-9 flex-1 gap-1.5 bg-emerald-600 text-xs font-bold text-white hover:bg-emerald-500"
+                        className="h-9 flex-1 gap-1.5 bg-blue-600 text-xs font-bold text-white hover:bg-blue-500"
                       >
                         <ThumbsUp className="h-3.5 w-3.5" />
                         {`Vote ${duel.selfName}`}
@@ -1503,7 +1503,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                                       className={cn(
                                         'px-2 py-1.5 sm:px-3 sm:py-2.5 text-right whitespace-nowrap cursor-pointer select-none active:bg-primary/10',
                                         priceTable.cities[i].near && 'italic text-muted-foreground',
-                                        filled.length > 1 && v.max === rowMin ? 'text-emerald-700 font-black' : 'text-foreground font-bold'
+                                        filled.length > 1 && v.max === rowMin ? 'text-blue-700 font-black' : 'text-foreground font-bold'
                                       )}
                                     >
                                       {v.min === v.max ? `${v.min}` : `${v.min}-${v.max}`}
@@ -1669,7 +1669,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                       data-testid="detail-compare-self"
                       className={cn(
                         'flex items-center justify-between gap-2 gap-y-1 flex-wrap rounded-md border px-2.5 py-1.5',
-                        cheapestSelf ? 'border-emerald-500/50 bg-emerald-500/5' : 'border-primary/40 bg-primary/5'
+                        cheapestSelf ? 'border-blue-500/50 bg-blue-500/5' : 'border-primary/40 bg-primary/5'
                       )}
                     >
                       <div className="flex items-center gap-2 min-w-0 max-sm:basis-full">
@@ -1688,12 +1688,12 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                       {cheapestSelf && (
                         <span
                           data-testid="detail-compare-cheapest"
-                          className="text-[9px] font-bold uppercase tracking-wide text-emerald-700 bg-emerald-100 rounded-full px-1.5 py-0.5 shrink-0"
+                          className="text-[9px] font-bold uppercase tracking-wide text-blue-700 bg-blue-100 rounded-full px-1.5 py-0.5 shrink-0"
                         >
                           Cheapest
                         </span>
                       )}
-                      <span className="text-xs font-bold text-emerald-700 shrink-0">
+                      <span className="text-xs font-bold text-blue-700 shrink-0">
                         {post?.currency} {post?.priceMin}
                         {post && post.priceMin !== post.priceMax ? `-${post.priceMax}` : ''}
                       </span>
@@ -1729,7 +1729,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                               data-testid="detail-compare-delta"
                               className={cn(
                                 'text-[10px] font-semibold shrink-0 text-right w-14',
-                                delta > 0 ? 'text-orange-600' : delta < 0 ? 'text-emerald-600' : 'text-muted-foreground'
+                                delta > 0 ? 'text-orange-600' : delta < 0 ? 'text-blue-600' : 'text-muted-foreground'
                               )}
                             >
                               {delta > 0 ? `+${delta.toFixed(1)}%` : delta < 0 ? `${delta.toFixed(1)}%` : 'same'}
@@ -1746,7 +1746,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                           {sameCur && !cheapestSelf && l.post.priceMax === cheapestPrice && (
                             <span
                               data-testid="detail-compare-cheapest"
-                              className="text-[9px] font-bold uppercase tracking-wide text-emerald-700 bg-emerald-100 rounded-full px-1.5 py-0.5 shrink-0"
+                              className="text-[9px] font-bold uppercase tracking-wide text-blue-700 bg-blue-100 rounded-full px-1.5 py-0.5 shrink-0"
                             >
                               Cheapest
                             </span>
@@ -1759,7 +1759,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                             <ThumbsUp className="w-3 h-3" />
                             {rowVotes(l)}
                           </span>
-                          <span className="text-xs font-bold text-emerald-700 shrink-0">
+                          <span className="text-xs font-bold text-blue-700 shrink-0">
                             {l.post.currency} {l.post.priceMin}
                             {l.post.priceMin !== l.post.priceMax ? `-${l.post.priceMax}` : ''}
                           </span>
@@ -1783,7 +1783,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                     {autoRows.length > 0 && (
                       <div className="pt-1.5">
                         <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground pb-1">
-                          Other businesses on Mudayi
+                          Other businesses on Bomay
                         </p>
                         {autoRows.map((a) => {
                           const sameCur = post && a.currency === post.currency
@@ -1834,7 +1834,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                                   data-testid="detail-compare-delta"
                                   className={cn(
                                     'text-[10px] font-semibold shrink-0 text-right w-14',
-                                    delta > 0 ? 'text-orange-600' : delta < 0 ? 'text-emerald-600' : 'text-muted-foreground'
+                                    delta > 0 ? 'text-orange-600' : delta < 0 ? 'text-blue-600' : 'text-muted-foreground'
                                   )}
                                 >
                                   {delta > 0 ? `+${delta.toFixed(1)}%` : delta < 0 ? `${delta.toFixed(1)}%` : 'same'}
@@ -1851,7 +1851,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                               {sameCur && !cheapestSelf && a.priceMax === cheapestPrice && (
                                 <span
                                   data-testid="detail-compare-cheapest"
-                                  className="text-[9px] font-bold uppercase tracking-wide text-emerald-700 bg-emerald-100 rounded-full px-1.5 py-0.5 shrink-0"
+                                  className="text-[9px] font-bold uppercase tracking-wide text-blue-700 bg-blue-100 rounded-full px-1.5 py-0.5 shrink-0"
                                 >
                                   Cheapest
                                 </span>
@@ -1864,7 +1864,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                                 <ThumbsUp className="w-3 h-3" />
                                 {a.helpfulCount ?? 0}
                               </span>
-                              <span className="text-xs font-bold text-emerald-700 shrink-0">
+                              <span className="text-xs font-bold text-blue-700 shrink-0">
                                 {a.currency} {a.priceMin}
                                 {a.priceMin !== a.priceMax ? `-${a.priceMax}` : ''}
                               </span>
@@ -1917,7 +1917,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
               )}
 
               {/* Consensus section */}
-              <div className="rounded-xl bg-emerald-50/50 border border-emerald-200 p-4">
+              <div className="rounded-xl bg-blue-50/50 border border-blue-200 p-4">
                 <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-1.5">
                   <Users className="w-4 h-4 text-primary" />
                   Local consensus
@@ -1934,13 +1934,13 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                         {formatPrice(consensus.avgPriceMin, consensus.currency)} - {formatPrice(consensus.avgPriceMax, consensus.currency)}
                       </p>
                       {consensus.verdict === 'fair' && (
-                        <Badge className="bg-emerald-500 text-white">🟢 Fair price</Badge>
+                        <Badge className="bg-blue-500 text-white">🟢 Fair price</Badge>
                       )}
                       {consensus.verdict === 'expensive' && (
                         <Badge className="bg-orange-500 text-white">🟠 Above local average</Badge>
                       )}
                       {consensus.verdict === 'cheap' && (
-                        <Badge className="bg-emerald-500 text-white">🟢 Below market</Badge>
+                        <Badge className="bg-blue-500 text-white">🟢 Below market</Badge>
                       )}
                     </div>
                     <p className="text-xs text-muted-foreground mt-1.5 italic">
@@ -2009,7 +2009,7 @@ export function PriceDetailModal({ postId, onClose, onAuthorClick, onMessage, cu
                             <span
                               className={cn(
                                 'flex items-center gap-0.5 text-xs w-16 justify-end shrink-0',
-                                change > 0 ? 'text-orange-600' : change < 0 ? 'text-emerald-600' : 'text-muted-foreground'
+                                change > 0 ? 'text-orange-600' : change < 0 ? 'text-blue-600' : 'text-muted-foreground'
                               )}
                             >
                               {change > 0 ? (

@@ -13,7 +13,7 @@ interface RegisterBody {
   // Shared
   email: string
   password: string
-  // Shareable profile handle (Mudayi.app/u/<username>) - required, unique
+  // Shareable profile handle (Bomay.app/u/<username>) - required, unique
   username?: string
   // Personal
   name?: string

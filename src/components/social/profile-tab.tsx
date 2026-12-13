@@ -225,7 +225,7 @@ export function ProfileTab({ me, editSignal = 0, initialSection = null, sectionB
   // Full-tab Edit Profile view (Instagram-style) - replaces the old modal
   const [editing, setEditing] = useState(false)
   const [name, setName] = useState('')
-  // Username: the shareable profile handle (Mudayi.app/u/<username>).
+  // Username: the shareable profile handle (Bomay.app/u/<username>).
   const [username, setUsername] = useState('')
   const [uStatus, setUStatus] = useState<'idle' | 'checking' | 'available' | 'error'>('idle')
   const [uMsg, setUMsg] = useState('')
@@ -672,10 +672,10 @@ export function ProfileTab({ me, editSignal = 0, initialSection = null, sectionB
     // wherever it lands (WhatsApp, X, Telegram...).
     const lvl = levelFromRating(me.helpfulVotes, me.localPostCount)
     const myFighter = fighterFromPicture(me.profilePicture ?? null) ?? fighterFromPicture(profilePicture)
-    const shareText = `${myFighter ? `${myFighter.name} the ${myFighter.epithet} · ` : ''}LVL ${lvl} ${levelTitle(lvl)} - ${me.helpfulVotes ?? 0} helpful votes on ${me.localPostCount ?? 0} deals. Challenge my fighter on Mudayi!`
+    const shareText = `${myFighter ? `${myFighter.name} the ${myFighter.epithet} · ` : ''}LVL ${lvl} ${levelTitle(lvl)} - ${me.helpfulVotes ?? 0} helpful votes on ${me.localPostCount ?? 0} deals. Challenge my fighter on Bomay!`
     try {
       if (typeof navigator !== 'undefined' && navigator.share) {
-        await navigator.share({ title: `${me.name} on Mudayi`, text: shareText, url: link })
+        await navigator.share({ title: `${me.name} on Bomay`, text: shareText, url: link })
         return
       }
       await navigator.clipboard.writeText(`${shareText} ${link}`)
@@ -1029,7 +1029,7 @@ export function ProfileTab({ me, editSignal = 0, initialSection = null, sectionB
                         {parseAskTypes(q.askTypes).map((t) => (
                           <span
                             key={t}
-                            className={`rounded-full px-1.5 py-0.5 text-[9px] font-bold ${t === 'BUSINESS' ? 'bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300' : t === 'RESEARCH' ? 'bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'}`}
+                            className={`rounded-full px-1.5 py-0.5 text-[9px] font-bold ${t === 'BUSINESS' ? 'bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300' : t === 'RESEARCH' ? 'bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300' : 'bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300'}`}
                             data-testid={`ask-badge-${t.toLowerCase()}`}
                           >
                             {QUEST_ASK_LABELS[t]}
@@ -1038,7 +1038,7 @@ export function ProfileTab({ me, editSignal = 0, initialSection = null, sectionB
                       </div>
                     </div>
                     {takers.length > 0 ? (
-                      <span className="shrink-0 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+                      <span className="shrink-0 rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
                         {takers.length} taker{takers.length !== 1 ? 's' : ''}
                       </span>
                     ) : (
@@ -1050,21 +1050,21 @@ export function ProfileTab({ me, editSignal = 0, initialSection = null, sectionB
                       with its own remove button so the poster can drop one
                       taker without touching the others. */}
                   {takers.map((c, ci) => (
-                    <div key={c.id} className="mt-2 rounded-lg border border-emerald-200 bg-emerald-50 p-2.5 dark:border-emerald-500/30 dark:bg-emerald-500/10" data-testid="quest-applicant">
-                      <p className="text-xs font-bold text-emerald-800 dark:text-emerald-200">
+                    <div key={c.id} className="mt-2 rounded-lg border border-blue-200 bg-blue-50 p-2.5 dark:border-blue-500/30 dark:bg-blue-500/10" data-testid="quest-applicant">
+                      <p className="text-xs font-bold text-blue-800 dark:text-blue-200">
                         {takers.length > 1 ? `Taker ${ci + 1}: ` : 'Applicant: '}{c.claimerName}
                       </p>
-                      <p className="mt-0.5 text-xs text-emerald-800 dark:text-emerald-200">
+                      <p className="mt-0.5 text-xs text-blue-800 dark:text-blue-200">
                         Contact: <span className="font-semibold" data-testid="quest-applicant-contact">{c.claimerContact}</span>
                       </p>
-                      <p className="mt-0.5 text-[10px] text-emerald-700/80 dark:text-emerald-300/80">
+                      <p className="mt-0.5 text-[10px] text-blue-700/80 dark:text-blue-300/80">
                         Claimed {timeAgo(c.createdAt).toLowerCase()}{c.claimerUser?.username ? ` &middot; @${c.claimerUser.username}` : ''}
                       </p>
                       <button
                         type="button"
                         onClick={() => removeQuestClaim(q.id, c.id)}
                         disabled={questBusy}
-                        className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-800 transition-colors hover:text-destructive dark:text-emerald-300"
+                        className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-blue-800 transition-colors hover:text-destructive dark:text-blue-300"
                         data-testid="quest-applicant-remove"
                       >
                         <UserX className="w-3 h-3" />
@@ -1172,14 +1172,14 @@ export function ProfileTab({ me, editSignal = 0, initialSection = null, sectionB
                           {QUEST_ASK_TYPES.map((t) => (
                             <label
                               key={t}
-                              className={`inline-flex cursor-pointer items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors ${questForm.askTypes.includes(t) ? 'border-emerald-500 bg-emerald-50 text-emerald-700 dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-300' : 'border-border text-muted-foreground hover:text-foreground'}`}
+                              className={`inline-flex cursor-pointer items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors ${questForm.askTypes.includes(t) ? 'border-blue-500 bg-blue-50 text-blue-700 dark:border-blue-500/40 dark:bg-blue-500/10 dark:text-blue-300' : 'border-border text-muted-foreground hover:text-foreground'}`}
                               data-testid={`quest-edit-ask-${t.toLowerCase()}`}
                             >
                               <input
                                 type="checkbox"
                                 checked={questForm.askTypes.includes(t)}
                                 onChange={() => toggleQuestFormAsk(t)}
-                                className="h-3 w-3 accent-emerald-600"
+                                className="h-3 w-3 accent-blue-600"
                               />
                               {QUEST_ASK_LABELS[t]}
                             </label>
@@ -1302,10 +1302,10 @@ export function ProfileTab({ me, editSignal = 0, initialSection = null, sectionB
             <p className="mt-1 text-base font-black text-amber-700 dark:text-amber-300 leading-tight">{fmt(inEscrow)}</p>
             <p className="mt-0.5 text-[9px] text-amber-700/80 dark:text-amber-400/80">{posted.filter((q) => q.claim).length} being worked on</p>
           </div>
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-center dark:border-emerald-500/30 dark:bg-emerald-500/10" data-testid="escrow-payout">
-            <p className="text-[9px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Pending payout</p>
-            <p className="mt-1 text-base font-black text-emerald-700 dark:text-emerald-300 leading-tight">{fmt(pendingPayout)}</p>
-            <p className="mt-0.5 text-[9px] text-emerald-700/80 dark:text-emerald-400/80">{claimed.length} claimed by you</p>
+          <div className="rounded-2xl border border-blue-200 bg-blue-50 p-3 text-center dark:border-blue-500/30 dark:bg-blue-500/10" data-testid="escrow-payout">
+            <p className="text-[9px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">Pending payout</p>
+            <p className="mt-1 text-base font-black text-blue-700 dark:text-blue-300 leading-tight">{fmt(pendingPayout)}</p>
+            <p className="mt-0.5 text-[9px] text-blue-700/80 dark:text-blue-400/80">{claimed.length} claimed by you</p>
           </div>
         </div>
 
@@ -1359,14 +1359,14 @@ export function ProfileTab({ me, editSignal = 0, initialSection = null, sectionB
           ) : (
             <div className="mt-2.5 space-y-2">
               {claimed.map((c) => (
-                <div key={c.id} className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 dark:border-emerald-500/30 dark:bg-emerald-500/10" data-testid="escrow-payout-row">
+                <div key={c.id} className="flex items-center gap-3 rounded-xl border border-blue-200 bg-blue-50 p-3 dark:border-blue-500/30 dark:bg-blue-500/10" data-testid="escrow-payout-row">
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold text-foreground">{c.title}</p>
                     <p className="mt-0.5 text-[11px] text-muted-foreground">
                       {fmtBounty(c.bountyUsd, c.bountyCurrency)} &middot; {c.location} &middot; poster {c.posterName}
                     </p>
                   </div>
-                  <Badge variant="secondary" className="shrink-0 bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400 text-[9px] font-bold">
+                  <Badge variant="secondary" className="shrink-0 bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400 text-[9px] font-bold">
                     On completion
                   </Badge>
                 </div>
@@ -1391,7 +1391,7 @@ export function ProfileTab({ me, editSignal = 0, initialSection = null, sectionB
               {item.imageUrl ? (
                 <img src={item.imageUrl} alt="" className="w-full h-full object-cover" loading="lazy" />
               ) : (
-                <div className="w-full h-full bg-gradient-to-br from-primary/20 via-emerald-500/10 to-teal-500/15 flex items-center justify-center">
+                <div className="w-full h-full bg-gradient-to-br from-primary/20 via-blue-500/10 to-teal-500/15 flex items-center justify-center">
                   {item.type === 'post' ? <ImageIcon className="w-5 h-5 text-primary/50" /> : item.type === 'quest' ? <Zap className="w-5 h-5 text-primary/50" /> : item.type === 'guide' ? <Compass className="w-5 h-5 text-primary/50" /> : <MapPin className="w-5 h-5 text-primary/50" />}
                 </div>
               )}
@@ -1437,7 +1437,7 @@ export function ProfileTab({ me, editSignal = 0, initialSection = null, sectionB
             Sign up free to make it yours.
           </p>
           <div className="flex flex-col gap-2">
-            <Button onClick={onSignUp} className="bg-primary hover:bg-primary/90 text-primary-foreground">Join Mudayi - it's free</Button>
+            <Button onClick={onSignUp} className="bg-primary hover:bg-primary/90 text-primary-foreground">Join Bomay - it's free</Button>
             <Button variant="outline" onClick={() => setGuestSaved((v) => !v)} className="gap-1.5">
               <Bookmark className="w-4 h-4" />{guestSaved ? 'Hide' : 'View'} your saved items
             </Button>
@@ -1514,10 +1514,10 @@ export function ProfileTab({ me, editSignal = 0, initialSection = null, sectionB
                 through profilePicture ('fighter:<id>') and shows up on every
                 avatar surface + the share card. Higher fighters unlock with
                 Helpful votes on your deals (the service rating). */}
-            <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-3" data-testid="fighter-section">
+            <div className="rounded-xl border border-blue-500/30 bg-blue-500/5 p-4 space-y-3" data-testid="fighter-section">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <h3 className="text-sm font-bold text-foreground flex items-center gap-1.5"><Swords className="w-4 h-4 text-emerald-500" />Fighter character</h3>
-                <span data-testid="fighter-level-chip" className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 px-2 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-300">
+                <h3 className="text-sm font-bold text-foreground flex items-center gap-1.5"><Swords className="w-4 h-4 text-blue-500" />Fighter character</h3>
+                <span data-testid="fighter-level-chip" className="inline-flex items-center gap-1 rounded-full bg-blue-500/15 border border-blue-400/40 px-2 py-0.5 text-[10px] font-bold text-blue-600 dark:text-blue-300">
                   LVL {myLevel} · {levelTitle(myLevel)}
                 </span>
               </div>
@@ -1542,13 +1542,13 @@ export function ProfileTab({ me, editSignal = 0, initialSection = null, sectionB
                       }}
                       className={cn(
                         'relative rounded-lg border p-2 flex flex-col items-center gap-1 transition-all',
-                        equipped ? 'border-emerald-500 bg-emerald-500/10 shadow-md shadow-emerald-500/20 ring-2 ring-emerald-400/60'
+                        equipped ? 'border-blue-500 bg-blue-500/10 shadow-md shadow-blue-500/20 ring-2 ring-blue-400/60'
                           : locked ? 'border-border bg-card opacity-60 grayscale'
-                          : 'border-border bg-card hover:border-emerald-400/60 hover:bg-emerald-500/5'
+                          : 'border-border bg-card hover:border-blue-400/60 hover:bg-blue-500/5'
                       )}
                     >
                       <img loading="lazy" decoding="async" src={f.img} alt={f.name} className={cn('w-14 h-14 rounded-full object-cover ring-2', equipped ? f.ring : 'ring-transparent')} />
-                      {equipped && <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center"><Check className="w-3 h-3" /></span>}
+                      {equipped && <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center"><Check className="w-3 h-3" /></span>}
                       {locked && <Lock className="absolute top-1 right-1 w-3.5 h-3.5 text-muted-foreground" />}
                       <span className="text-[11px] font-bold text-foreground leading-none">{f.name}</span>
                       <span className="text-[9px] text-muted-foreground leading-none text-center">{locked ? `LVL ${f.unlockLevel} · +${f.votesNeeded} votes` : f.epithet}</span>
@@ -1606,7 +1606,7 @@ export function ProfileTab({ me, editSignal = 0, initialSection = null, sectionB
                       {!s.unlocked && (
                         <div className="flex items-center gap-2 pt-0.5">
                           <div className="flex-1 h-1.5 rounded-full bg-muted overflow-hidden">
-                            <div className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-cyan-400" style={{ width: `${Math.max(2, s.pct)}%` }} />
+                            <div className="h-full rounded-full bg-gradient-to-r from-blue-500 to-cyan-400" style={{ width: `${Math.max(2, s.pct)}%` }} />
                           </div>
                           <span className="text-[9px] font-bold text-muted-foreground shrink-0">{s.pct}%</span>
                         </div>
@@ -1627,19 +1627,19 @@ export function ProfileTab({ me, editSignal = 0, initialSection = null, sectionB
                   placeholder="yourname"
                   value={username}
                   onChange={(e) => setUsername(normalizeUsername(e.target.value))}
-                  className={cn('pl-7 pr-9', uStatus === 'available' && 'border-emerald-500/60 focus-visible:ring-emerald-500/40', uStatus === 'error' && 'border-destructive/60 focus-visible:ring-destructive/40')}
+                  className={cn('pl-7 pr-9', uStatus === 'available' && 'border-blue-500/60 focus-visible:ring-blue-500/40', uStatus === 'error' && 'border-destructive/60 focus-visible:ring-destructive/40')}
                   autoComplete="off"
                   spellCheck={false}
                 />
                 <span className="absolute right-3 top-1/2 -translate-y-1/2">
                   {uStatus === 'checking' && <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />}
-                  {uStatus === 'available' && <Check className="w-4 h-4 text-emerald-600" />}
+                  {uStatus === 'available' && <Check className="w-4 h-4 text-blue-600" />}
                 </span>
               </div>
               {uMsg ? (
-                <p className={cn('text-[10px]', uStatus === 'available' && 'text-emerald-600', uStatus === 'error' && 'text-destructive', uStatus === 'checking' && 'text-muted-foreground')}>{uMsg}</p>
+                <p className={cn('text-[10px]', uStatus === 'available' && 'text-blue-600', uStatus === 'error' && 'text-destructive', uStatus === 'checking' && 'text-muted-foreground')}>{uMsg}</p>
               ) : (
-                <p className="text-[10px] text-muted-foreground">Your unique ID - your profile lives at <span className="font-semibold">Mudayi.app/u/{username || 'yourname'}</span>. Lowercase letters, numbers and underscores.</p>
+                <p className="text-[10px] text-muted-foreground">Your unique ID - your profile lives at <span className="font-semibold">Bomay.app/u/{username || 'yourname'}</span>. Lowercase letters, numbers and underscores.</p>
               )}
             </div>
             <div className="space-y-1.5"><label className="text-xs text-muted-foreground font-medium flex items-center gap-1.5"><Briefcase className="w-3.5 h-3.5" />Headline</label><Input placeholder="e.g. Verified Local · Traveler · Food enthusiast" value={headline} onChange={(e) => setHeadline(e.target.value)} /></div>
@@ -1902,7 +1902,7 @@ export function ProfileTab({ me, editSignal = 0, initialSection = null, sectionB
                         )}
                       </div>
                       {link.trim() && (
-                        <p className={`text-[10px] flex items-center gap-1 ${parsed ? 'text-emerald-600' : 'text-destructive'}`}>
+                        <p className={`text-[10px] flex items-center gap-1 ${parsed ? 'text-blue-600' : 'text-destructive'}`}>
                           {parsed ? (
                             <><CheckCircle2 className="w-3 h-3 shrink-0" />{parsed.label} - looks good</>
                           ) : (
@@ -2052,7 +2052,7 @@ export function ProfileTab({ me, editSignal = 0, initialSection = null, sectionB
                   <ShieldCheck className="w-7 h-7 text-blue-500 shrink-0" />
                   <div>
                     <h2 className="text-sm font-bold text-foreground">Get the verified badge</h2>
-                    <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">Upload a photo of your ID card or passport. Once verified, a blue check shows next to your name across Mudayi - trust at a glance.</p>
+                    <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">Upload a photo of your ID card or passport. Once verified, a blue check shows next to your name across Bomay - trust at a glance.</p>
                   </div>
                 </div>
 
@@ -2419,7 +2419,7 @@ function Tile({ imageUrl, children, onOpen, onDelete, ariaLabel, badge }: {
       {imageUrl ? (
         <img src={imageUrl} alt="" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
       ) : (
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/25 via-emerald-500/10 to-teal-500/20 flex items-center justify-center">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/25 via-blue-500/10 to-teal-500/20 flex items-center justify-center">
           <ImageIcon className="w-7 h-7 text-primary/40" />
         </div>
       )}

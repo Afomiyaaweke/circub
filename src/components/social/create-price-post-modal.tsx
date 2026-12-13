@@ -844,7 +844,7 @@ export function CreatePricePostModal({ open, onOpenChange, onCreated, prefill, d
             </button>
             <DialogTitle className="flex items-center gap-2 text-lg sm:text-xl font-extrabold text-foreground">
               <span className="whitespace-nowrap">Quick Price Drop</span>
-              <span title="A first-hand drop takes about 30 seconds" className="shrink-0 inline-flex items-center gap-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 px-2 py-0.5 text-[10px] font-bold">
+              <span title="A first-hand drop takes about 30 seconds" className="shrink-0 inline-flex items-center gap-0.5 rounded-full bg-blue-100 text-blue-700 border border-blue-200 px-2 py-0.5 text-[10px] font-bold">
                 <Zap className="w-3 h-3" />
                 30s
               </span>
@@ -862,7 +862,7 @@ export function CreatePricePostModal({ open, onOpenChange, onCreated, prefill, d
               onClick={() => setBulkOpen(true)}
               data-testid="composer-bulk-post"
               title="Post a whole price list at once - paste text, a sheet, a file or a link, review, then publish"
-              className="ml-1.5 inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 transition-colors hover:bg-emerald-100 dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-300 dark:hover:bg-emerald-500/20 cursor-pointer"
+              className="ml-1.5 inline-flex shrink-0 items-center gap-1 rounded-full border border-blue-300 bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 transition-colors hover:bg-blue-100 dark:border-blue-500/40 dark:bg-blue-500/10 dark:text-blue-300 dark:hover:bg-blue-500/20 cursor-pointer"
             >
               <Sheet className="w-3.5 h-3.5" />
               Bulk post
@@ -949,7 +949,7 @@ export function CreatePricePostModal({ open, onOpenChange, onCreated, prefill, d
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Enter' && location.trim()) { e.preventDefault(); setAskStep(2) } }}
-                  className="h-11 rounded-xl border-emerald-200 bg-emerald-50/60 text-sm font-semibold"
+                  className="h-11 rounded-xl border-blue-200 bg-blue-50/60 text-sm font-semibold"
                 />
                 <button
                   type="button"
@@ -1105,7 +1105,7 @@ export function CreatePricePostModal({ open, onOpenChange, onCreated, prefill, d
                         className="h-8 w-28 rounded-lg text-right text-sm"
                       />
                     ) : (
-                      <button type="button" onClick={() => setShowAsk(true)} data-testid="edit-ask" className="text-xs font-bold text-emerald-600 hover:text-emerald-700 cursor-pointer">
+                      <button type="button" onClick={() => setShowAsk(true)} data-testid="edit-ask" className="text-xs font-bold text-blue-600 hover:text-blue-700 cursor-pointer">
                         + Edit ask
                       </button>
                     )}
@@ -1184,10 +1184,10 @@ export function CreatePricePostModal({ open, onOpenChange, onCreated, prefill, d
                       disabled={uploading || comparing}
                       title="PNG, JPEG, WebP, GIF - max 5 MB"
                       data-testid="photo-drop"
-                      className="w-full rounded-xl border-2 border-dashed border-emerald-300 bg-emerald-50/60 px-3 py-4 flex items-center justify-center gap-2 text-center hover:border-emerald-400 transition-colors disabled:opacity-60"
+                      className="w-full rounded-xl border-2 border-dashed border-blue-300 bg-blue-50/60 px-3 py-4 flex items-center justify-center gap-2 text-center hover:border-blue-400 transition-colors disabled:opacity-60"
                     >
-                      <span className="w-9 h-9 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
-                        <Camera className="w-4 h-4 text-emerald-600" />
+                      <span className="w-9 h-9 rounded-full bg-blue-100 flex items-center justify-center shrink-0">
+                        <Camera className="w-4 h-4 text-blue-600" />
                       </span>
                       <span className="text-sm font-bold text-foreground">
                         {uploading ? 'Uploading...' : comparing ? 'Analyzing…' : 'Add a photo (optional)'}
@@ -1438,7 +1438,7 @@ export function CreatePricePostModal({ open, onOpenChange, onCreated, prefill, d
             onClick={handleSave}
             disabled={saving || uploading}
             data-testid="composer-publish"
-            className="flex-1 px-6 h-11 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold gap-2"
+            className="flex-1 px-6 h-11 rounded-full bg-blue-700 hover:bg-blue-800 text-white font-bold gap-2"
           >
             <Rocket className="w-4 h-4" />
             {saving ? 'Dropping...' : destination === 'feed' ? 'Post receipt to feed' : 'Drop Price Now'}

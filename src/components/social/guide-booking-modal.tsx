@@ -102,9 +102,9 @@ export function GuideBookingModal({ open, onOpenChange, guide, onBooked, onMessa
 
         {done ? (
           <div className="space-y-4">
-            <div className="flex items-center gap-2 p-3 rounded-lg bg-emerald-50 border border-emerald-200">
-              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
-              <p className="text-sm text-emerald-800">
+            <div className="flex items-center gap-2 p-3 rounded-lg bg-blue-50 border border-blue-200">
+              <CheckCircle2 className="w-5 h-5 text-blue-600 shrink-0" />
+              <p className="text-sm text-blue-800">
                 Your request {date ? `for ${date} ` : ''}is waiting for {guide.name}&apos;s confirmation.
               </p>
             </div>

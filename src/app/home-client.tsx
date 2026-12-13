@@ -1,6 +1,6 @@
 'use client'
 
-// v117: the interactive Mudayi app shell, moved here from page.tsx so the
+// v117: the interactive Bomay app shell, moved here from page.tsx so the
 // page itself can be a server component and generate per-post Open Graph
 // metadata for shared price-post links (/?post=<id>). Everything behaves
 // exactly as before - plus one addition: a ?post= deep link (what every
@@ -88,7 +88,7 @@ function HomeInner() {
   // revalidation has completed - it no longer gates the first paint.
   // Blocking every visit (most of which are anonymous) behind a network
   // round-trip just to find out "you're not logged in" was the single
-  // biggest chunk of the "Loading Mudayi..." delay, so we render
+  // biggest chunk of the "Loading Bomay..." delay, so we render
   // optimistically from cache/guest state immediately and let the
   // real auth check settle in the background.
   const [authChecked, setAuthChecked] = useState(false)

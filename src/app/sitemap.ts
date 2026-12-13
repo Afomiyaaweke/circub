@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 // v238 SEO: the sitemap points at the REAL production origin.
 // History: v114 shipped https://circub.vercel.app, an alias that redirects;
 // v238 pointed at the then-canonical host; v281 moved the BASE to
-// https://mudayi.vercel.app (project renamed circubAwd -> mudayi). Every
+// https://mudayi.vercel.app (project renamed circubAwd -> bomay). Every
 // URL a search engine read from the old sitemap pointed at a redirecting
 // domain instead of the canonical one - the classic way to tell Google to
 // index "the other site". All URLs below are canonical now.
@@ -16,7 +16,7 @@ import { db } from "@/lib/db";
 // the list. If the DB hiccups, the static list is returned untouched so the
 // route can never 500.
 // v281: BASE moved to https://mudayi.vercel.app - the Vercel project
-// was renamed circubAwd -> mudayi, circubawd.vercel.app now only
+// was renamed circubAwd -> bomay, circubawd.vercel.app now only
 // 307-redirects to it, and a sitemap of redirecting URLs is the classic
 // way to tell Google to index "the other site".
 const BASE = "https://mudayi.vercel.app";

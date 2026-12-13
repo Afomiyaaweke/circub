@@ -154,7 +154,7 @@ export function RegisterModal({ open, onOpenChange, onAuthed, onSwitchToLogin }:
         <DialogHeader className="mb-4">
           <DialogTitle className="flex items-center gap-2 text-lg font-bold text-foreground">
             <Sparkles className="w-5 h-5 text-primary" />
-            Join Mudayi
+            Join Bomay
           </DialogTitle>
           <DialogDescription className="text-sm text-muted-foreground">
             {t('reg.joinSubtitle')}

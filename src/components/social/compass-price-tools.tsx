@@ -1,7 +1,7 @@
 'use client'
 
 /**
- * Mudayi Compass - the proforma behind the brand.
+ * Bomay Compass - the proforma behind the brand.
  *
  * v249 - AI-ONLY (user: "remove this" + screenshot of the bare "YOUR
  * SHOPPING LIST" editor: the visiting date pickers, the add-item box and
@@ -26,7 +26,7 @@
  * these numbers, each with the poster's name, avatar initials, place
  * and helpful votes - your own chosen stops first.
  *
- * Everything is still priced from the REAL price posts on Mudayi (the
+ * Everything is still priced from the REAL price posts on Bomay (the
  * public /api/local-prices feed - the same posts the Local tab shows; no
  * synthetic numbers anywhere):
  *
@@ -968,7 +968,7 @@ export function CompassPriceTools() {
             data-testid="proforma-pro-chip"
             onClick={() => setGate('manage')}
             title="Pro is active - tap to manage your subscription"
-            className="w-full sm:w-auto justify-center shrink-0 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/50 bg-emerald-500/10 px-3 py-1.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-400 hover:border-emerald-500 cursor-pointer"
+            className="w-full sm:w-auto justify-center shrink-0 inline-flex items-center gap-1.5 rounded-full border border-blue-500/50 bg-blue-500/10 px-3 py-1.5 text-[11px] font-bold text-blue-700 dark:text-blue-400 hover:border-blue-500 cursor-pointer"
           >
             <Crown className="w-3 h-3" />
             Pro · unlimited
@@ -1037,11 +1037,11 @@ export function CompassPriceTools() {
                 Your next 3 come back at midnight UTC ({quota?.resetDay || 'tomorrow'}). Or go Pro
                 now and keep asking - one finished proforma per question, unlimited.
               </p>
-              <div className="rounded-lg border border-emerald-500/40 bg-card p-3 space-y-2">
+              <div className="rounded-lg border border-blue-500/40 bg-card p-3 space-y-2">
                 <div className="flex items-center gap-2">
-                  <Crown className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <Crown className="w-4 h-4 text-blue-600 shrink-0" />
                   <p className="text-sm font-bold text-foreground">
-                    Mudayi Pro - {quota?.priceLabel || '$4.99'}<span className="font-medium text-muted-foreground">/month</span>
+                    Bomay Pro - {quota?.priceLabel || '$4.99'}<span className="font-medium text-muted-foreground">/month</span>
                   </p>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">
@@ -1148,8 +1148,8 @@ export function CompassPriceTools() {
           {gate === 'subscribed' && (
             <div className="space-y-2.5" data-testid="proforma-subscribed">
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-500/15 shrink-0">
-                  <Check className="w-4 h-4 text-emerald-600" />
+                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blue-500/15 shrink-0">
+                  <Check className="w-4 h-4 text-blue-600" />
                 </span>
                 <p className="text-sm font-bold text-foreground">Pro is active</p>
               </div>
@@ -1173,7 +1173,7 @@ export function CompassPriceTools() {
           {gate === 'manage' && (
             <div className="space-y-2.5" data-testid="proforma-manage">
               <div className="flex items-center gap-2">
-                <Crown className="w-4 h-4 text-emerald-600 shrink-0" />
+                <Crown className="w-4 h-4 text-blue-600 shrink-0" />
                 <p className="text-sm font-bold text-foreground">Pro subscription</p>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">
@@ -1554,7 +1554,7 @@ export function CompassPriceTools() {
                                 </span>
                                 {i === 0 && (
                                   <span
-                                    className="shrink-0 rounded-full bg-emerald-100 border border-emerald-200 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-300"
+                                    className="shrink-0 rounded-full bg-blue-100 border border-blue-200 px-1.5 py-0.5 text-[10px] font-bold text-blue-700 dark:bg-blue-500/15 dark:border-blue-500/30 dark:text-blue-300"
                                     data-testid="proforma-lowest-badge"
                                   >
                                     Lowest
@@ -1751,19 +1751,19 @@ export function CompassPriceTools() {
                   </h5>
                   <ul className="mt-1.5 space-y-1 text-xs text-foreground">
                     <li className="flex items-center gap-1.5">
-                      <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                       Planned the item list ({chosenNames.length} item{chosenNames.length === 1 ? '' : 's'})
                     </li>
                     <li className="flex items-center gap-1.5" data-testid="proforma-agent-reports">
-                      <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                       Checked community prices ({numReports} report{numReports === 1 ? '' : 's'} at {myShort})
                     </li>
                     <li className="flex items-center gap-1.5">
-                      <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                       Compared {myPlaces.length || 1} chosen place{myPlaces.length === 1 ? '' : 's'} across the marketplace
                     </li>
                     <li className="flex items-center gap-1.5">
-                      <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                       Adjusted for the payment date{visitSpan ? ` (${visitSpan})` : ' - none set'}
                     </li>
                     {researchItems.length > 0 && (
@@ -1841,7 +1841,7 @@ export function CompassPriceTools() {
                                   className={cn(
                                     'inline-block rounded-full px-2 py-0.5 text-[10px] font-bold whitespace-nowrap',
                                     conf === 'High'
-                                      ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'
+                                      ? 'bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300'
                                       : conf === 'Medium'
                                         ? 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300'
                                         : conf === 'Low'
@@ -1908,7 +1908,7 @@ export function CompassPriceTools() {
                             Collect the shelf price, shop name, photo, GPS and receipt. Reward {money(parseFloat(st.amount) || 0, researchCur)} - held until review.
                           </p>
                           {st.done ? (
-                            <p className="flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400" data-testid="proforma-research-posted">
+                            <p className="flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-blue-400" data-testid="proforma-research-posted">
                               <Check className="w-3.5 h-3.5" />
                               Bounty posted - price hunters see it on the Link tab.
                             </p>
@@ -1983,13 +1983,13 @@ export function CompassPriceTools() {
                 {myTotals ? (
                   <>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      <div className="border-l-4 border-emerald-500 pl-3" data-testid="compass-stat-avg">
+                      <div className="border-l-4 border-blue-500 pl-3" data-testid="compass-stat-avg">
                         <b className="block text-xl sm:text-2xl font-bold tracking-tight text-foreground">
                           {money(myTotals.av, cur)}
                         </b>
                         <span className="text-xs text-muted-foreground">Average for the list</span>
                       </div>
-                      <div className="border-l-4 border-emerald-400 pl-3" data-testid="compass-stat-low">
+                      <div className="border-l-4 border-blue-400 pl-3" data-testid="compass-stat-low">
                         <b className="block text-xl sm:text-2xl font-bold tracking-tight text-foreground">
                           {money(myTotals.lo, cur)}
                         </b>
@@ -2007,7 +2007,7 @@ export function CompassPriceTools() {
                     {myTotals.hi > myTotals.lo && (
                       <div>
                         <div
-                          className="relative h-2.5 rounded-full bg-gradient-to-r from-emerald-500 via-amber-400 to-amber-500"
+                          className="relative h-2.5 rounded-full bg-gradient-to-r from-blue-500 via-amber-400 to-amber-500"
                           data-testid="compass-range"
                         >
                           <span
@@ -2034,7 +2034,7 @@ export function CompassPriceTools() {
                               'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold',
                               trend > 0
                                 ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
-                                : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400',
+                                : 'bg-blue-500/15 text-blue-600 dark:text-blue-400',
                             )}
                           >
                             {trend > 0 ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
@@ -2088,7 +2088,7 @@ export function CompassPriceTools() {
                                   </span>
                                 )}
                                 {isCheapest && (
-                                  <span className="shrink-0 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                                  <span className="shrink-0 rounded-full bg-blue-500/15 border border-blue-500/30 px-1.5 py-0.5 text-[10px] font-bold text-blue-600 dark:text-blue-400">
                                     Cheapest of yours
                                   </span>
                                 )}
@@ -2151,7 +2151,7 @@ export function CompassPriceTools() {
                             </p>
                             <p className="text-[11px] text-muted-foreground truncate flex items-center gap-1 flex-wrap">
                               {pp.author.localPostCount ? (
-                                <span className="shrink-0 font-semibold text-emerald-700 dark:text-emerald-400">
+                                <span className="shrink-0 font-semibold text-blue-700 dark:text-blue-400">
                                   {pp.author.localPostCount} post{pp.author.localPostCount === 1 ? '' : 's'}
                                 </span>
                               ) : null}
@@ -2177,7 +2177,7 @@ export function CompassPriceTools() {
                 )}
 
                 {myTotals && mover && (
-                  <div className="rounded-xl bg-emerald-500/10 border border-border p-3.5 flex items-start gap-2">
+                  <div className="rounded-xl bg-blue-500/10 border border-border p-3.5 flex items-start gap-2">
                     <Lightbulb className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                     <p className="text-xs sm:text-sm text-foreground">
                       {mover.ch >= 5
@@ -2190,7 +2190,7 @@ export function CompassPriceTools() {
                 {/* Safe amount + the verdict on the budget that was answered */}
                 {myTotals && safe != null && (
                   <div>
-                    <div className="rounded-xl bg-emerald-500/10 border border-border p-3.5 flex items-start gap-2">
+                    <div className="rounded-xl bg-blue-500/10 border border-border p-3.5 flex items-start gap-2">
                       <Wallet className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                       <p className="text-xs sm:text-sm text-foreground">
                         To shop in {myPlace}
@@ -2232,12 +2232,12 @@ export function CompassPriceTools() {
                         className="mt-1.5 text-sm text-foreground"
                         data-testid="compass-budget-locate-best"
                       >
-                        <span className="inline-block rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white mr-1">
+                        <span className="inline-block rounded-full bg-blue-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white mr-1">
                           Best result
                         </span>{' '}
                         Within your {money(budgetNum, cur)} budget the best price is{' '}
                         <b>{budgetBest.short}</b> - the typical total there is{' '}
-                        <b className="text-emerald-600 dark:text-emerald-400">
+                        <b className="text-blue-600 dark:text-blue-400">
                           {money(budgetBest.total, cur)}
                         </b>
                         , {money(budgetNum - budgetBest.total, cur)} under budget - and that
@@ -2319,7 +2319,7 @@ export function CompassPriceTools() {
                                   <span className="truncate">{p.short}</span>
                                   {mostLiked && (
                                     <span
-                                      className="shrink-0 inline-flex items-center gap-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400"
+                                      className="shrink-0 inline-flex items-center gap-0.5 rounded-full bg-blue-500/15 border border-blue-500/30 px-1.5 py-0.5 text-[10px] font-bold text-blue-600 dark:text-blue-400"
                                       data-testid="compass-budget-most-liked"
                                     >
                                       <ThumbsUp className="w-2.5 h-2.5" />
@@ -2342,7 +2342,7 @@ export function CompassPriceTools() {
                                     'block text-sm font-bold tracking-tight',
                                     full
                                       ? fits
-                                        ? 'text-emerald-600 dark:text-emerald-400'
+                                        ? 'text-blue-600 dark:text-blue-400'
                                         : 'text-amber-600 dark:text-amber-400'
                                       : 'text-foreground',
                                   )}
@@ -2367,7 +2367,7 @@ export function CompassPriceTools() {
                         type="button"
                         data-testid="compass-budget-locate-switch"
                         onClick={() => choosePrimary(budgetBest.key)}
-                        className="mt-2 rounded-full border border-emerald-500/40 px-3 py-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 transition-colors cursor-pointer"
+                        className="mt-2 rounded-full border border-blue-500/40 px-3 py-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:bg-blue-500/10 transition-colors cursor-pointer"
                       >
                         Shop at {budgetBest.short} instead
                       </button>
@@ -2411,7 +2411,7 @@ export function CompassPriceTools() {
                               className={cn(
                                 'shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer',
                                 diff < 0
-                                  ? 'border-emerald-500/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10'
+                                  ? 'border-blue-500/40 text-blue-600 dark:text-blue-400 hover:bg-blue-500/10'
                                   : 'border-border text-muted-foreground hover:text-foreground',
                               )}
                             >

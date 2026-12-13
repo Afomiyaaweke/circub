@@ -13,7 +13,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
  */
 const config: CapacitorConfig = {
   appId: 'com.circub.app',
-  appName: 'Mudayi',
+  appName: 'Bomay',
   // Static fallback assets copied into the APK (the app itself loads server.url)
   webDir: 'public',
   server: {
@@ -23,10 +23,10 @@ const config: CapacitorConfig = {
     // (read: slow loads) and any navigation to the redirect target left the
     // app shell (allowNavigation did not cover it). Change here if the
     // domain ever moves.
-    url: 'https://circubawd.vercel.app',
+    url: 'https://mudayi.vercel.app',
     androidScheme: 'https',
     // Keep navigations inside the app instead of opening the browser
-    allowNavigation: ['circubawd.vercel.app'],
+    allowNavigation: ['mudayi.vercel.app'],
   },
 };
 

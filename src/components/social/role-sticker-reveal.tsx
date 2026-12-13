@@ -55,7 +55,7 @@ const CATEGORY_META: Record<RoleCategory, {
 }> = {
   LEGEND: {
     label: 'Legend',
-    blurb: 'A top-rated name on Mudayi - travelers keep vouching.',
+    blurb: 'A top-rated name on Bomay - travelers keep vouching.',
     gradient: 'from-amber-400 via-yellow-300 to-amber-500',
     ring: 'ring-amber-300/40',
     chip: 'bg-amber-500/15 text-amber-600 border border-amber-400/30',
@@ -77,9 +77,9 @@ const CATEGORY_META: Record<RoleCategory, {
   RISING: {
     label: 'Rising',
     blurb: 'A new voice - watch the category climb as they post.',
-    gradient: 'from-emerald-400 via-green-400 to-teal-500',
-    ring: 'ring-emerald-300/40',
-    chip: 'bg-emerald-500/15 text-emerald-600 border border-emerald-400/30',
+    gradient: 'from-blue-400 via-blue-400 to-teal-500',
+    ring: 'ring-blue-300/40',
+    chip: 'bg-blue-500/15 text-blue-600 border border-blue-400/30',
   },
 }
 
@@ -232,22 +232,22 @@ export function RoleStickerTile({ name, roles, posts, rating, ratingCount, votes
                 <span className="text-[11px] text-muted-foreground">{levelTitle(vault.prog.level)}</span>
               </div>
               <div className="h-1.5 rounded-full bg-muted mt-2 overflow-hidden">
-                <div className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500" style={{ width: `${vault.prog.pct}%` }} />
+                <div className="h-full rounded-full bg-gradient-to-r from-blue-500 to-teal-500" style={{ width: `${vault.prog.pct}%` }} />
               </div>
               <p className="text-[10px] text-muted-foreground mt-1">{vault.prog.into} / {vault.prog.need} XP into LV.{vault.prog.level + 1}</p>
             </div>
 
             {/* Sticker Vault panel */}
-            <div data-testid="vault-panel" className="rounded-2xl border border-emerald-400/20 bg-gradient-to-br from-emerald-600/25 via-emerald-800/15 to-teal-700/10 p-4">
+            <div data-testid="vault-panel" className="rounded-2xl border border-blue-400/20 bg-gradient-to-br from-blue-600/25 via-blue-800/15 to-teal-700/10 p-4">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <h2 className="text-lg font-bold text-foreground leading-tight">Sticker Vault</h2>
                   <p className="text-[11px] text-muted-foreground">Earn stickers by posting deals and collecting Helpful votes.</p>
                 </div>
-                <Sparkles className="w-6 h-6 text-emerald-400 shrink-0" />
+                <Sparkles className="w-6 h-6 text-blue-400 shrink-0" />
               </div>
               <div className="flex items-center gap-2 mt-3 flex-wrap">
-                <span data-testid="vault-mastery" className="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                <span data-testid="vault-mastery" className="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-blue-500/20 text-blue-300 border border-blue-400/30">
                   Mastery LV.{vault.earnedCount}
                 </span>
                 <span data-testid="vault-unlocked" className="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-muted/50 text-muted-foreground border border-border">
@@ -287,7 +287,7 @@ export function RoleStickerTile({ name, roles, posts, rating, ratingCount, votes
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
-                  <Rocket className={`w-4 h-4 shrink-0 ${vault.top ? 'text-green-500' : 'text-muted-foreground'}`} />
+                  <Rocket className={`w-4 h-4 shrink-0 ${vault.top ? 'text-blue-500' : 'text-muted-foreground'}`} />
                   <div className="min-w-0">
                     <p className="text-sm font-bold text-foreground leading-tight">Algorithmic Deal Booster</p>
                     <p className="text-[11px] text-muted-foreground truncate">
@@ -298,7 +298,7 @@ export function RoleStickerTile({ name, roles, posts, rating, ratingCount, votes
                   </div>
                 </div>
                 {vault.top && (
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-black tracking-wider uppercase bg-green-500/15 text-green-500 border border-green-500/30 shrink-0">
+                  <span className="px-2 py-0.5 rounded-full text-[9px] font-black tracking-wider uppercase bg-blue-500/15 text-blue-500 border border-blue-500/30 shrink-0">
                     Active
                   </span>
                 )}
@@ -409,11 +409,11 @@ export function RoleStickerTile({ name, roles, posts, rating, ratingCount, votes
                     <p className={`text-sm font-bold leading-tight ${s.unlocked ? 'text-foreground' : 'text-muted-foreground'}`}>{s.def.name}</p>
                     <p className="text-[10px] text-muted-foreground leading-snug">{s.def.effect} &middot; {s.def.requirement}</p>
                     {s.unlocked ? (
-                      <p className="text-[9px] font-black tracking-wider uppercase text-green-500">Earned</p>
+                      <p className="text-[9px] font-black tracking-wider uppercase text-blue-500">Earned</p>
                     ) : (
                       <div>
                         <div className="h-1 rounded-full bg-muted overflow-hidden" data-testid="vault-sticker-progress">
-                          <div className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500" style={{ width: `${s.pct}%` }} />
+                          <div className="h-full rounded-full bg-gradient-to-r from-blue-500 to-teal-500" style={{ width: `${s.pct}%` }} />
                         </div>
                         <p className="text-[9px] text-muted-foreground mt-1">{s.value}/{s.def.target} &middot; {s.remaining} to go</p>
                       </div>

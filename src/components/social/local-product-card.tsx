@@ -166,8 +166,8 @@ export function LocalProductCard({ post, onOpen, onVote, onEdit, onDelete, canEd
           className={cn(
             'shrink-0 h-8 px-2.5 text-xs gap-1',
             post.myVote === 'HELPFUL'
-              ? 'border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700 hover:text-white'
-              : 'text-emerald-700 dark:text-emerald-400 border-emerald-600/40 hover:bg-emerald-50 dark:hover:bg-emerald-950/40'
+              ? 'border-blue-600 bg-blue-600 text-white hover:bg-blue-700 hover:text-white'
+              : 'text-blue-700 dark:text-blue-400 border-blue-600/40 hover:bg-blue-50 dark:hover:bg-blue-950/40'
           )}
         >
           <ThumbsUp className={cn('w-3.5 h-3.5', post.myVote === 'HELPFUL' && 'fill-current')} />
@@ -177,7 +177,7 @@ export function LocalProductCard({ post, onOpen, onVote, onEdit, onDelete, canEd
         <Button
           size="sm"
           onClick={() => onOpen(post.id)}
-          className="flex-1 min-w-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs h-8 px-2"
+          className="flex-1 min-w-0 bg-blue-600 hover:bg-blue-700 text-white text-xs h-8 px-2"
           data-testid="product-compare-btn"
         >
           Compare Sellers

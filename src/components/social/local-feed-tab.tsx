@@ -40,7 +40,7 @@ const FEED_STEP = 10
 // ============================================================================
 // v269 GLOBAL SEO - WORLD SAMPLE PRICES strip.
 // The Local feed is the app's crawled home surface, and every real post on
-// it today comes from one market, so crawlers read Mudayi as a single-
+// it today comes from one market, so crawlers read Bomay as a single-
 // country site. These display-only sample cards sit ABOVE the "Local
 // Products" grid whenever no filter is active and show the SAME card format
 // from eight cities across four continents, each in its own currency -
@@ -825,11 +825,11 @@ export function LocalFeedTab({ onRefreshUser, onMessage, onRequireSignUp, onRequ
         <Button
           onClick={openMarket}
           variant="outline"
-          className="gap-1.5 bg-card border-emerald-500/40 shadow-sm h-9 px-3 hover:bg-emerald-50"
+          className="gap-1.5 bg-card border-blue-500/40 shadow-sm h-9 px-3 hover:bg-blue-50"
           title="Open the proforma - find prices, compare places and get the best result, from real price posts"
           data-testid="market-open"
         >
-          <ClipboardList className="w-4 h-4 text-emerald-600" /> <span className="text-xs sm:text-sm">Proforma</span>
+          <ClipboardList className="w-4 h-4 text-blue-600" /> <span className="text-xs sm:text-sm">Proforma</span>
         </Button>
         <Button onClick={() => openComposer(null)} className="bg-primary hover:bg-primary/90 gap-1.5 shadow-sm h-9 px-3" data-testid="post-price-open">
           <Plus className="w-4 h-4" /> <span className="text-xs sm:text-sm">Post Price</span>
@@ -885,12 +885,12 @@ export function LocalFeedTab({ onRefreshUser, onMessage, onRequireSignUp, onRequ
           </div>
         )}
         {customLocations.length > 0 && (
-          <div className="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-md border border-emerald-500/40 bg-emerald-50">
-            <MapPin className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            <span className="text-xs text-emerald-800 truncate max-w-[220px]">
+          <div className="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-md border border-blue-500/40 bg-blue-50">
+            <MapPin className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+            <span className="text-xs text-blue-800 truncate max-w-[220px]">
               Comparing in: {customLocations.slice(0, 2).map((p) => p.place).join(' · ')}{customLocations.length > 2 ? ` +${customLocations.length - 2} more` : ''}
             </span>
-            <button onClick={() => setCustomLocations([])} className="p-0.5 rounded hover:bg-emerald-100 text-emerald-700" aria-label="Back to my location"><X className="w-3.5 h-3.5" /></button>
+            <button onClick={() => setCustomLocations([])} className="p-0.5 rounded hover:bg-blue-100 text-blue-700" aria-label="Back to my location"><X className="w-3.5 h-3.5" /></button>
           </div>
         )}
 
@@ -953,12 +953,12 @@ export function LocalFeedTab({ onRefreshUser, onMessage, onRequireSignUp, onRequ
             {/* Location-based price comparison - AI estimate vs real local
                 prices from the user's city / country. */}
             {searchResults.locationCompare && (
-              <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 p-3 space-y-1">
-                <p className="text-xs font-semibold text-emerald-800 flex items-center gap-1.5">
+              <div className="rounded-lg border border-blue-200 bg-blue-50/60 p-3 space-y-1">
+                <p className="text-xs font-semibold text-blue-800 flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5 shrink-0" />
                   Compare near {searchResults.locationCompare.place}
                 </p>
-                <p className="text-sm text-emerald-900">
+                <p className="text-sm text-blue-900">
                   <span className="font-bold">{searchResults.locationCompare.currency} {searchResults.locationCompare.min}-{searchResults.locationCompare.max}</span>
                   {' '}· {searchResults.locationCompare.count} local price{searchResults.locationCompare.count !== 1 && 's'}
                   {' '}{searchResults.locationCompare.scope === 'city' ? 'in your city' : 'in your country'}
@@ -985,8 +985,8 @@ export function LocalFeedTab({ onRefreshUser, onMessage, onRequireSignUp, onRequ
               return (
                 <div className="space-y-1">
                   {lines.map((l) => (
-                    <p key={l.place} className="text-xs text-emerald-900 flex items-center gap-1.5 flex-wrap">
-                      <MapPin className="w-3 h-3 shrink-0 text-emerald-600" />
+                    <p key={l.place} className="text-xs text-blue-900 flex items-center gap-1.5 flex-wrap">
+                      <MapPin className="w-3 h-3 shrink-0 text-blue-600" />
                       <span className="font-semibold">{l.place}:</span>
                       {l.empty
                         ? <span className="text-muted-foreground">no local prices yet</span>
@@ -1005,7 +1005,7 @@ export function LocalFeedTab({ onRefreshUser, onMessage, onRequireSignUp, onRequ
                 </span>
                 <button
                   onClick={() => void handlePostProduct()}
-                  className="inline-flex items-center gap-0.5 rounded-full border border-emerald-300 bg-card px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 transition-colors hover:border-emerald-600 hover:bg-emerald-600 hover:text-white"
+                  className="inline-flex items-center gap-0.5 rounded-full border border-blue-300 bg-card px-1.5 py-0.5 text-[10px] font-semibold text-blue-700 transition-colors hover:border-blue-600 hover:bg-blue-600 hover:text-white"
                   title="Add this product as a price post - pre-filled with the searched location"
                 >
                   <Plus className="w-3 h-3" /> Add it
@@ -1023,7 +1023,7 @@ export function LocalFeedTab({ onRefreshUser, onMessage, onRequireSignUp, onRequ
               if (groups.length < 2) return null
               return (
                 <div className="space-y-1.5 pt-2 border-t border-border">
-                  <p className="text-xs font-semibold text-emerald-700 flex items-center gap-1.5">
+                  <p className="text-xs font-semibold text-blue-700 flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5 shrink-0" />
                     Compare by location
                   </p>
@@ -1035,22 +1035,22 @@ export function LocalFeedTab({ onRefreshUser, onMessage, onRequireSignUp, onRequ
                         role="button"
                         tabIndex={0}
                         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setLocFilter(locFilter === g.key ? null : g.key) }}
-                        className={`text-left px-2.5 py-2 rounded-lg border transition-colors space-y-0.5 cursor-pointer ${locFilter === g.key ? 'border-emerald-500 bg-emerald-100/70' : g.picked ? 'border-emerald-400 bg-emerald-50/70 hover:bg-emerald-50' : g.near ? 'border-emerald-200 bg-emerald-50/50 hover:bg-emerald-50' : 'border-border bg-card hover:bg-accent/50'}`}
+                        className={`text-left px-2.5 py-2 rounded-lg border transition-colors space-y-0.5 cursor-pointer ${locFilter === g.key ? 'border-blue-500 bg-blue-100/70' : g.picked ? 'border-blue-400 bg-blue-50/70 hover:bg-blue-50' : g.near ? 'border-blue-200 bg-blue-50/50 hover:bg-blue-50' : 'border-border bg-card hover:bg-accent/50'}`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-xs font-medium text-foreground truncate flex items-center gap-1">
                             <MapPin className="w-3 h-3 shrink-0 text-muted-foreground" />{g.place}
                           </span>
-                          {g.picked && <span className="text-[9px] font-semibold uppercase tracking-wide text-white bg-emerald-600 px-1.5 py-0.5 rounded-full shrink-0">Your pick</span>}
-                          {g.near && <span className="text-[9px] font-semibold uppercase tracking-wide text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded-full shrink-0">Near you</span>}
+                          {g.picked && <span className="text-[9px] font-semibold uppercase tracking-wide text-white bg-blue-600 px-1.5 py-0.5 rounded-full shrink-0">Your pick</span>}
+                          {g.near && <span className="text-[9px] font-semibold uppercase tracking-wide text-blue-700 bg-blue-100 px-1.5 py-0.5 rounded-full shrink-0">Near you</span>}
                         </div>
                         <div className="flex items-center justify-between gap-2 text-xs">
-                          <span className="font-bold text-emerald-700">{g.currency} {g.min}-{g.max}</span>
+                          <span className="font-bold text-blue-700">{g.currency} {g.min}-{g.max}</span>
                           <div className="flex items-center gap-1.5 shrink-0">
                             <span className="text-muted-foreground">{g.count} price{g.count !== 1 ? 's' : ''}</span>
                             <button
                               onClick={(e) => { e.stopPropagation(); void handlePostProduct(g) }}
-                              className="inline-flex items-center gap-0.5 rounded-full border border-emerald-300 bg-card px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 transition-colors hover:border-emerald-600 hover:bg-emerald-600 hover:text-white"
+                              className="inline-flex items-center gap-0.5 rounded-full border border-blue-300 bg-card px-1.5 py-0.5 text-[10px] font-semibold text-blue-700 transition-colors hover:border-blue-600 hover:bg-blue-600 hover:text-white"
                               title={`Add this product as a price post in ${g.place} - pre-filled with the ${g.currency} ${g.min}-${g.max} range posted there`}
                             >
                               <Plus className="w-3 h-3" /> Add here
@@ -1077,8 +1077,8 @@ export function LocalFeedTab({ onRefreshUser, onMessage, onRequireSignUp, onRequ
               return (
                 <div className="space-y-2 pt-2 border-t border-border">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-xs font-semibold text-emerald-700 flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                    <p className="text-xs font-semibold text-blue-700 flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-blue-500" />
                       {locFilter && activeGroup
                         ? `${activeGroup.place} - ${filtered.length} local price${filtered.length !== 1 ? 's' : ''}`
                         : `${filtered.length} local price${filtered.length !== 1 ? 's' : ''} found`}
@@ -1095,7 +1095,7 @@ export function LocalFeedTab({ onRefreshUser, onMessage, onRequireSignUp, onRequ
                     <>
                       {near.length > 0 && (
                         <div className="space-y-1.5">
-                          <p className="text-[10px] font-semibold uppercase tracking-wider text-emerald-600">
+                          <p className="text-[10px] font-semibold uppercase tracking-wider text-blue-600">
                             Near you{searchResults.location?.city ? ` · ${searchResults.location.city}${searchResults.location.country ? ', ' + searchResults.location.country : ''}` : ''}
                           </p>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1125,7 +1125,7 @@ export function LocalFeedTab({ onRefreshUser, onMessage, onRequireSignUp, onRequ
                 size="sm"
                 onClick={() => void handlePostProduct()}
                 disabled={prefillingPost}
-                className="bg-emerald-600 hover:bg-emerald-700 gap-1.5 shrink-0"
+                className="bg-blue-600 hover:bg-blue-700 gap-1.5 shrink-0"
                 title="Add this product as a price post - pre-filled with the identified name, photo and compared price range"
               >
                 {prefillingPost ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
@@ -1267,18 +1267,18 @@ function LocalMatchCard({ post, onOpen }: { post: any; onOpen: (id: string) => v
   return (
     <button
       onClick={() => onOpen(post.id)}
-      className="text-left p-2.5 rounded-lg border border-emerald-200 bg-emerald-50/50 hover:bg-emerald-50 transition-colors space-y-1"
+      className="text-left p-2.5 rounded-lg border border-blue-200 bg-blue-50/50 hover:bg-blue-50 transition-colors space-y-1"
     >
       <div className="flex items-center justify-between gap-2">
         <span className="text-sm font-medium text-foreground truncate">{post.productName}</span>
-        <span className="text-sm font-bold text-emerald-700 shrink-0">
+        <span className="text-sm font-bold text-blue-700 shrink-0">
           {post.currency} {post.priceMin}{post.priceMin !== post.priceMax ? `-${post.priceMax}` : ''}
         </span>
       </div>
       <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
         <MapPin className="w-3 h-3 shrink-0" />
         <span className="truncate">{[post.city, post.country].filter(Boolean).join(', ')}</span>
-        {post.author?.verifiedLocal && <BadgeCheck className="w-3 h-3 text-emerald-500 shrink-0" />}
+        {post.author?.verifiedLocal && <BadgeCheck className="w-3 h-3 text-blue-500 shrink-0" />}
         {post.author?.idVerified && <BadgeCheck className="w-3 h-3 text-blue-500 shrink-0" aria-label="Verified with ID or passport" />}
         <span className="truncate">{post.author?.name}</span>
       </div>

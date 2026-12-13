@@ -3,8 +3,8 @@ import { LegalPage } from '@/components/social/legal-page'
 import { TERMS_DOC } from '@/lib/legal-content'
 
 export const metadata: Metadata = {
-  title: 'Mudayi Market Research',
-  description: 'The terms that govern your use of the Mudayi platform (Tenetbid).',
+  title: 'Bomay Market Research',
+  description: 'The terms that govern your use of the Bomay platform (Tenetbid).',
 }
 
 export default function TermsPage() {

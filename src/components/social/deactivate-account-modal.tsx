@@ -29,7 +29,7 @@ const SUPPORT_EMAIL = 'support@tenetbid.com'
 
 // Quick-pick reasons - one tap fills the textarea (still editable).
 const QUICK_REASONS = [
-  'I no longer need Mudayi',
+  'I no longer need Bomay',
   'Privacy concerns',
   'I found another platform',
   'Too many notifications',
@@ -55,7 +55,7 @@ export function DeactivateAccountModal({
   const { toast } = useToast()
 
   const mailBody = [
-    `Hi Mudayi team,`,
+    `Hi Bomay team,`,
     ``,
     `I want to deactivate my account.`,
     `Account: ${user?.name || ''} (${user?.email || ''})`,
@@ -75,7 +75,7 @@ export function DeactivateAccountModal({
     if (reason.trim().length < 3) {
       toast({
         title: 'Please tell us why',
-        description: 'A short reason helps the team improve Mudayi.',
+        description: 'A short reason helps the team improve Bomay.',
         variant: 'destructive',
       })
       return
@@ -129,7 +129,7 @@ export function DeactivateAccountModal({
           <>
             <DialogHeader className="mb-4">
               <DialogTitle className="flex items-center gap-2 text-xl font-bold text-foreground">
-                <CircleCheck className="w-5 h-5 text-emerald-600" />
+                <CircleCheck className="w-5 h-5 text-blue-600" />
                 Account deactivated
               </DialogTitle>
               <DialogDescription className="text-sm text-muted-foreground">

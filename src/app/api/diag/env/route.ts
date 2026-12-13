@@ -1,7 +1,7 @@
 // ============================================================================
 // v280 DIAGNOSTICS - safe, boolean-only production health report.
 //
-// Context: the Vercel project was renamed circubAwd -> mudayi. Right after
+// Context: the Vercel project was renamed circubAwd -> bomay. Right after
 // that, EVERY database touch on prod started failing instantly (sign-ups,
 // Google sign-in's post-OAuth account lookup/auto-create, feeds) while the
 // OAuth handshake itself stayed healthy. The register endpoint logs the real
