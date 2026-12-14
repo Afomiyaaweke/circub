@@ -71,8 +71,19 @@ task284_prod_spotcheck.py minted from the task283 one (+ P8: prod proforma
 opens as the chat zone on a member phone context); run_v284_regression.sh
 created.
 
-DELIVERY: commit pushed; Vercel deploys bomay.vercel.app; prod spotcheck
-task284_prod_spotcheck.py must pass before PROD VERIFIED is recorded.
+DELIVERY: commit 1aaabf7 pushed dc4c9b6..1aaabf7 -> origin/main; the bomay
+project's integration deployed within ~150s. PROD VERIFIED
+task284_prod_spotcheck.py 36/36 on https://bomay.vercel.app: v284 + sw
+circub-v284 served, boot splash/title/manifest/llms still Bomay Market
+Research at the bomay origin, diag v284 with auth env vars + db SELECT 1
+green, sitemap/robots/llms/canonical/JSON-LD intact, blue-B mark + og-image
+serve, install dialog + 320px guest clean, and P8 NEW: the prod proforma
+opens as the v284 chat zone (agent greeting + ITEMS/PLACES/DATES/BUDGET
+kickers on a member phone context). One deploy-day lesson folded into P8:
+a fresh prod deploy serves a NEW service worker and the first visit can be
+reloaded mid-flow while the new worker claims the tab (pwa-register
+controllerchange), which resets the just-opened market panel - the check now
+settles 3s and retries before judging; the product itself needed no change.
 
 ## v283 (2026-12-14) - SEO/origin surface moved to bomay.vercel.app (owner renamed the Vercel project again)
 Follow-up to v282 discovered during prod verification: while v282 was
