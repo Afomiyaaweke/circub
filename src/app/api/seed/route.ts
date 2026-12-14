@@ -35,9 +35,12 @@ import {
   DEMO_POSTS,
   DEMO_COMMENTS,
   DEMO_CONNECTION_PAIRS,
+  DEMO_QUESTS,
   LIKE_PATTERN,
 } from '@/lib/demo-seed-data'
 import { DEMO_LOCAL_POSTS } from '@/lib/demo-seed-local'
+import { normalizeBountyCurrency } from '@/lib/bounty-money'
+import { normalizeAskTypes } from '@/lib/quest-ask'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -61,15 +64,21 @@ function hoursAfter(base: Date, minH: number, maxH: number): Date {
 }
 
 async function countDemo() {
-  const [users, posts, localPosts] = await Promise.all([
+  const [users, posts, localPosts, quests] = await Promise.all([
     db.user.count({ where: demoWhere }),
     db.post.count({ where: { author: demoWhere } }),
     db.localPricePost.count({ where: { author: demoWhere } }),
+    // v284: the seeded Link-tab bounties ride the same demo wipe
+    db.quest.count({ where: { user: demoWhere } }),
   ])
-  return { users, posts, localPosts }
+  return { users, posts, localPosts, quests }
 }
 
 async function wipeDemo() {
+  // v284: claims + quests FIRST - the user relation is SetNull, so deleting
+  // the users alone would leave orphaned bounty rows on the Link tab.
+  await db.questClaim.deleteMany({ where: { user: demoWhere } })
+  await db.quest.deleteMany({ where: { user: demoWhere } })
   const deleted = await db.user.deleteMany({ where: demoWhere })
   return deleted.count
 }
@@ -225,6 +234,45 @@ async function seedDemo() {
         })),
       })
 
+      // 5) v284 SEEDED BOUNTIES for the Link tab (DEMO_QUESTS) - posters are
+      //    demo accounts so mode=cleanup still wipes the whole board. Amounts
+      //    and asks run through the SAME sanitizers the POST /api/quests form
+      //    uses, so every seeded row is exactly what a real post could have
+      //    produced. A few carry one claim by another demo account.
+      const claimRows: { questId: string; claimerName: string; claimerContact: string; userId: string; createdAt: Date }[] = []
+      for (let qi = 0; qi < DEMO_QUESTS.length; qi++) {
+        const q = DEMO_QUESTS[qi]
+        const poster = byUsername.get(q.u)
+        if (!poster) continue
+        const createdAt = daysAgo(0, 14)
+        const quest = await tx.quest.create({
+          data: {
+            title: q.title,
+            details: q.details || null,
+            location: q.location,
+            deadlineText: q.deadlineText || '',
+            bountyUsd: q.bounty,
+            bountyCurrency: normalizeBountyCurrency(q.currency),
+            askTypes: normalizeAskTypes(q.asks),
+            posterName: poster.name,
+            contact: q.contact,
+            userId: poster.id,
+            createdAt,
+          },
+        })
+        const claimer = q.claimBy ? byUsername.get(q.claimBy) : undefined
+        if (claimer && claimer.id !== poster.id) {
+          claimRows.push({
+            questId: quest.id,
+            claimerName: claimer.name,
+            claimerContact: claimer.username + ' (demo claim - seed)',
+            userId: claimer.id,
+            createdAt: hoursAfter(createdAt, 2, 30),
+          })
+        }
+      }
+      if (claimRows.length) await tx.questClaim.createMany({ data: claimRows })
+
       return {
         users: users.length,
         posts: postIds.length,
@@ -233,6 +281,8 @@ async function seedDemo() {
         localPosts: DEMO_LOCAL_POSTS.length,
         localVotes: voteRows.length,
         connections: DEMO_CONNECTION_PAIRS.length,
+        quests: DEMO_QUESTS.length,
+        questClaims: claimRows.length,
       }
     },
     // Prod Postgres over the network needs far more than the 5s default
@@ -263,7 +313,7 @@ async function handle(req: NextRequest) {
         mode,
         deletedUsers,
         removedContent: existing,
-        note: 'All demo users, posts, likes, comments, local price posts, votes and connections were removed.',
+        note: 'All demo users, posts, likes, comments, local price posts, votes, connections, bounty claims and bounties were removed.',
       })
     }
 

@@ -1,5 +1,79 @@
 # circubAwd worklog
 
+## v284 (2026-12-14) - the proforma is a CHAT ZONE + more posts on the feed and the Link board
+User: "change the logo too to add more post on the feed and link and also
+make the profoma like chat zone like ai and keep the" (the logo re-attach was
+the SAME 1254x1254 blue-B mark v282 already processed byte-for-byte - no new
+art; "keep the" truncates but nothing else was dropped).
+
+PROFORMA -> AI CHAT ZONE (compass-price-tools.tsx): the v264 ONE-SCREEN
+builder re-presented as a ChatGPT-style conversation, zero logic changes.
+AgentBubble/UserBubble shells (module-level, Sparkles avatar left / brand-blue
+bubble right); the four chip sections became agent bubbles in conversational
+order - Q1 ITEMS "What's on the list?", Q2 PLACES "Where are you shopping?",
+Q3 DATES "When are you paying?", Q4 BUDGET "What's the budget?" - each with
+its uppercase kicker kept (task264's B1 section-word contract). Every answer
+ECHOES back as a right-aligned user bubble (chat-user-items/-places/-dates/
+-budget) that updates live; the live COMPARISON moved inside a fifth agent
+bubble ("Here's what the community charges right now"); the fold/unfold
+panel states (placesOpen/datesOpen/itemsOpen) are GONE - a chat never hides
+its quick replies, so every chip row + typed input renders inside its bubble.
+The thread (max-h-[58dvh], scrollbar-thin) AUTO-SCROLLS to the newest message
+(scrollThread effect on the answer states + askDone). Results now land as the
+agent's final message: proforma-chat-results wrapper -> echo bubbles ->
+proforma-agent-results ("Your proforma is ready") -> the existing recap card
+(sm:ml-9 indent), Edit buttons still reopen the same thread. BUDGET bubble
+gains the live verdict preview (proforma-chat-verdict). EVERY probe testid
+survived (proforma-build, ask-*-*, proforma-results, proforma-edit-where...),
+so task263's build_proforma helper and the whole quota/metering flow are
+untouched. Brand stray fixed: the header still read "circubAwd Proforma" -
+now "Bomay Proforma AI agent" with a chat-first subtitle.
+
+SEEDS - "more post on the feed and link": demo-seed-data.ts gains a 20-post
+batch (14 local voices - spice/kitfo/textbook/fare/print/produce/pharmacy/
+export/repair/fabric/cake/sneaker/lodging/coworking price intel matching the
+app's market-research skin - plus 6 international) and DEMO_QUESTS: 16
+SEEDED BOUNTIES for the Link tab (the board used to boot bare). Tiers follow
+the platform rate cards (6 Hunter / 5 Helper / 5 Scout), asks cover MONEY /
+BUSINESS / RESEARCH, currencies cover USD/ETB/EUR/GBP/AED, a few carry
+deadlines and 9 carry one claim. api/seed/route.ts: seedDemo step 5 creates
+the quests through the SAME normalizeBountyCurrency/normalizeAskTypes
+sanitizers the form uses (posterName = the demo user's display name, contact
+as Telegram/phone strings), claims via createMany (unique questId+userId
+safe); countDemo counts quests; wipeDemo deletes questClaims + quests BEFORE
+the users (the user relation is SetNull - deleting users alone would leave
+orphaned bounties on the Link tab); cleanup note + seeded summary updated.
+Local re-seed verified: users 26, posts 94, localPosts 59, quests 16,
+questClaims 9.
+
+GATES: app-version v284 + sw.js circub-v284; tsc 20 baseline (zero new);
+clean rebuild exit 0. Regression run_v284_regression.sh: 28 probes, 669
+checks green (task284 28, task239 29, task257 8, task258 11+9, task259 15,
+task260 9, task261 14, task262 21, task263 20+24, task264 52, task265 24,
+task266 13, task267 28, task268 16, task269 29, task270 22, task271 8,
+task272 23, task274 24, task275 23, task276 31, task277 27, task278 30,
+task279 31, task280 42, task281 58) - chunked 4x7 with the hardened server
+preamble (pkill next-server + port-free wait + served-version gate).
+
+PROBES: task284_proforma_chat_probe.py MINTED (28 checks: version pins; the
+builder IS a chat thread with the greeting + kickers + >=4 agent bubbles;
+item/place/date/budget answers echo as user bubbles; auto-scroll lands the
+thread bottom at scrollTop=max; comparison cards inside the chat; build ->
+proforma-chat-results + proforma-agent-results + recap with echoes intact;
+quota 2 of 3; Edit reopens the thread; seed status quests>=16; Link deck
+>=16 cards + dots min(n,12) + 4/4 seeded titles in the deck; /api/posts
+carries the seeded markers; guest gets the thread and the sign-in gate still
+fires). task264 re-pointed for the chat zone (B3 drops the
+builder-dates-add/panel fold step, B4 drops the builder-items-add condition
+- the quick replies are always visible now; its 52 checks stayed green).
+Version pins re-pointed v283->v284 across 17 local probes;
+task284_prod_spotcheck.py minted from the task283 one (+ P8: prod proforma
+opens as the chat zone on a member phone context); run_v284_regression.sh
+created.
+
+DELIVERY: commit pushed; Vercel deploys bomay.vercel.app; prod spotcheck
+task284_prod_spotcheck.py must pass before PROD VERIFIED is recorded.
+
 ## v283 (2026-12-14) - SEO/origin surface moved to bomay.vercel.app (owner renamed the Vercel project again)
 Follow-up to v282 discovered during prod verification: while v282 was
 deploying, the owner renamed the Vercel project mudayi -> bomay in the

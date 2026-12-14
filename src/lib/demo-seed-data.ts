@@ -8,8 +8,10 @@
 // have joined. Real accounts can never collide with it because
 // the register endpoint refuses that domain.
 //
-// 18 local accounts + 8 international accounts · 73 feed posts ·
-// 58 local price posts (in demo-seed-local.ts) ≈ 130+ content items.
+// 26 accounts (18 local + 8 international) · feed posts (below + v284's
+// "more posts on the feed" batch) · 58 local price posts (in
+// demo-seed-local.ts) · seeded BOUNTIES for the Link tab (DEMO_QUESTS,
+// v284: "add more post on the feed and link") ≈ 170+ content items.
 // ============================================================
 
 export interface DemoUser {
@@ -123,6 +125,21 @@ export const DEMO_POSTS: DemoPost[] = [
   { u: 'mahi_worku', c: 'Booking December weddings already. The good makeup artists will be gone by November - plan accordingly.' },
   { u: 'meron_tadesse', c: 'The local version of fast food is 1,000x better: a clean gemuten at 250 birr with homemade awaze beats any burger chain. Fight me.' },
   { u: 'dawit_tesfaye', c: 'Five years writing about this country and I still find new viewpoints. This week: the rock church nobody talks about outside Adadi Mariam. Go on a weekday and have it to yourself.' },
+  // ---------- v284 "more posts on the feed" batch ----------
+  { u: 'tigist_n', c: 'Spice intel from Dubai Tera this morning: berbere powder 420/kg, mitmita 780/kg, korerima 350/kg. The berbere is up 40 birr since last month - buy now, the holiday curve only goes one way.', img: '/seed-images/berbere-spices.jpg' },
+  { u: 'meron_tadesse', c: 'Kitfo price check across four spots: Kazanchis 850, Piassa 700, Bole 950, Merkato back lanes 550 for the SAME quality. The Merkato lane grinds their own mitmita. My full table is coming Friday.' },
+  { u: 'beti_alemu', c: 'Textbook resale season: management 3rd year sets go 400-900 used depending on the margin notes. The copy shop near campus does spiral binding for 120 - cheaper than any reprint.' },
+  { u: 'abenezer_h', c: 'Delivery fare snapshot for riders: Bole to CMC runs 190-240 across the apps right now, same route. Surge maps are NOT the same across platforms - check two before you accept.' },
+  { u: 'samuel_k', c: 'Print shop pricing for the street series: matte A3 runs 180/copy at Piassa, 240 near Bole. Same paper. Walk the extra two streets, frame budget thanks you later.', img: '/seed-images/merkato-morning.jpg' },
+  { u: 'addis_fresh', c: 'Wholesale drop this week: onions down to 38/kg at Shola gate (was 52), tomatoes steady 45, potatoes 30. The onion curve broke when the new harvest hit - stock up.' },
+  { u: 'rahel_s', c: 'Pharmacy price comparison from my walk home: the same paracetamol brand runs 45 to 80 birr depending on the shelf. Generic equivalents run 15-25 and the active ingredient is identical. Ask for the generic name, not the brand.' },
+  { u: 'sheba_coffee', c: 'Export desk note: Guji washed lots moved from $4.10 to $4.35/lb FOB this month. Roasters, lock your contracts before the harvest peak - the curve says the ceiling is not in yet.', img: '/seed-images/coffee-beans.jpg' },
+  { u: 'yonas_ab', c: 'Laptop repair sanity check from three shops: RAM upgrade quotes ranged 2,800 to 4,500 for the same 8GB stick. The part retails at 2,100. Ask for the quote split into parts + labor and watch item one shrink.' },
+  { u: 'hanna_girma', c: 'Wholesale fabric run: shema cotton per meter is 210 at the Dubai Tera wholesalers, 260 at the retail rows one lane over. Ten meters minimum for the wholesale desk - go with a friend and split.' },
+  { u: 'kidist_fikru', c: 'Cake order math for the holiday season: a 1kg honey cake costs me 310 in butter and teff flour alone this year, up from 240. If your neighborhood baker raised prices, this is why - ingredients, not greed.', img: '/seed-images/honey-bread.jpg' },
+  { u: 'nati_t', c: 'Sneaker arbitrage is REAL: the same court shoe runs 4,200 at Ayat resell rows and 5,600 at the mall stores. Checked five models this weekend - average gap 28%. Know your sizes and your spots.', img: '/seed-images/sneakers.jpg' },
+  { u: 'dawit_tesfaye', c: 'Bahir Dar lodging spread for the holiday week: lakeside resorts quote 3,500/night, family guesthouses two streets inland run 900-1,200 with the same lake breakfast. Book the inland one, walk to the shore.' },
+  { u: 'liya_m', c: 'Coworking day-pass survey for the designers asking: Bole spaces charge 250-400/day, two offer a weekly rate that works out to 150/day. The wifi speed difference between them? Bigger than the price difference.' },
   // ---------- International voices ----------
   { u: 'sarah_mitchell', c: 'Week 3 working from Addis: morning buna ceremony with my landlord, then three hours of deep work from a cafe in Bole. The internet is better than Bali, the coffee is not even a competition.' },
   { u: 'james_carter', c: 'Honest guide update: the Addis-Bahir Dar bus is genuinely one of the best value rides in Africa. 1,800 birr for 11 hours of Blue Nile gorge views. Read the full route guide on my blog tonight.' },
@@ -142,6 +159,13 @@ export const DEMO_POSTS: DemoPost[] = [
   { u: 'carlos_mendes', c: 'Watched the local premier league derby today. The noise, the drums, the passion - reminds me of Estádio do Maracanã in the 90s. Football language is universal.' },
   { u: 'sarah_mitchell', c: 'Design critique nobody asked for: the new ride-hailing apps here are cleaner than most European ones. Ethiopia builds brilliant things quietly.' },
   { u: 'james_carter', c: 'Three weeks into Ethiopia and my notes app has 47 drafts. Simien mountains booked for next week - any tips for the Sona ridge route, send them my way.' },
+  // ---------- v284 international batch ----------
+  { u: 'aisha_khan', c: 'Freight desk: ADD to DXB air rates softened 8% this month - consolidations from 3.40/kg. Sea consols still crawl but the air premium narrowed. Small exporters, this is your window.', img: '/seed-images/berbere-spices.jpg' },
+  { u: 'sarah_mitchell', c: 'Visitor cost intel: tourist SIM packages run 300-1,000 birr for the same data depending on the kiosk. The official store at Bole airport is NOT the cheapest - the mall carrier shops beat it by 40%. Activated in 10 minutes.' },
+  { u: 'james_carter', c: 'Bus fare ledger from this route: Addis-Bahir Dar 1,800, Bahir Dar-Gondar 650, Gondar-Simien gate 900 shared. The deluxe surcharge is worth it ONLY on the gorge leg. Full breakdown on the blog tonight.' },
+  { u: 'kenji_tanaka', c: 'Street food price log, week two: sambusa 15-25, firfir plate 90-150, roadside tea 10 everywhere EXCEPT Entoto road where it was 20 with a view. Cheap country, expensive viewpoints.', img: '/seed-images/injera-platter.jpg' },
+  { u: 'lena_fischer', c: 'Craft price notes for the gallery back home: hand-thrown pottery runs 400-900 in Merkato and the SAME pieces tag 45+ euros in Berlin shops. The weavers deserve the margin - I am connecting two cooperatives with buyers this month.', img: '/seed-images/textiles.jpg' },
+  { u: 'marco_rossi', c: 'Spice quarter economics: a restaurant-grade berbere supply costs 60% less per kilo when you buy the 5kg wholesale bag versus the retail half-kilo. Split a bag with another kitchen and you both eat cheaper. Math is flavor.', img: '/seed-images/berbere-spices.jpg' },
 ]
 
 // Short realistic replies cycled across seeded posts
@@ -188,3 +212,51 @@ export const DEMO_CONNECTION_PAIRS: [number, number][] = [
 
 // Likes per post (cycled): how many demo users liked post i
 export const LIKE_PATTERN = [3, 8, 5, 12, 2, 9, 6, 14, 4, 10, 7, 1, 11, 5, 13, 8, 3, 9, 6, 12, 4, 7, 2, 10, 8, 5, 9, 13, 3, 6, 11, 1, 7, 12, 4, 9, 5, 10, 2, 8, 6, 14, 3, 7, 4, 11, 9, 5, 8, 12, 6, 3, 10, 7, 9]
+
+// ============================================================
+// v284 SEEDED BOUNTIES for the LINK TAB ("add more post on the feed
+// and link"). The board used to boot empty except for whatever real
+// users / probes posted - first visitors saw a bare swipe deck. These
+// 16 bounties ride the SAME demo wipe: every poster and claimer is a
+// demo account, mode=cleanup removes them with everything else.
+// Tiers follow the platform rate cards (Hunter under $15, Helper
+// $15-30, Scout $30+ - tierOf() derives from the USD-normalized
+// amount), asks cover MONEY / BUSINESS / RESEARCH, currencies cover
+// the picker list. A few quests carry no deadline and a few carry one
+// claim, so the deck looks lived-in without faking activity.
+// ============================================================
+
+export interface DemoQuest {
+  u: string // poster username (must exist in DEMO_USERS)
+  title: string
+  details?: string
+  location: string
+  deadlineText?: string // '' = no fixed deadline (v245 optional)
+  bounty: number
+  currency?: string // default USD (BOUNTY_CURRENCY_DEFAULT)
+  asks?: string // comma list from QUEST_ASK_TYPES, default 'MONEY'
+  contact: string
+  claimBy?: string // ONE demo claimer username (not the poster)
+}
+
+export const DEMO_QUESTS: DemoQuest[] = [
+  // ---- Hunter lane (under $15) ----
+  { u: 'meron_tadesse', title: 'Shelf prices for 10 cooking items at Merkato Dubai Tera', details: 'Photo of each shelf tag with the shop name visible. One afternoon of walking, same-week payment. My Friday review needs real numbers, not guesses.', location: 'Merkato, Addis Ababa', deadlineText: 'This Friday', bounty: 500, currency: 'ETB', contact: '@meront (Telegram)', claimBy: 'beti_alemu' },
+  { u: 'sheba_coffee', title: 'Collect roasted-bean menu prices from 12 Bole cafes', details: 'For each cafe: price per 250g bag, grind options, origin listed. A photo of the menu or shelf tag is enough.', location: 'Bole, Addis Ababa', deadlineText: '', bounty: 12, currency: 'USD', contact: 'samples@shebacoffee.example', claimBy: 'sarah_mitchell' },
+  { u: 'beti_alemu', title: 'Campus textbook resale price list - Sidist Kilo', details: 'What used management and engineering year-books actually go for around campus. 10 titles minimum, condition noted.', location: 'Sidist Kilo, Addis Ababa', deadlineText: 'Sunday', bounty: 300, currency: 'ETB', asks: 'RESEARCH', contact: '@beti_a (Telegram)' },
+  { u: 'nati_t', title: 'Sneaker price check: 5 court models, Ayat rows vs mall stores', details: 'Same model, both locations, photo of the tag each time. Resell rows against retail - I am settling a bet and writing a guide.', location: 'Ayat, Addis Ababa', deadlineText: '', bounty: 400, currency: 'ETB', contact: '+251 91 200 4455', claimBy: 'abenezer_h' },
+  { u: 'liya_m', title: 'Coworking day-pass prices - 7 spaces between Bole and Old Airport', details: 'Day pass, weekly rate if published, and the wifi speed test result if they let you run one. Designers keep asking me - I want one honest table.', location: 'Bole, Addis Ababa', deadlineText: 'End of month', bounty: 10, currency: 'USD', asks: 'RESEARCH', contact: '@liyam (Telegram)' },
+  { u: 'samuel_k', title: 'A3 print + frame quotes from 6 Piassa print shops', details: 'Matte and gloss per copy, frame add-on, turnaround days. Artists deserve the real spread, not the first quote.', location: 'Piassa, Addis Ababa', deadlineText: '', bounty: 350, currency: 'ETB', contact: 'prints@samuelk.example' },
+  // ---- Helper lane ($15-30) ----
+  { u: 'james_carter', title: 'Photograph and price 10 family guesthouses in Bahir Dar', details: 'Room photo, nightly rate for this season, breakfast included or not. The blog route guide links to honest beds only.', location: 'Bahir Dar', deadlineText: 'Next Tuesday', bounty: 25, currency: 'USD', contact: 'route@longroute.example', claimBy: 'dawit_tesfaye' },
+  { u: 'rahel_s', title: 'Pharmacy price comparison - 8 common medicines, 4 Kirkos pharmacies', details: 'Generic name, strength, unit price per pharmacy. Anonymized into a plain-language post - no shop names published, just the spread.', location: 'Kirkos, Addis Ababa', deadlineText: '', bounty: 1200, currency: 'ETB', asks: 'MONEY,RESEARCH', contact: '@rahel_s (Telegram)' },
+  { u: 'hanna_girma', title: 'Find wholesale shema cotton suppliers + price per meter', details: 'Minimum order, price breaks per 10m, weave types in stock. A real supplier contact beats ten window shoppers.', location: 'Merkato, Addis Ababa', deadlineText: 'This week', bounty: 900, currency: 'ETB', asks: 'BUSINESS', contact: '+251 91 445 7788', claimBy: 'tigist_n' },
+  { u: 'lena_fischer', title: 'Document 6 craft workshops with maker prices (weaving, pottery)', details: 'The maker, the craft, what a piece costs at the workshop door versus the market stall. My Berlin gallery buys direct - fair margins need fair data.', location: 'Merkato, Addis Ababa', deadlineText: '', bounty: 22, currency: 'EUR', asks: 'RESEARCH', contact: '@lenaf (Telegram)', claimBy: 'samuel_k' },
+  { u: 'addis_fresh', title: '5:30am wholesale produce prices at Shola market - one week of mornings', details: 'Onion, tomato, potato, banana per kg at gate opening, before the retail buyers arrive. One morning per item is fine, all five in one week.', location: 'Shola, Addis Ababa', deadlineText: '7 days', bounty: 800, currency: 'ETB', contact: 'orders@addisfresh.example', claimBy: 'abenezer_h' },
+  // ---- Scout lane ($30+) ----
+  { u: 'marco_rossi', title: 'Spice quarter deep dive: 20 spices, prices and stall photos', details: 'Retail half-kilo AND wholesale 5kg price for each, stall name, photos. My fusion menu costings and the story I write both need the real spread.', location: 'Merkato spice quarter, Addis Ababa', deadlineText: 'This month', bounty: 45, currency: 'USD', contact: '@marcor (Telegram)', claimBy: 'meron_tadesse' },
+  { u: 'yonas_ab', title: 'Map mobile-money agent fees across 10 agents (Bole + Megenagna)', details: 'Cash-out fee tiers per agent, deposit fees if any, queue time at peak. Building a merchant tool - the fee map is the moat.', location: 'Bole, Addis Ababa', deadlineText: '', bounty: 35, currency: 'USD', asks: 'MONEY,RESEARCH', contact: 'fintech@yonas.example' },
+  { u: 'chloe_dubois', title: 'School supply price survey - 6 shops, Sidist Kilo + Piassa', details: 'Exercise books, pens, backpacks, geometry sets - unit price per shop. Our NGO budget line is built on guesses; make it built on prices.', location: 'Sidist Kilo, Addis Ababa', deadlineText: 'Two weeks', bounty: 30, currency: 'GBP', asks: 'RESEARCH', contact: '@chloed (Telegram)', claimBy: 'beti_alemu' },
+  { u: 'tigist_n', title: 'Find 3 sewing-machine repair shops + service price list', details: 'Brand coverage, service call price, common part prices. The right shop becomes my workshop partner - steady work for whoever finds them.', location: 'Merkato, Addis Ababa', deadlineText: '', bounty: 1500, currency: 'ETB', asks: 'MONEY,BUSINESS', contact: '+251 91 550 2334' },
+  { u: 'aisha_khan', title: 'Freight forwarder quotes: ADD to DXB, 500kg air consignment', details: 'Three forwarders, rate per kg, clearance fees, timeline. I consolidate monthly - the best quote gets the standing contract.', location: 'Bole, Addis Ababa', deadlineText: '10 days', bounty: 220, currency: 'AED', contact: 'trade@aishak.example' },
+]

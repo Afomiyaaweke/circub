@@ -58,7 +58,7 @@
  * horizontally scrollable layout on phones.
  */
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   ArrowRightLeft, CalendarDays, Check, Compass, CreditCard, Crown, FileText, FlaskConical,
   Lightbulb, ListChecks, Loader2, Lock, MapPin, Minus, Pencil, Plus, Sparkles, ThumbsUp,
@@ -183,6 +183,36 @@ function spanDays(fromIso: string, toIso: string): number {
   return Math.max(1, Math.round((b.getTime() - a.getTime()) / 86400000) + 1)
 }
 
+// v284 CHAT ZONE ("make the proforma like chat zone like ai"): the builder
+// and the results render as a ChatGPT-style conversation. The agent speaks
+// on the LEFT with the compass avatar; the shopper's answers echo back on
+// the RIGHT in the brand-blue bubble. Every chip row, input, card and
+// testid from the v264 one-screen builder survives - only the presentation
+// changed, so the conversation reads like a chat and still behaves exactly
+// like the builder it replaced.
+function AgentBubble({ children, testid }: { children: ReactNode; testid?: string }) {
+  return (
+    <div className="flex items-start gap-2" data-testid={testid}>
+      <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary text-primary-foreground shrink-0 shadow-sm mt-0.5">
+        <Sparkles className="w-3.5 h-3.5" />
+      </span>
+      <div className="min-w-0 max-w-[calc(100%-2.5rem)] rounded-2xl rounded-tl-sm border border-border bg-card px-3 py-2.5 shadow-sm">
+        {children}
+      </div>
+    </div>
+  )
+}
+
+function UserBubble({ children, testid }: { children: ReactNode; testid?: string }) {
+  return (
+    <div className="flex justify-end" data-testid={testid}>
+      <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground shadow-sm">
+        {children}
+      </div>
+    </div>
+  )
+}
+
 export function CompassPriceTools() {
   const [posts, setPosts] = useState<ToolPost[] | null>(null)
   const [failed, setFailed] = useState(false)
@@ -209,28 +239,21 @@ export function CompassPriceTools() {
   const choosePrimary = (key: string) =>
     setMyPlaces((prev) => [key, ...prev.filter((p) => p.toLowerCase() !== key.toLowerCase())])
   const [budget, setBudget] = useState('')
-  // v264 BUILDER (user: "design the proforma like this" + the mockups):
-  // the four-step conversation is GONE. The builder is ONE screen - the
-  // mockup's PLACES / DATES / BUDGET / ITEMS chip sections all visible at
-  // once, live COMPARISON cards underneath (every row is a real post with
-  // its place · date, the cheapest wears the Lowest badge, midpoint prices
-  // say est.), a "Total, cheapest place" summary and the full-width
-  // BUILD PROFORMA button - which is the same charging moment v263 defined
-  // (one finished proforma = one question). askDone = the results card.
+  // v284 CHAT ZONE builder: the four chip sections became agent chat bubbles
+  // (WHAT / WHERE / WHEN / BUDGET) in one scrolling thread. Every panel is
+  // always visible inside its bubble - a chat never hides the quick replies -
+  // so the mockup-era fold/unfold states are gone. askDone = the results
+  // bubble; the same charging moment v263 defined still ends the build.
   const [askDone, setAskDone] = useState(false)
+  // The thread scrolls to its newest message: answers, the comparison cards
+  // and the results bubble all land in view (the chat-zone feel).
+  const threadRef = useRef<HTMLDivElement | null>(null)
   const [askNewItem, setAskNewItem] = useState('')
   // v248 (user: "make input for location"): the typed place input, with the
   // same snap-to-known-place contract as the chips: a case-insensitive match
   // with a place the community has posted snaps onto that canonical key so
   // its real stats light up; anything else is kept as typed and honest.
   const [askPlace, setAskPlace] = useState('')
-  // The mockup's "+ Add" chips: each section's editor panel (suggested
-  // chips + typed input) folds away once the user is done. Places and
-  // items START open on an empty builder so the first-run screen still
-  // guides the tap-tap-tap; dates stay folded (they default to today).
-  const [placesOpen, setPlacesOpen] = useState(true)
-  const [datesOpen, setDatesOpen] = useState(false)
-  const [itemsOpen, setItemsOpen] = useState(true)
   // v264 QUANTITIES - the mockup's PROFORMA table has a Qty column. Every
   // item defaults to 1; the stepper feeds the same totals() the results
   // card always used, so low/likely/high and the budget check follow.
@@ -918,6 +941,16 @@ export function CompassPriceTools() {
     }
   }
 
+  // v284 chat-zone auto-scroll: every answer, the live comparison and the
+  // completed results keep the newest message at the bottom edge of the
+  // thread (the builder thread carries the ref; the results view starts
+  // from the top so the recap is the first thing read).
+  const scrollThread = () => {
+    const el = threadRef.current
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
+  }
+  useEffect(scrollThread, [chosenNames.length, myPlaces.length, visitFrom, visitTo, budget, askDone])
+
   const chipBase =
     'rounded-full border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer'
   const chipOff = 'bg-transparent text-muted-foreground border-border hover:text-foreground hover:border-primary/40'
@@ -934,11 +967,11 @@ export function CompassPriceTools() {
         </span>
         <div className="min-w-0 flex-1">
           <h3 className="text-sm font-bold text-foreground" data-testid="proforma-title">
-            circub<span className="text-primary">Awd</span> <span className="text-muted-foreground font-semibold">Proforma</span>
+            Bomay<span className="text-primary"> Proforma</span> <span className="text-muted-foreground font-semibold">AI agent</span>
           </h3>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Pick places, dates and items - I price your list from real community posts. One finished
-            proforma = one question: 3 free every day, unlimited with Pro.
+            Chat with me - answer the bubbles and I price your list from real community posts. One
+            finished proforma = one question: 3 free every day, unlimited with Pro.
           </p>
         </div>
         {quota && !quota.signedIn && (
@@ -1226,65 +1259,141 @@ export function CompassPriceTools() {
 
       {model && !noPosts && (
         <>
-          {/* ============ v264 ONE-SCREEN BUILDER (the mockups) ============ */}
-          {/* The four-step conversation is GONE. The builder is ONE screen:
-              the mockup's PLACES / DATES / BUDGET / ITEMS chip sections, the
-              live COMPARISON cards (every row a real post - place · date ·
-              price, cheapest wears Lowest, midpoints say est.), the
-              "Total, cheapest place" summary and the full-width BUILD
-              PROFORMA button - the same charging moment v263 defined. */}
+          {/* ============ v284 CHAT ZONE (user: "make the profoma like
+              chat zone like ai") ============ */}
+          {/* The v264 one-screen builder became a ChatGPT-style thread: the
+              agent asks WHAT / WHERE / WHEN / BUDGET in bubbles, every pick
+              echoes back as a user bubble, the live comparison lands as the
+              agent's work report, and the sticky BUILD button stays docked
+              under the thread. Same state, same handlers, same testids - the
+              fold/unfold panels are gone because a chat never hides its
+              quick replies. */}
           {gate === 'none' && !askDone && (
             <div
-              className="mt-3 rounded-xl border border-primary/25 bg-primary/5 p-3.5 space-y-3"
+              className="mt-3 rounded-xl border border-primary/25 bg-primary/5 p-3.5 space-y-2.5"
               data-testid="proforma-ask"
             >
-              <div className="flex items-start gap-2.5">
-                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-primary-foreground shrink-0 shadow-sm">
-                  <Sparkles className="w-4 h-4" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-bold text-foreground">Build your proforma</p>
-                  <p className="text-[11px] text-muted-foreground">Pick the places, dates and items - I price the list from real community posts.</p>
-                </div>
-              </div>
+              <div
+                ref={threadRef}
+                className="max-h-[58dvh] overflow-y-auto scrollbar-thin space-y-2.5 pr-0.5"
+                data-testid="proforma-chat-thread"
+              >
+                {/* greeting */}
+                <AgentBubble>
+                  <p className="text-sm font-bold text-foreground">Hi - I&apos;m the Bomay proforma agent</p>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">
+                    Answer the bubbles below and I&apos;ll price your list from real community posts. Nothing is invented.
+                  </p>
+                </AgentBubble>
 
-              {/* ---- PLACES (the mockup's chip row: chosen chips + + Add) ---- */}
-              <div className="space-y-1.5" data-testid="builder-places">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Places</p>
-                <div className="flex flex-wrap gap-1.5">
-                  {myPlaces.map((p, i) => (
-                    <span
-                      key={p}
-                      data-testid="proforma-place-chip"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary"
-                    >
-                      <span className="max-w-[10rem] truncate">
-                        {shortOf(p)}
-                        {i === 0 ? ' · main stop' : ''}
-                      </span>
+                {/* Q1 - WHAT (the item list) */}
+                <AgentBubble testid="builder-items">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">ITEMS</p>
+                  <p className="text-sm font-bold text-foreground">What&apos;s on the list?</p>
+                  <div className="mt-2 space-y-2">
+                    {chosenNames.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {chosenNames.map((name) => (
+                          <span
+                            key={name}
+                            data-testid="ask-chosen-item"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-primary bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground"
+                          >
+                            <span className="max-w-[10rem] truncate">{name}</span>
+                            <button
+                              type="button"
+                              data-testid="ask-chosen-item-remove"
+                              aria-label={`Remove ${name} from the list`}
+                              onClick={() => removeListedItem(name)}
+                              className="opacity-80 hover:opacity-100 cursor-pointer"
+                            >
+                              <X className="w-3 h-3" />
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    <div className="flex flex-wrap gap-1.5">
+                      {model.items.map((it) => {
+                        const on = !!onItems[it.name]
+                        return (
+                          <button
+                            type="button"
+                            key={it.name}
+                            data-testid="ask-item-chip"
+                            aria-pressed={on}
+                            onClick={() => toggleItem(it.name)}
+                            className={cn(chipBase, on ? chipOn : chipOff)}
+                          >
+                            {it.name}
+                            <span className={cn('ml-1 text-[10px]', on ? 'opacity-80' : 'opacity-60')}>({it.count})</span>
+                          </button>
+                        )
+                      })}
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <Input
+                        type="text"
+                        maxLength={60}
+                        placeholder="Or type an item (e.g. Door fittings)"
+                        value={askNewItem}
+                        onChange={(e) => setAskNewItem(e.target.value)}
+                        onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addTypedItem() } }}
+                        data-testid="ask-item-input"
+                        aria-label="Type an item for the list"
+                        className="h-8 min-w-[10rem] flex-1 text-sm bg-background"
+                      />
                       <button
                         type="button"
-                        aria-label={`Remove ${p} from the comparison`}
-                        onClick={() => setMyPlaces((prev) => prev.filter((x) => x.toLowerCase() !== p.toLowerCase()))}
-                        className="opacity-70 hover:opacity-100 cursor-pointer"
+                        data-testid="ask-item-add"
+                        onClick={addTypedItem}
+                        disabled={!askNewItem.trim()}
+                        className="h-8 shrink-0 rounded-full border border-primary/40 px-3 text-xs font-semibold text-primary transition-opacity cursor-pointer disabled:opacity-50"
                       >
-                        <X className="w-3 h-3" />
+                        Add
                       </button>
-                    </span>
-                  ))}
-                  <button
-                    type="button"
-                    data-testid="builder-places-add"
-                    aria-expanded={placesOpen}
-                    onClick={() => setPlacesOpen((v) => !v)}
-                    className="inline-flex items-center gap-1 rounded-full border border-dashed border-border bg-card px-3 py-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground hover:border-primary/40 cursor-pointer"
-                  >
-                    <Plus className="w-3 h-3" />
-                    {placesOpen ? 'Hide' : 'Add place'}
-                  </button>
-                </div>
-                {placesOpen && (
-                  <div className="space-y-1.5 rounded-lg border border-border bg-card p-2.5" data-testid="builder-places-panel">
+                    </div>
+                  </div>
+                </AgentBubble>
+                {chosenNames.length > 0 && (
+                  <UserBubble testid="chat-user-items">
+                    {chosenNames.length} item{chosenNames.length === 1 ? '' : 's'}: {chosenNames.slice(0, 4).join(', ')}
+                    {chosenNames.length > 4 ? ` +${chosenNames.length - 4} more` : ''}
+                  </UserBubble>
+                )}
+
+                {/* Q2 - WHERE (places compare) */}
+                <AgentBubble testid="builder-places">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">PLACES</p>
+                  <p className="text-sm font-bold text-foreground">Where are you shopping?</p>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">
+                    The first place is the main stop - up to {MAX_PLACES} compared.
+                  </p>
+                  <div className="mt-2 space-y-2">
+                    {myPlaces.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {myPlaces.map((p, i) => (
+                          <span
+                            key={p}
+                            data-testid="proforma-place-chip"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary"
+                          >
+                            <span className="max-w-[10rem] truncate">
+                              {shortOf(p)}
+                              {i === 0 ? ' · main stop' : ''}
+                            </span>
+                            <button
+                              type="button"
+                              aria-label={`Remove ${p} from the comparison`}
+                              onClick={() => setMyPlaces((prev) => prev.filter((x) => x.toLowerCase() !== p.toLowerCase()))}
+                              className="opacity-70 hover:opacity-100 cursor-pointer"
+                            >
+                              <X className="w-3 h-3" />
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                    )}
                     <div className="flex flex-wrap gap-1.5">
                       {model.places.slice(0, 6).map((pl) => {
                         const on = myPlaces.some((p) => p.toLowerCase() === pl.key.toLowerCase())
@@ -1328,51 +1437,39 @@ export function CompassPriceTools() {
                         {myPlaces.length ? 'Add place too' : 'Use this place'}
                       </button>
                     </div>
-                    <p className="text-[11px] text-muted-foreground">
-                      The first place is the main stop - up to {MAX_PLACES} compared.
-                    </p>
                   </div>
+                </AgentBubble>
+                {myPlaces.length > 0 && (
+                  <UserBubble testid="chat-user-places">
+                    {myPlaces.map((p, i) => (i === 0 ? `${shortOf(p)} (main)` : shortOf(p))).join(' → ')}
+                  </UserBubble>
                 )}
-              </div>
 
-              {/* ---- DATES (payment / visiting dates) ---- */}
-              <div className="space-y-1.5" data-testid="builder-dates">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Dates</p>
-                <div className="flex flex-wrap gap-1.5">
-                  {fromShort && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground" data-testid="builder-date-from">
-                      <CalendarDays className="w-3 h-3 text-primary shrink-0" />
-                      From {fromShort}
-                      <button type="button" aria-label="Clear the from date" onClick={() => setVisitFrom('')} className="opacity-70 hover:opacity-100 cursor-pointer">
-                        <X className="w-3 h-3" />
-                      </button>
-                    </span>
-                  )}
-                  {toShort && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground" data-testid="builder-date-to">
-                      <CalendarDays className="w-3 h-3 text-primary shrink-0" />
-                      To {toShort}
-                      <button type="button" aria-label="Clear the to date" onClick={() => setVisitTo('')} className="opacity-70 hover:opacity-100 cursor-pointer">
-                        <X className="w-3 h-3" />
-                      </button>
-                    </span>
-                  )}
-                  {!fromShort && !toShort && (
-                    <span className="text-[11px] text-muted-foreground self-center">No dates - just researching</span>
-                  )}
-                  <button
-                    type="button"
-                    data-testid="builder-dates-add"
-                    aria-expanded={datesOpen}
-                    onClick={() => setDatesOpen((v) => !v)}
-                    className="inline-flex items-center gap-1 rounded-full border border-dashed border-border bg-card px-3 py-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground hover:border-primary/40 cursor-pointer"
-                  >
-                    <Plus className="w-3 h-3" />
-                    {datesOpen ? 'Hide' : fromShort ? 'Edit dates' : 'Add dates'}
-                  </button>
-                </div>
-                {datesOpen && (
-                  <div className="space-y-1.5 rounded-lg border border-border bg-card p-2.5" data-testid="builder-dates-panel">
+                {/* Q3 - WHEN (payment / visiting dates) */}
+                <AgentBubble testid="builder-dates">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">DATES</p>
+                  <p className="text-sm font-bold text-foreground">When are you paying?</p>
+                  <div className="mt-2 space-y-2">
+                    {fromShort && (
+                      <div className="flex flex-wrap gap-1.5">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground" data-testid="builder-date-from">
+                          <CalendarDays className="w-3 h-3 text-primary shrink-0" />
+                          From {fromShort}
+                          <button type="button" aria-label="Clear the from date" onClick={() => setVisitFrom('')} className="opacity-70 hover:opacity-100 cursor-pointer">
+                            <X className="w-3 h-3" />
+                          </button>
+                        </span>
+                        {toShort && (
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground" data-testid="builder-date-to">
+                            <CalendarDays className="w-3 h-3 text-primary shrink-0" />
+                            To {toShort}
+                            <button type="button" aria-label="Clear the to date" onClick={() => setVisitTo('')} className="opacity-70 hover:opacity-100 cursor-pointer">
+                              <X className="w-3 h-3" />
+                            </button>
+                          </span>
+                        )}
+                      </div>
+                    )}
                     <div className="flex flex-wrap gap-1.5">
                       {ASK_WHEN.map((w) => (
                         <button
@@ -1417,181 +1514,122 @@ export function CompassPriceTools() {
                       />
                     </div>
                   </div>
-                )}
-              </div>
+                </AgentBubble>
+                {visitSpan && <UserBubble testid="chat-user-dates">{visitSpan}</UserBubble>}
 
-              {/* ---- BUDGET (always visible, like the mockup's REQUEST panel) ---- */}
-              <div className="flex items-center gap-2" data-testid="builder-budget">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground shrink-0">Budget</p>
-                <Input
-                  type="number"
-                  min="0"
-                  step="1"
-                  placeholder={`Optional - amount in ${cur || 'your currency'}`}
-                  value={budget}
-                  onChange={(e) => setBudget(e.target.value)}
-                  data-testid="ask-budget-input"
-                  aria-label="Your budget for the list"
-                  className="h-8 min-w-[9rem] flex-1 text-sm bg-card"
-                />
-                {myTotals && safe != null && (
-                  <div className="hidden sm:flex items-center gap-1.5 shrink-0">
-                    <button
-                      type="button"
-                      data-testid="ask-budget-typical"
-                      onClick={() => setBudget(String(Math.round(myTotals!.av)))}
-                      className={cn(chipBase, chipOff)}
-                    >
-                      Typical · {money(myTotals!.av, cur)}
-                    </button>
-                    <button
-                      type="button"
-                      data-testid="ask-budget-safe"
-                      onClick={() => setBudget(String(safe!))}
-                      className={cn(chipBase, chipOff)}
-                    >
-                      Safe · {money(safe!, cur)}
-                    </button>
-                  </div>
-                )}
-              </div>
-
-              {/* ---- ITEMS (the list) ---- */}
-              <div className="space-y-1.5" data-testid="builder-items">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Items</p>
-                <div className="flex flex-wrap gap-1.5">
-                  {chosenNames.map((name) => (
-                    <span
-                      key={name}
-                      data-testid="ask-chosen-item"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-primary bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground"
-                    >
-                      <span className="max-w-[10rem] truncate">{name}</span>
-                      <button
-                        type="button"
-                        data-testid="ask-chosen-item-remove"
-                        aria-label={`Remove ${name} from the list`}
-                        onClick={() => removeListedItem(name)}
-                        className="opacity-80 hover:opacity-100 cursor-pointer"
-                      >
-                        <X className="w-3 h-3" />
-                      </button>
-                    </span>
-                  ))}
-                  <button
-                    type="button"
-                    data-testid="builder-items-add"
-                    aria-expanded={itemsOpen}
-                    onClick={() => setItemsOpen((v) => !v)}
-                    className="inline-flex items-center gap-1 rounded-full border border-dashed border-border bg-card px-3 py-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground hover:border-primary/40 cursor-pointer"
-                  >
-                    <Plus className="w-3 h-3" />
-                    {itemsOpen ? 'Hide' : 'Add item'}
-                  </button>
-                </div>
-                {itemsOpen && (
-                  <div className="space-y-1.5 rounded-lg border border-border bg-card p-2.5" data-testid="builder-items-panel">
-                    <div className="flex flex-wrap gap-1.5">
-                      {model.items.map((it) => {
-                        const on = !!onItems[it.name]
-                        return (
-                          <button
-                            type="button"
-                            key={it.name}
-                            data-testid="ask-item-chip"
-                            aria-pressed={on}
-                            onClick={() => toggleItem(it.name)}
-                            className={cn(chipBase, on ? chipOn : chipOff)}
-                          >
-                            {it.name}
-                            <span className={cn('ml-1 text-[10px]', on ? 'opacity-80' : 'opacity-60')}>({it.count})</span>
-                          </button>
-                        )
-                      })}
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <Input
-                        type="text"
-                        maxLength={60}
-                        placeholder="Or type an item (e.g. Door fittings)"
-                        value={askNewItem}
-                        onChange={(e) => setAskNewItem(e.target.value)}
-                        onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addTypedItem() } }}
-                        data-testid="ask-item-input"
-                        aria-label="Type an item for the list"
-                        className="h-8 min-w-[10rem] flex-1 text-sm bg-background"
-                      />
-                      <button
-                        type="button"
-                        data-testid="ask-item-add"
-                        onClick={addTypedItem}
-                        disabled={!askNewItem.trim()}
-                        className="h-8 shrink-0 rounded-full border border-primary/40 px-3 text-xs font-semibold text-primary transition-opacity cursor-pointer disabled:opacity-50"
-                      >
-                        Add
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* ---- COMPARISON (FROM MARKETPLACE POSTS) - the mockup's cards ---- */}
-              {compareScope && (
-                <div className="space-y-2" data-testid="proforma-compare">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                    Comparison (from marketplace posts)
+                {/* Q4 - BUDGET (optional, with the live verdict preview) */}
+                <AgentBubble testid="builder-budget">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">BUDGET</p>
+                  <p className="text-sm font-bold text-foreground">
+                    What&apos;s the budget? <span className="text-[11px] font-medium text-muted-foreground">(optional)</span>
                   </p>
-                  {compareScope.cards.map((card) => (
-                    <div key={card.name} className="rounded-xl border border-border bg-card p-3" data-testid="proforma-compare-card">
-                      <p className="text-sm font-bold text-foreground">{card.name}</p>
-                      {card.rows.length ? (
-                        <>
-                          <div className="mt-1 divide-y divide-border/70">
-                            {card.rows.map((r, i) => (
-                              <div key={r.post.id} className="py-1.5 flex items-center gap-2 text-xs min-w-0" data-testid="proforma-compare-row">
-                                <span className="text-muted-foreground flex-1 min-w-0 truncate">
-                                  {r.place} · {r.date}
-                                </span>
-                                {i === 0 && (
-                                  <span
-                                    className="shrink-0 rounded-full bg-blue-100 border border-blue-200 px-1.5 py-0.5 text-[10px] font-bold text-blue-700 dark:bg-blue-500/15 dark:border-blue-500/30 dark:text-blue-300"
-                                    data-testid="proforma-lowest-badge"
-                                  >
-                                    Lowest
-                                  </span>
-                                )}
-                                <span className="font-bold text-foreground shrink-0">{money(r.price, cur)}</span>
-                                {r.est && <span className="text-[10px] text-muted-foreground shrink-0">est.</span>}
+                  <div className="mt-2 space-y-2">
+                    <div className="flex items-center gap-2">
+                      <Input
+                        type="number"
+                        min="0"
+                        step="1"
+                        placeholder={`Amount in ${cur || 'your currency'}`}
+                        value={budget}
+                        onChange={(e) => setBudget(e.target.value)}
+                        data-testid="ask-budget-input"
+                        aria-label="Your budget for the list"
+                        className="h-8 min-w-[9rem] flex-1 text-sm bg-card"
+                      />
+                    </div>
+                    {myTotals && safe != null && (
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <button
+                          type="button"
+                          data-testid="ask-budget-typical"
+                          onClick={() => setBudget(String(Math.round(myTotals!.av)))}
+                          className={cn(chipBase, chipOff)}
+                        >
+                          Typical · {money(myTotals!.av, cur)}
+                        </button>
+                        <button
+                          type="button"
+                          data-testid="ask-budget-safe"
+                          onClick={() => setBudget(String(safe!))}
+                          className={cn(chipBase, chipOff)}
+                        >
+                          Safe · {money(safe!, cur)}
+                        </button>
+                      </div>
+                    )}
+                    {verdict && (
+                      <p className="text-[11px] text-muted-foreground leading-relaxed" data-testid="proforma-chat-verdict">
+                        {verdict}
+                      </p>
+                    )}
+                  </div>
+                </AgentBubble>
+                {budgetNum > 0 && (
+                  <UserBubble testid="chat-user-budget">Budget {money(budgetNum, cur)}</UserBubble>
+                )}
+
+                {/* Q5 - the agent's work report: the live comparison */}
+                {compareScope && (
+                  <AgentBubble testid="proforma-chat-compare">
+                    <p className="text-sm font-bold text-foreground">Here&apos;s what the community charges right now</p>
+                    <p className="text-[11px] text-muted-foreground mt-0.5">
+                      Real posts only - tap Build proforma when the list looks right.
+                    </p>
+                    <div className="mt-2 space-y-2" data-testid="proforma-compare">
+                      {compareScope.cards.map((card) => (
+                        <div key={card.name} className="rounded-xl border border-border bg-card p-3" data-testid="proforma-compare-card">
+                          <p className="text-sm font-bold text-foreground">{card.name}</p>
+                          {card.rows.length ? (
+                            <>
+                              <div className="mt-1 divide-y divide-border/70">
+                                {card.rows.map((r, i) => (
+                                  <div key={r.post.id} className="py-1.5 flex items-center gap-2 text-xs min-w-0" data-testid="proforma-compare-row">
+                                    <span className="text-muted-foreground flex-1 min-w-0 truncate">
+                                      {r.place} · {r.date}
+                                    </span>
+                                    {i === 0 && (
+                                      <span
+                                        className="shrink-0 rounded-full bg-blue-100 border border-blue-200 px-1.5 py-0.5 text-[10px] font-bold text-blue-700 dark:bg-blue-500/15 dark:border-blue-500/30 dark:text-blue-300"
+                                        data-testid="proforma-lowest-badge"
+                                      >
+                                        Lowest
+                                      </span>
+                                    )}
+                                    <span className="font-bold text-foreground shrink-0">{money(r.price, cur)}</span>
+                                    {r.est && <span className="text-[10px] text-muted-foreground shrink-0">est.</span>}
+                                  </div>
+                                ))}
                               </div>
-                            ))}
-                          </div>
-                          {card.more > 0 && (
-                            <p className="mt-1 text-[10px] text-muted-foreground">+ {card.more} more post{card.more === 1 ? '' : 's'}</p>
+                              {card.more > 0 && (
+                                <p className="mt-1 text-[10px] text-muted-foreground">+ {card.more} more post{card.more === 1 ? '' : 's'}</p>
+                              )}
+                            </>
+                          ) : (
+                            <p className="mt-1 text-xs text-muted-foreground" data-testid="proforma-compare-nodata">
+                              No prices posted yet - a research task can fill this gap.
+                            </p>
                           )}
-                        </>
+                        </div>
+                      ))}
+                      {compareScope.total != null ? (
+                        <div className="rounded-xl border border-primary/30 bg-primary/5 p-3 flex items-center justify-between gap-2" data-testid="proforma-total-cheapest">
+                          <p className="text-sm font-bold text-foreground">Total, cheapest place</p>
+                          <b className="text-sm font-black text-foreground" data-testid="proforma-total-cheapest-value">
+                            {money(compareScope.total, cur)}
+                          </b>
+                        </div>
                       ) : (
-                        <p className="mt-1 text-xs text-muted-foreground" data-testid="proforma-compare-nodata">
-                          No prices posted yet - a research task can fill this gap.
+                        <p className="text-xs text-muted-foreground" data-testid="proforma-total-empty">
+                          None of these items has a price yet - the total appears with the first real post. Nothing is invented.
                         </p>
                       )}
                     </div>
-                  ))}
-                  {compareScope.total != null ? (
-                    <div className="rounded-xl border border-primary/30 bg-primary/5 p-3 flex items-center justify-between gap-2" data-testid="proforma-total-cheapest">
-                      <p className="text-sm font-bold text-foreground">Total, cheapest place</p>
-                      <b className="text-sm font-black text-foreground" data-testid="proforma-total-cheapest-value">
-                        {money(compareScope.total, cur)}
-                      </b>
-                    </div>
-                  ) : (
-                    <p className="text-xs text-muted-foreground" data-testid="proforma-total-empty">
-                      None of these items has a price yet - the total appears with the first real post. Nothing is invented.
-                    </p>
-                  )}
-                </div>
-              )}
+                  </AgentBubble>
+                )}
+              </div>
 
-              {/* ---- BUILD PROFORMA - the mockup's dark-green button, sticky ---- */}
+              {/* BUILD PROFORMA - docked under the thread; the same charging
+                  moment v263 defined (one finished proforma = one question) */}
               <div className="sticky bottom-1 -mx-1 px-1 pt-1 z-10">
                 <div className="rounded-xl bg-gradient-to-t from-background via-background/95 to-transparent pt-2 pb-1 px-1">
                   <button
@@ -1630,10 +1668,33 @@ export function CompassPriceTools() {
                 Plan my shopping with AI
               </button>
             ) : (
-              <div
-                className="mt-3 rounded-xl border border-border bg-card/40 p-3.5 space-y-3"
-                data-testid="proforma-results"
-              >
+              <div className="mt-3 space-y-2.5" data-testid="proforma-chat-results">
+                {/* the conversation echoes back before the agent's answer */}
+                {chosenNames.length > 0 && (
+                  <UserBubble testid="chat-user-items">
+                    {chosenNames.length} item{chosenNames.length === 1 ? '' : 's'}: {chosenNames.slice(0, 4).join(', ')}
+                    {chosenNames.length > 4 ? ` +${chosenNames.length - 4} more` : ''}
+                  </UserBubble>
+                )}
+                {myPlaces.length > 0 && (
+                  <UserBubble testid="chat-user-places">
+                    {myPlaces.map((p, i) => (i === 0 ? `${shortOf(p)} (main)` : shortOf(p))).join(' \u2192 ')}
+                  </UserBubble>
+                )}
+                {visitSpan && <UserBubble testid="chat-user-dates">{visitSpan}</UserBubble>}
+                {budgetNum > 0 && (
+                  <UserBubble testid="chat-user-budget">Budget {money(budgetNum, cur)}</UserBubble>
+                )}
+                <AgentBubble testid="proforma-agent-results">
+                  <p className="text-sm font-bold text-foreground">Your proforma is ready</p>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">
+                    Priced from real community posts - tap Edit on any answer and the chat reopens exactly that question.
+                  </p>
+                </AgentBubble>
+                <div
+                  className="rounded-xl border border-border bg-card/40 p-3.5 space-y-3 sm:ml-9"
+                  data-testid="proforma-results"
+                >
                 {/* ---- the four answers, each re-openable ---- */}
                 <div className="flex items-center gap-2 flex-wrap text-sm text-foreground">
                   <span className="inline-flex items-center gap-1.5 min-w-0 flex-wrap">
@@ -2427,6 +2488,7 @@ export function CompassPriceTools() {
                     </p>
                   )}
                 </div>
+              </div>
               </div>
             )
           )}
